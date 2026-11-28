@@ -1,9 +1,12 @@
 node_modules/
 dist/
 coverage/
+.vite/
+*.tsbuildinfo
 playwright-report/
 test-results/
 *.log
+*.local
 
 .env
 .env.*

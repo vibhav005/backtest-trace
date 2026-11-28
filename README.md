@@ -2,7 +2,7 @@
 
 **Trace every rule, fill, fee, and result.**
 
-**Status** · V1 scope frozen, implementation planned
+**Status** · V1 scope approved, application foundation in progress
 
 **Last reviewed** · 2026-11-28
 
@@ -20,6 +20,18 @@ reconcile its fills and costs. The planned Iron Condor report will keep weekly
 and monthly expiry results in separate cohorts and show skipped and unresolved
 cases alongside completed trades.
 
+The current application is an honest foundation screen only. Strategy behavior,
+results, imports, and charts arrive through test-first implementation slices.
+
+## Visual build journey
+
+[![Backtest Trace foundation screen](docs/evidence/images/01-foundation.png)](docs/evidence/visual-timeline.md)
+
+**Milestone 01 · Foundation:** the first executable state establishes the
+product identity and trust principles without inventing strategy results. The
+[visual timeline](docs/evidence/visual-timeline.md) will add one real application
+capture at each verified milestone through the public release.
+
 ## V1 at a glance
 
 - **NIFTY Iron Condor** will open one historical lot from 09:45 IST on the 14-DTE entry session. The run will exit at its first qualifying profit target, stop loss, or scheduled 4-DTE close from 15:15 IST. Both threshold percentages are required for each run.
@@ -33,6 +45,33 @@ cases alongside completed trades.
 - [Problem and validation plan](docs/product/problem.md)
 - [V1 requirements and acceptance criteria](docs/product/prd.md)
 - [Architecture and technology stack](docs/architecture/overview.md)
+- [Dependency register](docs/architecture/dependency-register.md)
 - [Glossary](docs/product/glossary.md)
 - [Experience principles](docs/design/experience-principles.md)
+- [Low-fidelity user flow](docs/design/low-fidelity-flow.md)
+- [Delivery backlog](docs/release/backlog.md)
 - [Codex evidence pack](docs/evidence/index.md)
+- [Visual build timeline](docs/evidence/visual-timeline.md)
+
+## Development
+
+Use Node.js `26.13.1` LTS from `.node-version` and pnpm `11.5.0`.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+The verification commands are:
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm check
+```
+
+`pnpm check` runs the same lint, type, test, and build gates required by CI. The
+scaffold has one identity smoke test; strategy tests begin with their behavior
+issues.

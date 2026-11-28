@@ -13,9 +13,9 @@ baseline before application development. The work covered the problem, v1 PRD,
 architecture and ADRs, strategy and data contracts, experience principles, test
 plan, delivery roadmap, contributor guidance, and the evidence-pack structure.
 
-The primary user has not reviewed these artifacts. This record is evidence of
-planning and documentation work, not market-data validation, implementation,
-test execution, or product approval.
+At the time of initial drafting, the primary user had not reviewed these
+artifacts. This record is evidence of planning and documentation work, not
+market-data validation, implementation, test execution, or product approval.
 
 ## Capabilities used
 
@@ -51,3 +51,11 @@ The exact Codex model identifier and reasoning level were not exposed in the
 session interface; the [model ledger](../model-ledger.md) records that limitation.
 The [skills ledger](../skills-ledger.md) distinguishes used skills from candidates
 planned for later stages.
+
+## Subsequent same-day approval
+
+On 2026-11-28, the sponsor reported intended-trader approval of the frozen PRD
+and authorized application scaffolding. The recorded challenge window is
+2026-11-28 through 2026-12-28 in `Asia/Kolkata`. Low-fidelity workflow validation,
+implementation, application tests, review, deployment, and automation remained
+outstanding at that point.

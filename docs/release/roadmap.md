@@ -5,13 +5,13 @@ last_reviewed: 2026-11-28
 
 # 30-Day Roadmap
 
-Day 1 is the workshop attendance date used in the challenge submission, and the
-deadline is one calendar month later. Record both exact dates in the evidence
-pack before implementation; they are not yet present in this repository. This
-plan favors one trustworthy, reproducible research workflow over broad strategy
-coverage. No implementation begins until the Plan gate is accepted.
+The challenge window runs from the workshop attendance date, 2026-11-28, through
+2026-12-28, interpreted in `Asia/Kolkata`. This plan favors one trustworthy,
+reproducible research workflow over broad strategy coverage. The sponsor
+authorized the application scaffold on 2026-11-28. Strategy behavior begins only
+after the remaining Plan-gate proof is recorded.
 
-The current planning baseline is the [v1 PRD](../product/prd.md),
+The approved planning baseline is the [v1 PRD](../product/prd.md),
 [architecture](../architecture/overview.md), and linked
 [engine contracts](../index.md#engine-contracts). Their frozen or baseline labels
 describe intended behavior, not completed validation or implementation.
@@ -28,12 +28,14 @@ describe intended behavior, not completed validation or implementation.
   technology stack, simulation assumptions, UX direction, test oracles, and key
   ADRs as one consistent set. Resolve every discrepancy found against the
   [test strategy](../qa/test-strategy.md).
-- **Day 6:** Break the work into vertical slices with acceptance tests and create
-  the initial model, skills, and lifecycle evidence entries.
+- **Day 6:** Validate the low-fidelity critical journey with the intended trader,
+  break the work into vertical slices with acceptance tests, and create the
+  initial model, skills, and lifecycle evidence entries.
 
-**Gate P — Plan approved:** intended-trader validation; accepted PRD and
-architecture; hand-checked options ledger and EMA oracle; accepted data licence
-boundary; testable acceptance criteria; no open core-simulation decisions.
+**Gate P — Plan approved:** intended-trader validation; accepted PRD,
+architecture, and critical journey; hand-checked options ledger and EMA oracle;
+accepted data licence boundary; testable acceptance criteria; no open
+core-simulation decisions.
 
 ## Days 7–17: Build the trustworthy core
 
@@ -50,7 +52,7 @@ reconciles to its ledger; no future data is read; malformed inputs fail clearly.
 
 ## Days 18–21: Build the product experience
 
-- **Day 18:** Validate low-fidelity task flow with the intended trader.
+- **Day 18:** Revalidate the implemented task flow with the intended trader.
 - **Days 19–20:** Implement the run setup, result explanation, event timeline,
   trade ledger, assumptions, and error/empty states using the approved design.
 - **Day 21:** Responsive, keyboard, contrast, motion, and chart-alternative pass.
@@ -91,4 +93,4 @@ the challenge window.
 runnable release, reproducible setup, tagged source, and a complete evidence pack
 whose claims point to durable proof.
 
-[Evidence pack](../evidence/index.md)
+[Delivery backlog](backlog.md) · [Evidence pack](../evidence/index.md)

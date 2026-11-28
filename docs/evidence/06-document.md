@@ -15,6 +15,17 @@ in-progress documentation foundation, not a completed lifecycle stage.
 The [foundation session record](sessions/2026-11-28-foundation.md) captures its
 scope, checks, and explicit non-claims.
 
+The scaffold checkpoint adds a
+[dependency register](../architecture/dependency-register.md), exact development
+commands, and a [low-fidelity product flow](../design/low-fidelity-flow.md). The
+flow remains a draft until it is validated with the intended trader. The
+[scaffold session record](sessions/2026-11-28-scaffold.md) separates completed
+local work from pending commit, review, CI, and release proof.
+A read-only local check found no missing relative Markdown link targets; a
+repeatable documentation-link command is still required before release.
+The [visual build timeline](visual-timeline.md) begins with a real foundation
+capture and defines evidence-safe filenames for later application milestones.
+
 ## Proof still required
 
 - setup instructions and a runnable example for the implemented application;

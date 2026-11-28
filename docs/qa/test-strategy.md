@@ -6,9 +6,10 @@ last_reviewed: 2026-11-28
 # Test Strategy
 
 This document defines the intended quality gates for the NIFTY Iron Condor
-14-to-4 DTE workflow and EMA20/50 signal logic. Implementation has not started.
-All committed fixtures must be deterministic and synthetic. Tests and examples
-must never contain broker credentials or redistributed exchange data.
+14-to-4 DTE workflow and EMA20/50 signal logic. The application scaffold exists,
+but strategy implementation has not started. All committed fixtures must be
+deterministic and synthetic. Tests and examples must never contain broker
+credentials or redistributed exchange data.
 
 ## Test layers
 
@@ -117,9 +118,10 @@ non-color status cues, and a table alternative for every material chart.
 ## Release gate
 
 The future CI command set must run unit, golden, property, browser, accessibility,
-type, build, and documentation-link checks. Exact commands belong in the PRD and
-repository guide after the stack exists. A release needs fresh passing output,
-the golden ledger reviewed by a human, and no real market data in tracked files.
+type, build, and documentation-link checks. The current scaffold commands are in
+the repository guide; add exact commands there as later test layers arrive. A
+release needs fresh passing output, the golden ledger reviewed by a human, and
+no real market data in tracked files.
 
 ## Specification status
 

@@ -1,8 +1,10 @@
 # V1 Product Requirements
 
-**Status** · Scope frozen for v1
+**Status** · Approved v1 baseline
 
 **Last reviewed** · 2026-11-28
+
+**Approval** · Intended-trader and sponsor approval reported on 2026-11-28
 
 ## Outcome
 
