@@ -1,6 +1,6 @@
 ---
-status: Draft / in progress
-last_reviewed: 2026-11-28
+status: In progress
+last_reviewed: 2026-11-29
 ---
 
 # 06 — Document
@@ -19,8 +19,9 @@ The scaffold checkpoint adds a
 [dependency register](../architecture/dependency-register.md), exact development
 commands, and a [low-fidelity product flow](../design/low-fidelity-flow.md). The
 flow remains a draft until it is validated with the intended trader. The
-[scaffold session record](sessions/2026-11-28-scaffold.md) separates completed
-local work from pending commit, review, CI, and release proof.
+[scaffold session record](sessions/2026-11-28-scaffold.md) records completed
+local checks, review corrections, final CI, and the merged foundation
+checkpoint. Release proof remains pending.
 A read-only local check found no missing relative Markdown link targets; a
 repeatable documentation-link command is still required before release.
 The [visual build timeline](visual-timeline.md) begins with a real foundation

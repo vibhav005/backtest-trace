@@ -51,8 +51,8 @@ proved that mixed-case private and imported files were denied and absent from
 watcher events while a public control file was observed. The first two full
 checks caught formatting and type errors in the new test; after correction, a
 fresh local `pnpm check` passed two files and three tests plus lint, type
-checking, build, and the post-run cleanup audit. The final follow-up must pass
-the PR's pinned-runtime check before merge. That follow-up became
+checking, build, and the post-run cleanup audit. At that checkpoint, the
+follow-up still needed to pass the PR's pinned-runtime check. It became
 [`9a17c1a`](https://github.com/vibhav005/backtest-trace/commit/9a17c1a1bd8e6ee72a90d837f0fbf8d0abd870e3),
 whose pinned Node 26.13.1 [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46176249918)
 passed. Its targeted review found that the test did not wait for watcher
@@ -68,7 +68,13 @@ passed. Its targeted review found that an early watched-directory shortcut could
 still snapshot a partial scan. The final test-only follow-up attaches the
 `ready` listener before checking pinned Chokidar's `_readyEmitted` state and
 removes that shortcut. Three focused runs and a fresh `pnpm check` passed with
-empty cleanup audits. The resulting PR check remains authoritative before merge.
+empty cleanup audits. The correction landed in
+[`b44f089`](https://github.com/vibhav005/backtest-trace/commit/b44f0898eb829f75942bd182405271bd7f608df4),
+whose pinned Node 26.13.1 [pull-request CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46177795545)
+passed. [PR #13](https://github.com/vibhav005/backtest-trace/pull/13) then merged
+as [`0cc4273`](https://github.com/vibhav005/backtest-trace/commit/0cc4273e97689e41b0febca1878d9d7af0e1decb),
+and its [main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46177867947)
+passed the same pinned-runtime gate.
 See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
 The [test strategy](../qa/test-strategy.md) remains intended coverage, not
 achieved strategy coverage.
@@ -86,4 +92,5 @@ achieved strategy coverage.
 Test results must identify the exact commit and environment. No result may rely on
 private or redistributed market data.
 
-**Gate status:** In progress; not passed.
+**Gate status:** In progress; the foundation test checkpoint is complete and
+strategy coverage has not started.

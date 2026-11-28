@@ -17,15 +17,17 @@ the named branch or release. Planned screens remain text-only until they exist.
 `chore/project-scaffold`.
 
 **Reproduced by:** corrected commit
-[`378e6b0`](https://github.com/vibhav005/backtest-trace/commit/378e6b0268361c0c773c30559c9269a093a63a1f).
+[`b44f089`](https://github.com/vibhav005/backtest-trace/commit/b44f0898eb829f75942bd182405271bd7f608df4).
 
 The first executable state establishes the product identity, build sequence,
 and four trust principles. It deliberately contains no strategy controls,
 charts, trades, or performance claims.
 
-**Proof:** [Issue #1](https://github.com/vibhav005/backtest-trace/issues/1) ·
-[PR #13](https://github.com/vibhav005/backtest-trace/pull/13) ·
-[passing CI](https://github.com/vibhav005/backtest-trace/actions/runs/46177013235) ·
+**Proof:** [closed issue #1](https://github.com/vibhav005/backtest-trace/issues/1) ·
+[merged PR #13](https://github.com/vibhav005/backtest-trace/pull/13) ·
+[PR CI](https://github.com/vibhav005/backtest-trace/actions/runs/46177795545) ·
+[merge commit](https://github.com/vibhav005/backtest-trace/commit/0cc4273e97689e41b0febca1878d9d7af0e1decb) ·
+[main CI](https://github.com/vibhav005/backtest-trace/actions/runs/46177867947) ·
 [scaffold session](sessions/2026-11-28-scaffold.md)
 
 ## Planned captures

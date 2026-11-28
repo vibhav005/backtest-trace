@@ -15,15 +15,14 @@ dependencies, and CI configuration. The exact scope is recorded in the
 The slice is tracked by [GitHub issue #1](https://github.com/vibhav005/backtest-trace/issues/1).
 
 No strategy, market-data, simulation, portfolio, or persistence behavior is
-implemented. Test correction commit
-[`378e6b0`](https://github.com/vibhav005/backtest-trace/commit/378e6b0268361c0c773c30559c9269a093a63a1f)
-passed its pinned-runtime [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46177013235).
-A targeted commit review found one remaining scan-order shortcut in the
-regression test. This final test-only follow-up attaches the readiness listener
-and then checks pinned Chokidar's `_readyEmitted` state, so the one-shot event
-cannot be missed.
-[PR #13](https://github.com/vibhav005/backtest-trace/pull/13) is the durable
-source for its final commit, check, review, and merge history.
+implemented. The final test correction landed in
+[`b44f089`](https://github.com/vibhav005/backtest-trace/commit/b44f0898eb829f75942bd182405271bd7f608df4),
+whose pinned-runtime [pull-request CI](https://github.com/vibhav005/backtest-trace/actions/runs/46177795545)
+passed. [PR #13](https://github.com/vibhav005/backtest-trace/pull/13) merged as
+[`0cc4273`](https://github.com/vibhav005/backtest-trace/commit/0cc4273e97689e41b0febca1878d9d7af0e1decb),
+and the resulting [main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46177867947)
+also passed. The merge closed
+[GitHub issue #1](https://github.com/vibhav005/backtest-trace/issues/1).
 
 ## Proof required
 
@@ -36,4 +35,5 @@ source for its final commit, check, review, and merge history.
 Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
-**Gate status:** In progress; not passed.
+**Gate status:** In progress; the foundation checkpoint is complete and later
+implementation slices remain.

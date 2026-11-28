@@ -47,8 +47,14 @@ Their correction landed in
 [`378e6b0`](https://github.com/vibhav005/backtest-trace/commit/378e6b0268361c0c773c30559c9269a093a63a1f),
 whose [pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46177013235)
 passed. An eighth targeted `medium` review found one P2 partial-scan shortcut in
-the regression test; this final test-only follow-up resolves it. The branch may
-merge only after its PR check and targeted review are clean.
+the regression test. Its correction landed in
+[`b44f089`](https://github.com/vibhav005/backtest-trace/commit/b44f0898eb829f75942bd182405271bd7f608df4).
+A bounded final audit reported no remaining blocker, and the pinned-runtime
+[pull-request CI](https://github.com/vibhav005/backtest-trace/actions/runs/46177795545)
+passed. [PR #13](https://github.com/vibhav005/backtest-trace/pull/13) merged as
+[`0cc4273`](https://github.com/vibhav005/backtest-trace/commit/0cc4273e97689e41b0febca1878d9d7af0e1decb),
+whose [main-branch CI](https://github.com/vibhav005/backtest-trace/actions/runs/46177867947)
+also passed.
 
 ## Proof required
 
@@ -62,4 +68,4 @@ merge only after its PR check and targeted review are clean.
 Accepted risks must name an owner and rationale. “No findings” is credible only
 when review scope and commands are preserved.
 
-**Gate status:** In progress; the final PR merge gate applies.
+**Gate status:** In progress; the foundation review checkpoint is complete.
