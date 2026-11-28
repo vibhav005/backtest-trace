@@ -12,9 +12,12 @@ dependency installation, lint, type checking, tests, and build on Node 26.13.1.
 Third-party actions are pinned to exact commit SHAs and the workflow grants only
 read access to repository contents.
 
-The workflow is still an uncommitted local artifact and has never run. No branch
-protection, deployment, scheduled maintenance, or failure/success dry run exists.
-This is automation implementation, not automation proof.
+The workflow is committed in
+[`4607abc`](https://github.com/vibhav005/backtest-trace/commit/4607abcc4ce8ecff4622b4f9026dfc9b6d87f0ba).
+Its first [pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/46159085459)
+passed on the pinned runtime. No branch protection, deployment, scheduled
+maintenance, or deliberate failure dry run exists, so the Automate gate remains
+in progress.
 
 ## Proof required
 

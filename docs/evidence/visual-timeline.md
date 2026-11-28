@@ -13,14 +13,20 @@ the named branch or release. Planned screens remain text-only until they exist.
 
 ![Backtest Trace foundation screen](images/01-foundation.png)
 
-**Captured:** 2026-11-28 on `chore/project-scaffold`
+**Captured:** 2026-11-28 from the reviewed working tree on
+`chore/project-scaffold`; reproducible correction commit and CI links are pending.
 
 The first executable state establishes the product identity, build sequence,
 and four trust principles. It deliberately contains no strategy controls,
 charts, trades, or performance claims.
 
-**Proof:** [Issue #1](https://github.com/vibhav005/backtest-trace/issues/1) ·
+**Tracking:** [Issue #1](https://github.com/vibhav005/backtest-trace/issues/1) ·
+[PR #13](https://github.com/vibhav005/backtest-trace/pull/13) ·
 [scaffold session](sessions/2026-11-28-scaffold.md)
+
+The initial [commit `4607abc`](https://github.com/vibhav005/backtest-trace/commit/4607abcc4ce8ecff4622b4f9026dfc9b6d87f0ba)
+and [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46159085459)
+prove the pre-correction scaffold, not this refreshed capture.
 
 ## Planned captures
 
@@ -42,4 +48,3 @@ charts, trades, or performance claims.
 - Record the date, branch or tag, related issue or PR, and what the image proves.
 - Never use a mockup, generated result, or unfinished state as release evidence.
 - Add narrow-screen and accessibility captures only when they prove a distinct requirement.
-

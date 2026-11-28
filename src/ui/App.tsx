@@ -101,7 +101,7 @@ export function App() {
 
       <footer>
         <span>Backtest Trace is a research tool, not investment advice.</span>
-        <span>Foundation branch · no live trading</span>
+        <span>Foundation build · no live trading</span>
       </footer>
     </div>
   );
