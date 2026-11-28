@@ -12,9 +12,10 @@ The initial backlog was published as GitHub issues on 2026-11-28. `B01` through
 
 ```text
 #1 -> #2
-#2 -> #3, #4, #7, #8
-#3 + #4 -> #5 -> #6
-#6 + #7 -> #8 -> #9
+#2 -> #3, #4
+#2 + #3 + #4 -> #5 -> #6
+#2 + #4 -> #7
+#2 + #6 + #7 -> #8 -> #9
 #8 + #9 + trader validation -> #10
 #3 through #10 -> #11 -> #12
 ```

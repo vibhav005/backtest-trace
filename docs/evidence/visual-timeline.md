@@ -14,19 +14,19 @@ the named branch or release. Planned screens remain text-only until they exist.
 ![Backtest Trace foundation screen](images/01-foundation.png)
 
 **Captured:** 2026-11-28 from the reviewed working tree on
-`chore/project-scaffold`; reproducible correction commit and CI links are pending.
+`chore/project-scaffold`.
+
+**Reproduced by:** corrected commit
+[`b54a56d`](https://github.com/vibhav005/backtest-trace/commit/b54a56d9f22215e28b4072c1038919c565c75b74).
 
 The first executable state establishes the product identity, build sequence,
 and four trust principles. It deliberately contains no strategy controls,
 charts, trades, or performance claims.
 
-**Tracking:** [Issue #1](https://github.com/vibhav005/backtest-trace/issues/1) ·
+**Proof:** [Issue #1](https://github.com/vibhav005/backtest-trace/issues/1) ·
 [PR #13](https://github.com/vibhav005/backtest-trace/pull/13) ·
+[passing CI](https://github.com/vibhav005/backtest-trace/actions/runs/46161276896) ·
 [scaffold session](sessions/2026-11-28-scaffold.md)
-
-The initial [commit `4607abc`](https://github.com/vibhav005/backtest-trace/commit/4607abcc4ce8ecff4622b4f9026dfc9b6d87f0ba)
-and [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46159085459)
-prove the pre-correction scaffold, not this refreshed capture.
 
 ## Planned captures
 

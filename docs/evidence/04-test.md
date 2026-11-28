@@ -16,10 +16,18 @@ discovery was expanded for future TypeScript and TSX suites under `src/` and
 `tests/`.
 
 The host used Node 25.2.1, which violates the repository's pinned Node 26.13.1
-engine. Those local results remain provisional. For commit
-[`4607abc`](https://github.com/vibhav005/backtest-trace/commit/4607abcc4ce8ecff4622b4f9026dfc9b6d87f0ba),
-the pinned Node 26.13.1 [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46159085459)
+engine. Those local results remain provisional. For corrected commit
+[`b54a56d`](https://github.com/vibhav005/backtest-trace/commit/b54a56d9f22215e28b4072c1038919c565c75b74),
+the pinned Node 26.13.1 [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46161276896)
 passed install, lint, type checking, one smoke test, and the production build.
+A later security review exposed an untested development-server boundary. A new
+test first failed because no deny list existed, then passed after private import
+paths and Vite's sensitive-file defaults were configured explicitly.
+After all full-review corrections, a fresh local `pnpm check` passed two test
+files and three tests plus lint, type checking, and the production build. A manual
+development-server probe returned `200` for the application and `403` for
+temporary files under both `data/private/` and `data/imported/`; those temporary
+files were then removed.
 See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
 The [test strategy](../qa/test-strategy.md) remains intended coverage, not
 achieved strategy coverage.

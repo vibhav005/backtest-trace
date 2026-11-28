@@ -78,25 +78,30 @@ stop the worker but must not produce a partial result labelled complete.
 ```text
 + RUN: NIFTY IRON CONDOR -----------------------------------+
 | Dataset / range / engine version / costs / target / stop
-| Coverage: 16 candidates | 11 complete | 4 skipped | 1 unresolved
-| [Weekly cohort] [Monthly cohort]              Status: INCOMPLETE
-| Expiry      Entry       Exit        Reason       Net P&L
+| [Weekly cohort] [Monthly cohort]
+| Weekly: 13 | 6 complete | 1 skipped | 1 unresolved | 5 not evaluated | INCOMPLETE
+| Monthly:  3 candidates | 3 complete | 0 skipped | 0 unresolved | COMPLETE
+| WEEKLY EXPIRY  Entry       Exit        Reason       Net P&L
 | 10 Feb      27 Jan      06 Feb      TARGET       ₹ ...   [Open]
 | 17 Feb      —           —           MISSING LEG  —       [Open]
 | 24 Feb      10 Feb      —           UNRESOLVED   —       [Open]
+| 03 Mar      —           —           NOT EVALUATED —       [Open]
 +-----------------------------------------------------------+
 ```
 
-Weekly and monthly results never share aggregate totals. The equity playbook
-uses its own table for filled round trips, unfilled signals, and positions still
-open at the dataset boundary. Empty, no-trade, validation-error, cancelled, and
-failed states each name the reason and the next useful action.
+Each options cohort owns its coverage counts and completion status; weekly and
+monthly results never share aggregate totals. The equity playbook uses its own
+table for filled round trips, unfilled signals, and positions still open at the
+dataset boundary. Empty, no-trade, validation-error, cancelled, and failed states
+each name the reason and the next useful action. After an unresolved options
+exit, later expiries in that cohort are not evaluated because overlap is
+forbidden; they are not counted as skips or completed trades.
 
 ## Receipt and audit trail
 
 ```text
 + RECEIPT: EXPIRY 10 FEB -----------------------------------+
-| ATM 24,000 | Entry target 14 DTE -> actual 13 DTE
+| ATM 24,000 | Entry target 14 DTE -> actual 14 DTE
 | Exit reasons: TARGET + SCHEDULED | Initial credit ₹ ...
 | Leg             Entry quote/fill      Exit quote/fill     Fee
 | Long 23,500 PE  ask ... -> ...        bid ... -> ...      ₹40
@@ -119,20 +124,33 @@ Export includes the dataset identity and provenance, run settings, strategy and
 engine versions, coverage report, events, receipts, and exact-value JSON. It does
 not export an imported private market-data file by default.
 
-## Intended trader validation checklist
+## Intended trader validation
 
-The intended trader should complete this with the synthetic demo before the Plan
-gate is marked passed:
+### Pre-build walkthrough for the Plan gate
 
-- Identify where to choose options versus equities without assistance.
+Use the populated wireframes above and the hand-calculated options and equity
+oracles in the [test strategy](../qa/test-strategy.md). No runnable demo is
+required for this walkthrough. The intended trader should:
+
+- Identify where options and equities are selected without assistance.
 - Explain which values must be entered before an options run can start.
 - Find the data-coverage warning before interpreting P&L.
-- Distinguish weekly, monthly, skipped, and unresolved option outcomes.
-- Open one receipt and recalculate gross P&L, ₹160 brokerage, and net P&L.
+- Distinguish the weekly and monthly counts, statuses, skipped entries, and
+  unresolved positions.
+- Use the golden ledger to recalculate gross P&L, ₹160 brokerage, and net P&L.
 - Explain why an unresolved trade has no invented closing price.
-- Find an unfilled equity signal and state why no trade was booked.
-- Export the audit bundle and identify the assumptions attached to it.
+- Use the equity oracle to explain why a missing next open becomes an unfilled
+  signal rather than a fabricated trade.
+- Identify what the proposed audit export must contain.
 - Name any label, step, or number that remains confusing.
+
+### Post-build usability check for the Usable gate
+
+After the synthetic demo, worker, export, and investigation desk exist, repeat
+the journey in the running application. The intended trader should configure
+both playbooks, interpret the cohort-specific coverage, find an unfilled equity
+signal, reconcile one receipt, export its audit bundle, and complete the journey
+without assistance.
 
 Record only the validation date, anonymized observations, resulting decisions,
 and approved changes in the public evidence pack. See the

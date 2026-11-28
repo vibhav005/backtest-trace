@@ -7,23 +7,30 @@ last_reviewed: 2026-11-28
 
 [Evidence index](index.md)
 
-The first review of [PR #13](https://github.com/vibhav005/backtest-trace/pull/13)
+Reviews of [PR #13](https://github.com/vibhav005/backtest-trace/pull/13)
 covered scaffold correctness, reproducibility, UI accessibility, evidence
-truthfulness, sensitive-data exposure, and scope. It found two P2 documentation
-and handoff issues plus two P3 accuracy/whitespace issues. Corrections are local;
-they are not yet committed, rechecked in CI, or independently rereviewed. See the
-[review session](sessions/2026-11-28-pr13-review.md).
+truthfulness, sensitive-data exposure, planning consistency, and scope. The
+first two correction rounds were committed as
+[`b54a56d`](https://github.com/vibhav005/backtest-trace/commit/b54a56d9f22215e28b4072c1038919c565c75b74),
+whose [pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46161276896)
+passed. See the [review session](sessions/2026-11-28-pr13-review.md).
 
-A focused CI, dependency, and security review found no actionable issue. It left
-licence choice, deployment base-path configuration, and a live registry audit as
-non-blocking release work already routed to later issues.
+An earlier focused CI, dependency, and security review found no actionable issue
+within its narrower scope. It left licence choice, deployment base-path
+configuration, and a live registry audit as non-blocking release work already
+routed to later issues. The later high-effort review then exposed the Vite
+private-data serving boundary recorded below.
 
 A formal Codex CLI review attempt failed before analysis because its configured
 `gpt-5.5` model was unsupported for the connected account. That attempt is
 recorded as a tooling failure, not a completed review. A supported
 `gpt-6.2-astra` correction review at `medium` reasoning found two follow-up
-evidence issues; both are corrected locally. Final review of the pushed commit
-against `main` remains pending.
+evidence issues. A subsequent full review at `high` reasoning found four P2 and
+two P3 issues, including a development-server private-data boundary. Those six
+corrections received a `medium` correction review, which found two P2 and two P3
+follow-ups. A final local audit then found one P3 cleanup weakness in the runtime
+privacy test. All eleven corrections are local; final CI and rereview remain
+pending.
 
 ## Proof required
 
