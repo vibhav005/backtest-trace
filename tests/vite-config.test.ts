@@ -124,10 +124,9 @@ describe("Vite development-server boundaries", () => {
 
       const normalizePath = (path: string) => path.replaceAll("\\", "/").toLowerCase();
       const normalizedPublicDirectory = normalizePath(publicControlDirectory);
-      const isPublicControlWatched = () =>
-        Object.keys(activeServer.watcher.getWatched()).some(
-          (directory) => normalizePath(directory) === normalizedPublicDirectory,
-        );
+      const readyAwareWatcher = activeServer.watcher as typeof activeServer.watcher & {
+        _readyEmitted?: boolean;
+      };
       const watcherReady = new Promise<void>((resolve, reject) => {
         let settled = false;
         const finish = () => {
@@ -136,7 +135,7 @@ describe("Vite development-server boundaries", () => {
           }
           settled = true;
           clearTimeout(timeout);
-          activeServer.watcher.off("ready", finish);
+          readyAwareWatcher.off("ready", finish);
           resolve();
         };
         const timeout = setTimeout(() => {
@@ -144,11 +143,11 @@ describe("Vite development-server boundaries", () => {
             return;
           }
           settled = true;
-          activeServer.watcher.off("ready", finish);
-          reject(new Error("Vite watcher did not become ready for the public control directory"));
+          readyAwareWatcher.off("ready", finish);
+          reject(new Error("Vite watcher did not complete its initial scan"));
         }, 5_000);
-        activeServer.watcher.once("ready", finish);
-        if (isPublicControlWatched()) {
+        readyAwareWatcher.once("ready", finish);
+        if (readyAwareWatcher._readyEmitted === true) {
           finish();
         }
       });

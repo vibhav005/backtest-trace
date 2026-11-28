@@ -43,8 +43,12 @@ that follow-up landed in
 whose [pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46176249918)
 passed. A seventh targeted `medium` review accepted the production matcher and
 found two P2 reliability flaws plus one P3 cleanup flaw in the test harness.
-This final test-only follow-up resolves them. The branch may merge only after
-its PR check and targeted review are clean.
+Their correction landed in
+[`378e6b0`](https://github.com/vibhav005/backtest-trace/commit/378e6b0268361c0c773c30559c9269a093a63a1f),
+whose [pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46177013235)
+passed. An eighth targeted `medium` review found one P2 partial-scan shortcut in
+the regression test; this final test-only follow-up resolves it. The branch may
+merge only after its PR check and targeted review are clean.
 
 ## Proof required
 

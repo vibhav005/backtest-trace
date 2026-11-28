@@ -61,7 +61,14 @@ final test-only follow-up now waits for Vite's ready state, asserts the public
 and excluded directories through `getWatched()`, and deletes one disposable
 fixture root with Windows retry handling. Three focused runs and a fresh local
 `pnpm check` passed two files and three tests plus lint, type checking, build,
-and cleanup audits. The resulting PR check remains authoritative before merge.
+and cleanup audits. That correction became
+[`378e6b0`](https://github.com/vibhav005/backtest-trace/commit/378e6b0268361c0c773c30559c9269a093a63a1f),
+whose pinned Node 26.13.1 [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46177013235)
+passed. Its targeted review found that an early watched-directory shortcut could
+still snapshot a partial scan. The final test-only follow-up attaches the
+`ready` listener before checking pinned Chokidar's `_readyEmitted` state and
+removes that shortcut. Three focused runs and a fresh `pnpm check` passed with
+empty cleanup audits. The resulting PR check remains authoritative before merge.
 See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
 The [test strategy](../qa/test-strategy.md) remains intended coverage, not
 achieved strategy coverage.

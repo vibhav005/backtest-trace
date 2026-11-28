@@ -15,14 +15,15 @@ dependencies, and CI configuration. The exact scope is recorded in the
 The slice is tracked by [GitHub issue #1](https://github.com/vibhav005/backtest-trace/issues/1).
 
 No strategy, market-data, simulation, portfolio, or persistence behavior is
-implemented. Correction commit
-[`9a17c1a`](https://github.com/vibhav005/backtest-trace/commit/9a17c1a1bd8e6ee72a90d837f0fbf8d0abd870e3)
-passed its pinned-runtime [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46176249918).
-A targeted commit review accepted the case-insensitive production matcher but
-found readiness, assertion-order, and cleanup flaws in its regression test.
-This final test-only follow-up uses Vite's ready state and watched-directory map
-inside one disposable fixture root. [PR #13](https://github.com/vibhav005/backtest-trace/pull/13)
-is the durable source for its final commit, check, review, and merge history.
+implemented. Test correction commit
+[`378e6b0`](https://github.com/vibhav005/backtest-trace/commit/378e6b0268361c0c773c30559c9269a093a63a1f)
+passed its pinned-runtime [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46177013235).
+A targeted commit review found one remaining scan-order shortcut in the
+regression test. This final test-only follow-up attaches the readiness listener
+and then checks pinned Chokidar's `_readyEmitted` state, so the one-shot event
+cannot be missed.
+[PR #13](https://github.com/vibhav005/backtest-trace/pull/13) is the durable
+source for its final commit, check, review, and merge history.
 
 ## Proof required
 
