@@ -41,8 +41,18 @@ the production build. A post-test audit then found that Vite's dependency
 optimizer could recreate the temporary cache after shutdown. Dependency
 discovery was disabled for this test server, shutdown was sequenced before
 cleanup, three consecutive focused runs left no cache, and the final full check
-plus cleanup audit passed. Pinned-runtime CI remains required for the next
-commit.
+plus cleanup audit passed. At that checkpoint, pinned-runtime CI remained
+required. That correction became
+[`7cf32dd`](https://github.com/vibhav005/backtest-trace/commit/7cf32ddbbd3c430c69e240a01c3b0a38ab592adf),
+whose pinned Node 26.13.1 [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46175423036)
+passed. Its targeted review exposed a case-sensitive watcher edge. A new
+mixed-case matcher assertion failed first; after correction, the runtime test
+proved that mixed-case private and imported files were denied and absent from
+watcher events while a public control file was observed. The first two full
+checks caught formatting and type errors in the new test; after correction, a
+fresh local `pnpm check` passed two files and three tests plus lint, type
+checking, build, and the post-run cleanup audit. The final follow-up must pass
+the PR's pinned-runtime check before merge.
 See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
 The [test strategy](../qa/test-strategy.md) remains intended coverage, not
 achieved strategy coverage.

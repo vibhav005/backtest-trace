@@ -17,7 +17,11 @@ export default defineConfig({
       ],
     },
     watch: {
-      ignored: ["**/data/imported/**", "**/data/private/**"],
+      ignored: [
+        "**/data/imported/**",
+        "**/data/private/**",
+        /(?:^|[\\/])data[\\/](?:imported|private)(?:[\\/]|$)/i,
+      ],
     },
   },
   test: {

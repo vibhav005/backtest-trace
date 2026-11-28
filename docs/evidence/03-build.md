@@ -16,12 +16,12 @@ The slice is tracked by [GitHub issue #1](https://github.com/vibhav005/backtest-
 
 No strategy, market-data, simulation, portfolio, or persistence behavior is
 implemented. Correction commit
-[`43a5015`](https://github.com/vibhav005/backtest-trace/commit/43a50159fda69ac6c494eb1e1b0f8a78301736da)
-is under review in [PR #13](https://github.com/vibhav005/backtest-trace/pull/13),
-and its pinned-runtime [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46174313891)
-passed. A high-effort review of that commit found four P2 and one P3 follow-up;
-one subsequent audit found a P3 test-cleanup race. Their corrections are local
-at this checkpoint.
+[`7cf32dd`](https://github.com/vibhav005/backtest-trace/commit/7cf32ddbbd3c430c69e240a01c3b0a38ab592adf)
+passed its pinned-runtime [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46175423036).
+A targeted commit review then found one cross-platform watcher gap. This final
+follow-up adds a case-insensitive private-data matcher and a mixed-case runtime
+regression with a public control file. [PR #13](https://github.com/vibhav005/backtest-trace/pull/13)
+is the durable source for its final commit, check, review, and merge history.
 
 ## Proof required
 

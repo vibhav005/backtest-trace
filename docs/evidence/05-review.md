@@ -34,7 +34,13 @@ privacy test. Those corrections landed in
 whose [pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46174313891)
 passed. A fifth `high` review against that commit found four P2 issues and one
 P3 evidence issue. A follow-up audit found one P3 test-cache cleanup race. Their
-corrections are local; final CI and rereview remain pending.
+corrections landed in
+[`7cf32dd`](https://github.com/vibhav005/backtest-trace/commit/7cf32ddbbd3c430c69e240a01c3b0a38ab592adf),
+whose [pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46175423036)
+passed. A sixth targeted `medium` review found one P2 mixed-case watcher gap;
+this final follow-up adds the case-insensitive matcher and runtime regression.
+The branch may merge only after the follow-up's PR check and targeted review are
+clean.
 
 ## Proof required
 
@@ -48,4 +54,4 @@ corrections are local; final CI and rereview remain pending.
 Accepted risks must name an owner and rationale. “No findings” is credible only
 when review scope and commands are preserved.
 
-**Gate status:** In progress; corrections and fresh review pending.
+**Gate status:** In progress; the final PR merge gate applies.

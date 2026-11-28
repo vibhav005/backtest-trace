@@ -13,8 +13,8 @@ Third-party actions are pinned to exact commit SHAs and the workflow grants only
 read access to repository contents.
 
 The workflow is present in correction commit
-[`43a5015`](https://github.com/vibhav005/backtest-trace/commit/43a50159fda69ac6c494eb1e1b0f8a78301736da).
-Its [pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/46174313891)
+[`7cf32dd`](https://github.com/vibhav005/backtest-trace/commit/7cf32ddbbd3c430c69e240a01c3b0a38ab592adf).
+Its [pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/46175423036)
 passed on the pinned runtime. No branch protection, deployment, scheduled
 maintenance, or deliberate failure dry run exists, so the Automate gate remains
 in progress.
