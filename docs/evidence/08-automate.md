@@ -12,12 +12,14 @@ dependency installation, lint, type checking, tests, and build on Node 26.13.1.
 Third-party actions are pinned to exact commit SHAs and the workflow grants only
 read access to repository contents.
 
-The workflow is present in correction commit
-[`378e6b0`](https://github.com/vibhav005/backtest-trace/commit/378e6b0268361c0c773c30559c9269a093a63a1f).
-Its [pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/46177013235)
-passed on the pinned runtime. No branch protection, deployment, scheduled
-maintenance, or deliberate failure dry run exists, so the Automate gate remains
-in progress.
+The workflow is present in final correction commit
+[`b44f089`](https://github.com/vibhav005/backtest-trace/commit/b44f0898eb829f75942bd182405271bd7f608df4).
+Its [pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/46177795545)
+passed on the pinned runtime. After [PR #13](https://github.com/vibhav005/backtest-trace/pull/13)
+merged as [`0cc4273`](https://github.com/vibhav005/backtest-trace/commit/0cc4273e97689e41b0febca1878d9d7af0e1decb),
+the [main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/46177867947)
+also passed. No branch protection, deployment, scheduled maintenance, or
+deliberate failure dry run exists, so the Automate gate remains in progress.
 
 ## Proof required
 

@@ -2,9 +2,9 @@
 
 **Trace every rule, fill, fee, and result.**
 
-**Status** · V1 scope approved, application foundation in progress
+**Status** · V1 scope approved, application foundation merged
 
-**Last reviewed** · 2026-11-28
+**Last reviewed** · 2026-11-29
 
 Backtest Trace is an explainable strategy-backtesting project for a trader who
 wants to see how each rule produced every simulated trade. V1 centers on a
@@ -73,5 +73,5 @@ pnpm check
 ```
 
 `pnpm check` runs the same lint, type, test, and build gates required by CI. The
-scaffold has one identity smoke test; strategy tests begin with their behavior
-issues.
+foundation has one identity test and two Vite privacy-boundary tests; strategy
+tests begin with their behavior issues.
