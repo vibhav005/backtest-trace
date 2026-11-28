@@ -1,4 +1,5 @@
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { access, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 
 import { createServer } from "vite";
@@ -7,8 +8,9 @@ import { describe, expect, it } from "vitest";
 import config from "../vite.config";
 
 describe("Vite development-server boundaries", () => {
-  it("denies private data paths while retaining Vite sensitive-file defaults", () => {
+  it("denies and ignores private data paths while retaining Vite sensitive-file defaults", () => {
     const denyPatterns = config.server?.fs?.deny;
+    const ignoredWatchPatterns = config.server?.watch?.ignored;
 
     expect(denyPatterns).toEqual(
       expect.arrayContaining([
@@ -22,6 +24,9 @@ describe("Vite development-server boundaries", () => {
         "**/data/private/**",
       ]),
     );
+    expect(ignoredWatchPatterns).toEqual(
+      expect.arrayContaining(["**/data/imported/**", "**/data/private/**"]),
+    );
   });
 
   it("serves the app but refuses synthetic files in both private data directories", async () => {
@@ -31,6 +36,7 @@ describe("Vite development-server boundaries", () => {
     const markerName = "synthetic-marker.txt";
     let privateDirectory: string | undefined;
     let importedDirectory: string | undefined;
+    let cacheDirectory: string | undefined;
     let server: Awaited<ReturnType<typeof createServer>> | undefined;
     let testFailed = false;
     let testFailure: unknown;
@@ -44,6 +50,7 @@ describe("Vite development-server boundaries", () => {
 
       privateDirectory = await mkdtemp(join(privateRoot, "backtest-trace-test-"));
       importedDirectory = await mkdtemp(join(importedRoot, "backtest-trace-test-"));
+      cacheDirectory = await mkdtemp(join(tmpdir(), "backtest-trace-vite-cache-"));
 
       await Promise.all([
         writeFile(join(privateDirectory, markerName), "synthetic private marker\n", "utf8"),
@@ -52,8 +59,12 @@ describe("Vite development-server boundaries", () => {
 
       server = await createServer({
         ...config,
+        cacheDir: cacheDirectory,
         configFile: false,
         logLevel: "silent",
+        optimizeDeps: {
+          noDiscovery: true,
+        },
         server: {
           ...config.server,
           host: "127.0.0.1",
@@ -61,6 +72,8 @@ describe("Vite development-server boundaries", () => {
           strictPort: false,
         },
       });
+
+      expect(basename(server.config.cacheDir)).toBe(basename(cacheDirectory));
 
       await server.listen();
 
@@ -86,16 +99,17 @@ describe("Vite development-server boundaries", () => {
       testFailed = true;
       testFailure = error;
     } finally {
-      const cleanupResults = await Promise.allSettled([
-        server?.close() ?? Promise.resolve(),
+      const shutdownResults = await Promise.allSettled([server?.close() ?? Promise.resolve()]);
+      const directoryCleanupResults = await Promise.allSettled([
         privateDirectory
           ? rm(privateDirectory, { recursive: true, force: true })
           : Promise.resolve(),
         importedDirectory
           ? rm(importedDirectory, { recursive: true, force: true })
           : Promise.resolve(),
+        cacheDirectory ? rm(cacheDirectory, { recursive: true, force: true }) : Promise.resolve(),
       ]);
-      cleanupFailure = cleanupResults.find(
+      cleanupFailure = [...shutdownResults, ...directoryCleanupResults].find(
         (result): result is PromiseRejectedResult => result.status === "rejected",
       );
     }
@@ -105,6 +119,9 @@ describe("Vite development-server boundaries", () => {
     }
     if (cleanupFailure) {
       throw cleanupFailure.reason;
+    }
+    if (cacheDirectory) {
+      await expect(access(cacheDirectory)).rejects.toMatchObject({ code: "ENOENT" });
     }
   });
 });

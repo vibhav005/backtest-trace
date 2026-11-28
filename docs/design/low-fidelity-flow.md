@@ -83,7 +83,7 @@ stop the worker but must not produce a partial result labelled complete.
 | Monthly:  3 candidates | 3 complete | 0 skipped | 0 unresolved | COMPLETE
 | WEEKLY EXPIRY  Entry       Exit        Reason       Net P&L
 | 10 Feb      27 Jan      06 Feb      TARGET       ₹ ...   [Open]
-| 17 Feb      —           —           MISSING LEG  —       [Open]
+| 17 Feb      —           —           OVERLAP      —       [Open]
 | 24 Feb      10 Feb      —           UNRESOLVED   —       [Open]
 | 03 Mar      —           —           NOT EVALUATED —       [Open]
 +-----------------------------------------------------------+
@@ -109,6 +109,7 @@ forbidden; they are not counted as skips or completed trades.
 | Short 24,400 CE bid ... -> ...        ask ... -> ...      ₹40
 | Long 24,500 CE  ask ... -> ...        bid ... -> ...      ₹40
 | Gross P&L ₹ ...   Brokerage ₹160   Net P&L ₹ ...
+| Net excludes taxes and statutory or exchange charges.
 | [Source snapshots] [Copy receipt] [Export audit bundle]
 +-----------------------------------------------------------+
 ```

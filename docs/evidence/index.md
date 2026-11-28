@@ -15,7 +15,7 @@ and release URLs will be added only after they exist.
 | Plan | In progress — PRD approved, backlog published | [02 — Plan](02-plan.md) |
 | Build | In progress — scaffold implemented | [03 — Build](03-build.md) |
 | Test | In progress — local and pinned-runtime scaffold checks | [04 — Test](04-test.md) |
-| Review | In progress — PR #13 findings under correction | [05 — Review](05-review.md) |
+| Review | In progress — latest PR #13 findings under correction | [05 — Review](05-review.md) |
 | Document | Draft / in progress | [06 — Document](06-document.md) |
 | Ship | Not started | [07 — Ship](07-ship.md) |
 | Automate | In progress — first PR CI passed | [08 — Automate](08-automate.md) |

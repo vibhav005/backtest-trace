@@ -28,6 +28,21 @@ files and three tests plus lint, type checking, and the production build. A manu
 development-server probe returned `200` for the application and `403` for
 temporary files under both `data/private/` and `data/imported/`; those temporary
 files were then removed.
+Correction commit
+[`43a5015`](https://github.com/vibhav005/backtest-trace/commit/43a50159fda69ac6c494eb1e1b0f8a78301736da)
+then passed its pinned Node 26.13.1 [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46174313891)
+with two test files and three tests. Final review found that the denied private
+paths also needed watcher exclusions and that the runtime test needed an
+isolated Vite dependency cache. The watcher assertion failed first, then the
+focused two-test file passed after both corrections. The first full check caught
+one formatter mismatch in the cleanup expression; after correction, a fresh
+local `pnpm check` passed two files and three tests plus lint, type checking, and
+the production build. A post-test audit then found that Vite's dependency
+optimizer could recreate the temporary cache after shutdown. Dependency
+discovery was disabled for this test server, shutdown was sequenced before
+cleanup, three consecutive focused runs left no cache, and the final full check
+plus cleanup audit passed. Pinned-runtime CI remains required for the next
+commit.
 See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
 The [test strategy](../qa/test-strategy.md) remains intended coverage, not
 achieved strategy coverage.

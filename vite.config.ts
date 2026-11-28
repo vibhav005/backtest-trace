@@ -16,6 +16,9 @@ export default defineConfig({
         "**/data/private/**",
       ],
     },
+    watch: {
+      ignored: ["**/data/imported/**", "**/data/private/**"],
+    },
   },
   test: {
     environment: "node",

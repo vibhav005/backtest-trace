@@ -15,12 +15,13 @@ dependencies, and CI configuration. The exact scope is recorded in the
 The slice is tracked by [GitHub issue #1](https://github.com/vibhav005/backtest-trace/issues/1).
 
 No strategy, market-data, simulation, portfolio, or persistence behavior is
-implemented. The corrected commit
-[`b54a56d`](https://github.com/vibhav005/backtest-trace/commit/b54a56d9f22215e28b4072c1038919c565c75b74)
+implemented. Correction commit
+[`43a5015`](https://github.com/vibhav005/backtest-trace/commit/43a50159fda69ac6c494eb1e1b0f8a78301736da)
 is under review in [PR #13](https://github.com/vibhav005/backtest-trace/pull/13),
-and its pinned-runtime [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46161276896)
-passed. A later full review produced additional local corrections that remain
-uncommitted at this checkpoint.
+and its pinned-runtime [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46174313891)
+passed. A high-effort review of that commit found four P2 and one P3 follow-up;
+one subsequent audit found a P3 test-cleanup race. Their corrections are local
+at this checkpoint.
 
 ## Proof required
 

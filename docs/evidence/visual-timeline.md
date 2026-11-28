@@ -17,7 +17,7 @@ the named branch or release. Planned screens remain text-only until they exist.
 `chore/project-scaffold`.
 
 **Reproduced by:** corrected commit
-[`b54a56d`](https://github.com/vibhav005/backtest-trace/commit/b54a56d9f22215e28b4072c1038919c565c75b74).
+[`43a5015`](https://github.com/vibhav005/backtest-trace/commit/43a50159fda69ac6c494eb1e1b0f8a78301736da).
 
 The first executable state establishes the product identity, build sequence,
 and four trust principles. It deliberately contains no strategy controls,
@@ -25,7 +25,7 @@ charts, trades, or performance claims.
 
 **Proof:** [Issue #1](https://github.com/vibhav005/backtest-trace/issues/1) ·
 [PR #13](https://github.com/vibhav005/backtest-trace/pull/13) ·
-[passing CI](https://github.com/vibhav005/backtest-trace/actions/runs/46161276896) ·
+[passing CI](https://github.com/vibhav005/backtest-trace/actions/runs/46174313891) ·
 [scaffold session](sessions/2026-11-28-scaffold.md)
 
 ## Planned captures

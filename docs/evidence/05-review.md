@@ -29,8 +29,12 @@ evidence issues. A subsequent full review at `high` reasoning found four P2 and
 two P3 issues, including a development-server private-data boundary. Those six
 corrections received a `medium` correction review, which found two P2 and two P3
 follow-ups. A final local audit then found one P3 cleanup weakness in the runtime
-privacy test. All eleven corrections are local; final CI and rereview remain
-pending.
+privacy test. Those corrections landed in
+[`43a5015`](https://github.com/vibhav005/backtest-trace/commit/43a50159fda69ac6c494eb1e1b0f8a78301736da),
+whose [pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46174313891)
+passed. A fifth `high` review against that commit found four P2 issues and one
+P3 evidence issue. A follow-up audit found one P3 test-cache cleanup race. Their
+corrections are local; final CI and rereview remain pending.
 
 ## Proof required
 
