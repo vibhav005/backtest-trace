@@ -1,6 +1,6 @@
 ---
 status: Active
-last_reviewed: 2026-11-28
+last_reviewed: 2026-11-29
 ---
 
 # Model Ledger
@@ -18,6 +18,7 @@ or reasoning level is not visible, say so instead of inferring it.
 | 2026-11-28 | Review | Review the second uncommitted PR #13 correction set | Codex CLI `gpt-6.2-astra` | `medium` | The bounded security-test and documentation corrections fit medium reasoning; it found two P2 and two P3 follow-ups | [PR #13 review session](sessions/2026-11-28-pr13-review.md) |
 | 2026-11-28 | Review | Full review of correction commit `43a5015` against `main` | Codex CLI `gpt-6.2-astra` | `high` | The full 51-file scaffold and private-data boundary justified deep reasoning; it found four P2 and one P3 follow-up | [PR #13 review session](sessions/2026-11-28-pr13-review.md) |
 | 2026-11-28 | Review | Targeted review of correction commit `7cf32dd` | Codex CLI `gpt-6.2-astra` | `medium` | The bounded 12-file correction set fit medium reasoning; it found one P2 case-sensitivity gap in the watcher boundary | [PR #13 review session](sessions/2026-11-28-pr13-review.md) |
+| 2026-11-29 | Review | Targeted review of correction commit `9a17c1a` | Codex CLI `gpt-6.2-astra` | `medium` | The bounded final follow-up fit medium reasoning; it accepted the production matcher and found two P2 reliability flaws plus one P3 cleanup flaw in the regression test | [PR #13 review session](sessions/2026-11-28-pr13-review.md) |
 
 Future entries must include the task boundary and explain why the chosen reasoning
 effort fit that work. Link the resulting commit, PR, review, test run, or document.

@@ -1,6 +1,6 @@
 import { access, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, join, relative } from "node:path";
 
 import { createServer } from "vite";
 import { describe, expect, it } from "vitest";
@@ -47,8 +47,6 @@ describe("Vite development-server boundaries", () => {
     const projectRoot = process.cwd();
     const privateRoot = join(projectRoot, "data", "private");
     const importedRoot = join(projectRoot, "data", "imported");
-    const mixedCasePrivateRoot = join(projectRoot, "data", "Private");
-    const mixedCaseImportedRoot = join(projectRoot, "data", "IMPORTED");
     const markerName = "synthetic-marker.txt";
     const privateWatchMarkerName = "private-watch-marker.html";
     const importedWatchMarkerName = "imported-watch-marker.html";
@@ -58,6 +56,7 @@ describe("Vite development-server boundaries", () => {
     let mixedCasePrivateDirectory: string | undefined;
     let mixedCaseImportedDirectory: string | undefined;
     let publicControlDirectory: string | undefined;
+    let watchFixtureDirectory: string | undefined;
     let cacheDirectory: string | undefined;
     let server: Awaited<ReturnType<typeof createServer>> | undefined;
     let testFailed = false;
@@ -68,22 +67,40 @@ describe("Vite development-server boundaries", () => {
       await Promise.all([
         mkdir(privateRoot, { recursive: true }),
         mkdir(importedRoot, { recursive: true }),
-        mkdir(mixedCasePrivateRoot, { recursive: true }),
-        mkdir(mixedCaseImportedRoot, { recursive: true }),
       ]);
 
       privateDirectory = await mkdtemp(join(privateRoot, "backtest-trace-test-"));
       importedDirectory = await mkdtemp(join(importedRoot, "backtest-trace-test-"));
-      mixedCasePrivateDirectory = await mkdtemp(join(mixedCasePrivateRoot, "backtest-trace-test-"));
-      mixedCaseImportedDirectory = await mkdtemp(
-        join(mixedCaseImportedRoot, "backtest-trace-test-"),
-      );
-      publicControlDirectory = await mkdtemp(join(projectRoot, "backtest-trace-watch-control-"));
+      watchFixtureDirectory = await mkdtemp(join(projectRoot, "backtest-trace-watch-fixture-"));
+      mixedCasePrivateDirectory = join(watchFixtureDirectory, "data", "Private");
+      mixedCaseImportedDirectory = join(watchFixtureDirectory, "data", "IMPORTED");
+      publicControlDirectory = join(watchFixtureDirectory, "public");
       cacheDirectory = await mkdtemp(join(tmpdir(), "backtest-trace-vite-cache-"));
+
+      await Promise.all([
+        mkdir(mixedCasePrivateDirectory, { recursive: true }),
+        mkdir(mixedCaseImportedDirectory, { recursive: true }),
+        mkdir(publicControlDirectory, { recursive: true }),
+      ]);
 
       await Promise.all([
         writeFile(join(privateDirectory, markerName), "synthetic private marker\n", "utf8"),
         writeFile(join(importedDirectory, markerName), "synthetic imported marker\n", "utf8"),
+        writeFile(
+          join(mixedCasePrivateDirectory, privateWatchMarkerName),
+          "synthetic mixed-case private marker\n",
+          "utf8",
+        ),
+        writeFile(
+          join(mixedCaseImportedDirectory, importedWatchMarkerName),
+          "synthetic mixed-case imported marker\n",
+          "utf8",
+        ),
+        writeFile(
+          join(publicControlDirectory, publicWatchMarkerName),
+          "synthetic public watcher control\n",
+          "utf8",
+        ),
       ]);
 
       server = await createServer({
@@ -101,65 +118,67 @@ describe("Vite development-server boundaries", () => {
           strictPort: false,
         },
       });
+      const activeServer = server;
 
-      expect(basename(server.config.cacheDir)).toBe(basename(cacheDirectory));
+      expect(basename(activeServer.config.cacheDir)).toBe(basename(cacheDirectory));
 
-      await server.listen();
-
-      const watcherEvents: string[] = [];
-      let resolvePublicControl: (() => void) | undefined;
-      let controlTimeout: ReturnType<typeof setTimeout> | undefined;
-      const publicControlObserved = new Promise<void>((resolve, reject) => {
-        resolvePublicControl = resolve;
-        controlTimeout = setTimeout(
-          () => reject(new Error("Vite watcher did not observe the public control file")),
-          5_000,
+      const normalizePath = (path: string) => path.replaceAll("\\", "/").toLowerCase();
+      const normalizedPublicDirectory = normalizePath(publicControlDirectory);
+      const isPublicControlWatched = () =>
+        Object.keys(activeServer.watcher.getWatched()).some(
+          (directory) => normalizePath(directory) === normalizedPublicDirectory,
         );
-      });
-      const watcherListener = (_eventName: string, path: string) => {
-        watcherEvents.push(path);
-        if (basename(path) === publicWatchMarkerName) {
-          if (controlTimeout) {
-            clearTimeout(controlTimeout);
+      const watcherReady = new Promise<void>((resolve, reject) => {
+        let settled = false;
+        const finish = () => {
+          if (settled) {
+            return;
           }
-          resolvePublicControl?.();
+          settled = true;
+          clearTimeout(timeout);
+          activeServer.watcher.off("ready", finish);
+          resolve();
+        };
+        const timeout = setTimeout(() => {
+          if (settled) {
+            return;
+          }
+          settled = true;
+          activeServer.watcher.off("ready", finish);
+          reject(new Error("Vite watcher did not become ready for the public control directory"));
+        }, 5_000);
+        activeServer.watcher.once("ready", finish);
+        if (isPublicControlWatched()) {
+          finish();
         }
-      };
-      server.watcher.on("all", watcherListener);
+      });
 
-      try {
-        await Promise.all([
-          writeFile(
-            join(mixedCasePrivateDirectory, privateWatchMarkerName),
-            "synthetic mixed-case private marker\n",
-            "utf8",
+      await Promise.all([activeServer.listen(), watcherReady]);
+
+      const watchedEntries = Object.entries(activeServer.watcher.getWatched());
+      const publicControlEntry = watchedEntries.find(
+        ([directory]) => normalizePath(directory) === normalizedPublicDirectory,
+      );
+      expect(publicControlEntry?.[1]).toContain(publicWatchMarkerName);
+
+      const normalizedPrivateDirectories = [
+        normalizePath(mixedCasePrivateDirectory),
+        normalizePath(mixedCaseImportedDirectory),
+      ];
+      const normalizedWatchedDirectories = watchedEntries.map(([directory]) =>
+        normalizePath(directory),
+      );
+      for (const privateDirectoryPath of normalizedPrivateDirectories) {
+        expect(
+          normalizedWatchedDirectories.some(
+            (watchedDirectory) =>
+              watchedDirectory === privateDirectoryPath ||
+              watchedDirectory.startsWith(`${privateDirectoryPath}/`),
           ),
-          writeFile(
-            join(mixedCaseImportedDirectory, importedWatchMarkerName),
-            "synthetic mixed-case imported marker\n",
-            "utf8",
-          ),
-          writeFile(
-            join(publicControlDirectory, publicWatchMarkerName),
-            "synthetic public watcher control\n",
-            "utf8",
-          ),
-        ]);
-        await publicControlObserved;
-        await new Promise((resolve) => setTimeout(resolve, 100));
-      } finally {
-        if (controlTimeout) {
-          clearTimeout(controlTimeout);
-        }
-        server.watcher.off("all", watcherListener);
+        ).toBe(false);
       }
 
-      const watchedBasenames = watcherEvents.map((path) => basename(path));
-      expect(watchedBasenames).toContain(publicWatchMarkerName);
-      expect(watchedBasenames).not.toContain(privateWatchMarkerName);
-      expect(watchedBasenames).not.toContain(importedWatchMarkerName);
-
-      const address = server.httpServer?.address();
+      const address = activeServer.httpServer?.address();
       if (!address || typeof address === "string") {
         throw new Error("Vite test server did not expose a TCP port");
       }
@@ -167,8 +186,8 @@ describe("Vite development-server boundaries", () => {
       const baseUrl = `http://127.0.0.1:${address.port}`;
       const privatePath = `data/private/${basename(privateDirectory)}/${markerName}`;
       const importedPath = `data/imported/${basename(importedDirectory)}/${markerName}`;
-      const mixedPrivatePath = `data/Private/${basename(mixedCasePrivateDirectory)}/${privateWatchMarkerName}`;
-      const mixedImportedPath = `data/IMPORTED/${basename(mixedCaseImportedDirectory)}/${importedWatchMarkerName}`;
+      const mixedPrivatePath = `${relative(projectRoot, mixedCasePrivateDirectory).replaceAll("\\", "/")}/${privateWatchMarkerName}`;
+      const mixedImportedPath = `${relative(projectRoot, mixedCaseImportedDirectory).replaceAll("\\", "/")}/${importedWatchMarkerName}`;
 
       const [
         appResponse,
@@ -201,14 +220,13 @@ describe("Vite development-server boundaries", () => {
         importedDirectory
           ? rm(importedDirectory, { recursive: true, force: true })
           : Promise.resolve(),
-        mixedCasePrivateDirectory
-          ? rm(mixedCasePrivateDirectory, { recursive: true, force: true })
-          : Promise.resolve(),
-        mixedCaseImportedDirectory
-          ? rm(mixedCaseImportedDirectory, { recursive: true, force: true })
-          : Promise.resolve(),
-        publicControlDirectory
-          ? rm(publicControlDirectory, { recursive: true, force: true })
+        watchFixtureDirectory
+          ? rm(watchFixtureDirectory, {
+              recursive: true,
+              force: true,
+              maxRetries: 5,
+              retryDelay: 50,
+            })
           : Promise.resolve(),
         cacheDirectory ? rm(cacheDirectory, { recursive: true, force: true }) : Promise.resolve(),
       ]);
@@ -225,6 +243,9 @@ describe("Vite development-server boundaries", () => {
     }
     if (cacheDirectory) {
       await expect(access(cacheDirectory)).rejects.toMatchObject({ code: "ENOENT" });
+    }
+    if (watchFixtureDirectory) {
+      await expect(access(watchFixtureDirectory)).rejects.toMatchObject({ code: "ENOENT" });
     }
   });
 });

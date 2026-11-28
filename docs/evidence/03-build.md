@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-28
+last_reviewed: 2026-11-29
 ---
 
 # 03 — Build
@@ -16,11 +16,12 @@ The slice is tracked by [GitHub issue #1](https://github.com/vibhav005/backtest-
 
 No strategy, market-data, simulation, portfolio, or persistence behavior is
 implemented. Correction commit
-[`7cf32dd`](https://github.com/vibhav005/backtest-trace/commit/7cf32ddbbd3c430c69e240a01c3b0a38ab592adf)
-passed its pinned-runtime [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46175423036).
-A targeted commit review then found one cross-platform watcher gap. This final
-follow-up adds a case-insensitive private-data matcher and a mixed-case runtime
-regression with a public control file. [PR #13](https://github.com/vibhav005/backtest-trace/pull/13)
+[`9a17c1a`](https://github.com/vibhav005/backtest-trace/commit/9a17c1a1bd8e6ee72a90d837f0fbf8d0abd870e3)
+passed its pinned-runtime [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46176249918).
+A targeted commit review accepted the case-insensitive production matcher but
+found readiness, assertion-order, and cleanup flaws in its regression test.
+This final test-only follow-up uses Vite's ready state and watched-directory map
+inside one disposable fixture root. [PR #13](https://github.com/vibhav005/backtest-trace/pull/13)
 is the durable source for its final commit, check, review, and merge history.
 
 ## Proof required

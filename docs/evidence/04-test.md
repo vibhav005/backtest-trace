@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-28
+last_reviewed: 2026-11-29
 ---
 
 # 04 — Test
@@ -52,7 +52,16 @@ watcher events while a public control file was observed. The first two full
 checks caught formatting and type errors in the new test; after correction, a
 fresh local `pnpm check` passed two files and three tests plus lint, type
 checking, build, and the post-run cleanup audit. The final follow-up must pass
-the PR's pinned-runtime check before merge.
+the PR's pinned-runtime check before merge. That follow-up became
+[`9a17c1a`](https://github.com/vibhav005/backtest-trace/commit/9a17c1a1bd8e6ee72a90d837f0fbf8d0abd870e3),
+whose pinned Node 26.13.1 [CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46176249918)
+passed. Its targeted review found that the test did not wait for watcher
+readiness, used a fixed event delay, and left mixed-case roots on Linux. The
+final test-only follow-up now waits for Vite's ready state, asserts the public
+and excluded directories through `getWatched()`, and deletes one disposable
+fixture root with Windows retry handling. Three focused runs and a fresh local
+`pnpm check` passed two files and three tests plus lint, type checking, build,
+and cleanup audits. The resulting PR check remains authoritative before merge.
 See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
 The [test strategy](../qa/test-strategy.md) remains intended coverage, not
 achieved strategy coverage.

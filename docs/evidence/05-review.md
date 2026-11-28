@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-28
+last_reviewed: 2026-11-29
 ---
 
 # 05 — Review
@@ -38,9 +38,13 @@ corrections landed in
 [`7cf32dd`](https://github.com/vibhav005/backtest-trace/commit/7cf32ddbbd3c430c69e240a01c3b0a38ab592adf),
 whose [pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46175423036)
 passed. A sixth targeted `medium` review found one P2 mixed-case watcher gap;
-this final follow-up adds the case-insensitive matcher and runtime regression.
-The branch may merge only after the follow-up's PR check and targeted review are
-clean.
+that follow-up landed in
+[`9a17c1a`](https://github.com/vibhav005/backtest-trace/commit/9a17c1a1bd8e6ee72a90d837f0fbf8d0abd870e3),
+whose [pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46176249918)
+passed. A seventh targeted `medium` review accepted the production matcher and
+found two P2 reliability flaws plus one P3 cleanup flaw in the test harness.
+This final test-only follow-up resolves them. The branch may merge only after
+its PR check and targeted review are clean.
 
 ## Proof required
 

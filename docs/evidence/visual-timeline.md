@@ -1,6 +1,6 @@
 ---
 status: Active
-last_reviewed: 2026-11-28
+last_reviewed: 2026-11-29
 ---
 
 # Visual Build Timeline
@@ -17,7 +17,7 @@ the named branch or release. Planned screens remain text-only until they exist.
 `chore/project-scaffold`.
 
 **Reproduced by:** corrected commit
-[`7cf32dd`](https://github.com/vibhav005/backtest-trace/commit/7cf32ddbbd3c430c69e240a01c3b0a38ab592adf).
+[`9a17c1a`](https://github.com/vibhav005/backtest-trace/commit/9a17c1a1bd8e6ee72a90d837f0fbf8d0abd870e3).
 
 The first executable state establishes the product identity, build sequence,
 and four trust principles. It deliberately contains no strategy controls,
@@ -25,7 +25,7 @@ charts, trades, or performance claims.
 
 **Proof:** [Issue #1](https://github.com/vibhav005/backtest-trace/issues/1) ·
 [PR #13](https://github.com/vibhav005/backtest-trace/pull/13) ·
-[passing CI](https://github.com/vibhav005/backtest-trace/actions/runs/46175423036) ·
+[passing CI](https://github.com/vibhav005/backtest-trace/actions/runs/46176249918) ·
 [scaffold session](sessions/2026-11-28-scaffold.md)
 
 ## Planned captures
