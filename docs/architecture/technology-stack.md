@@ -1,0 +1,42 @@
+# Technology Stack
+
+**Status** Proposed v1 baseline. Approve before scaffolding.
+
+Backtest Trace is a static, browser-first application. V1 needs no backend,
+account system, broker connection, hosted database, or paid service. Exact
+package versions will be pinned when the first implementation slice begins.
+
+| Area | Choice | Reason |
+| --- | --- | --- |
+| Language | TypeScript in strict mode | One typed language across the engine, import pipeline, worker, and UI. |
+| Application | React with Vite | Fast local feedback and a small static production bundle. React stays outside the deterministic simulation core. |
+| Domain engine | Framework-free TypeScript | Pure functions receive canonical data and run settings; no file, browser, clock, storage, or network access. |
+| Background work | Native Web Workers | Imports and replay do not block interaction, without adding a worker framework. |
+| Local data | File API and IndexedDB | User imports remain on the device; exported audit bundles are the portable record. |
+| Money | Integer paise with `bigint` | Exact fills, fees, cash flows, and rational threshold comparisons without floating-point drift. |
+| Interface | Semantic HTML and custom CSS tokens | A purpose-built investigation desk instead of a generic dashboard or component-template aesthetic. |
+| Charts | Apache ECharts with equivalent tables | Capable time-series views; every material chart also has a keyboard-readable tabular representation. |
+| Unit and integration tests | Vitest | Fast TypeScript tests for domain and import boundaries. |
+| Generative properties | fast-check | Exercise invariants over event ordering, arithmetic, and malformed inputs. |
+| Browser testing | Playwright with axe-core checks | Verify the critical journey, responsive states, keyboard use, and automated accessibility signals. |
+| Code quality | TypeScript compiler and Biome | Type checking plus one formatter/linter rather than overlapping tools. |
+| Package management | pnpm with a committed lockfile | Reproducible installs and explicit dependency changes. |
+| CI and hosting | GitHub Actions and GitHub Pages | Public, reproducible checks and static hosting with no application hosting fee. |
+| Documentation | Versioned Markdown under `docs/` | Product, architecture, engine rules, decisions, and evidence evolve beside the code. |
+
+## Planned module boundaries
+
+```text
+src/domain/       deterministic strategy, calendar, execution, ledger, metrics
+src/import/       parsing, validation, normalization, coverage reports
+src/worker/       typed messages around import and replay
+src/storage/      local run history and audit-bundle import/export
+src/ui/           React screens and the project-specific visual system
+src/fixtures/     original synthetic demonstration data
+tests/            golden, property, integration, and browser tests
+```
+
+Dependencies are added only for the slice that uses them, after checking their
+licence and maintenance state. Private market data, credentials, and broker
+exports never enter the public build or test fixtures. See the
+[architecture overview](overview.md) and [browser-first ADR](adr/0001-browser-first-local-data.md).

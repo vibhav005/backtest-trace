@@ -1,0 +1,38 @@
+# Backtest Trace
+
+**Trace every rule, fill, fee, and result.**
+
+**Status** · V1 scope frozen, implementation planned
+
+**Last reviewed** · 2026-11-28
+
+Backtest Trace is an explainable strategy-backtesting project for a trader who
+wants to see how each rule produced every simulated trade. V1 centers on a
+mechanical NIFTY Iron Condor and includes a separate equities playbook for EMA
+20/50 crossovers.
+
+It is an explainable research tool, not a broker, signal service, or source of
+investment advice. Modeled results are not broker contract notes.
+
+The planned main screen is an investigation desk. A user will choose a playbook
+and dataset, confirm the assumptions, run the backtest, and open a trade to
+reconcile its fills and costs. The planned Iron Condor report will keep weekly
+and monthly expiry results in separate cohorts and show skipped and unresolved
+cases alongside completed trades.
+
+## V1 at a glance
+
+- **NIFTY Iron Condor** will open one historical lot from 09:45 IST on the 14-DTE entry session. The run will exit at its first qualifying profit target, stop loss, or scheduled 4-DTE close from 15:15 IST. Both threshold percentages are required for each run.
+- **Equity EMA 20/50** will evaluate closed-bar crossovers in an independent long-only run. An upward cross enters long and a downward cross closes to flat, with fills at the next expected bar's open and an explicit rupee allocation.
+- **Data** will come from an original synthetic demo or a compatible file imported on the user’s device. The public repository and demo will use synthetic records.
+- **Evidence** will come from an inspectable trade ledger, hand-reconciled fixtures, and repeatable runs with their inputs and assumptions attached.
+
+## Start here
+
+- [Documentation hub](docs/index.md)
+- [Problem and validation plan](docs/product/problem.md)
+- [V1 requirements and acceptance criteria](docs/product/prd.md)
+- [Architecture and technology stack](docs/architecture/overview.md)
+- [Glossary](docs/product/glossary.md)
+- [Experience principles](docs/design/experience-principles.md)
+- [Codex evidence pack](docs/evidence/index.md)

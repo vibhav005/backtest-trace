@@ -1,0 +1,42 @@
+# Planned Architecture
+
+**Status** Design baseline. The components below are planned. The repository currently contains the design and strategy contracts.
+
+Backtest Trace is a browser-first research tool for replaying a mechanical NIFTY
+50 Iron Condor and a separate equity EMA crossover strategy. A public demo uses
+synthetic fixtures. A private run can import a dataset the user is permitted to
+use.
+
+```mermaid
+flowchart LR
+    A["Synthetic fixtures or local files"] --> B["Import and schema validation"]
+    B --> C["Canonical dataset and coverage report"]
+    C --> E["Deterministic replay worker"]
+    D["Run settings and strategy version"] --> E
+    E --> F["Event ledger and run summary"]
+    F --> G["Charts, trade detail, and audit view"]
+    F --> H["Local run history and export"]
+```
+
+| Boundary | Planned responsibility |
+| --- | --- |
+| Import | Validate source provenance, contract metadata, calendar sessions, quote snapshots, and equity bars. Surface structural errors and coverage gaps before replay. |
+| Engine | Process canonical inputs chronologically. Enforce the strategy contract, simulate fills, and record state transitions and money. The engine receives data and settings as arguments without fetching market data. |
+| Worker | Keep import and replay responsive by moving expensive work off the UI thread. [Web Workers API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) |
+| Presentation | Show weekly and monthly options results separately. Show the equity strategy in its own run. Each modeled trade links to the input quotes or bars, fill assumptions, costs, and exit reason. |
+| Storage and export | Save user-selected runs in browser storage. Export the run configuration, provenance, ledger, and result. [IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) |
+
+An audit trail records the dataset identifier, contract and calendar inputs, versioned strategy settings, engine version, fill and fee assumptions, and every skipped or unresolved event. Reports display source coverage and completion status alongside modeled results.
+
+Month one centers on a repeatable synthetic replay and a documented local import contract. Real historical research depends on obtaining eligible data with the required coverage. Broker connectivity, live execution, and account synchronization are outside the design for this release.
+
+## Decisions and contracts
+
+- [Technology stack and planned modules](technology-stack.md)
+- [ADR 0001 · Browser-first local data](adr/0001-browser-first-local-data.md)
+- [ADR 0002 · Synchronized option quotes](adr/0002-synchronized-option-quotes.md)
+- [ADR 0003 · Deterministic execution and money](adr/0003-deterministic-execution-and-money.md)
+- [Options strategy](../engine/options-strategy-contract.md)
+- [Equity strategy](../engine/equity-strategy-contract.md)
+- [Data contract](../engine/data-contract.md)
+- [Costs and rounding](../engine/costs-and-rounding.md)
