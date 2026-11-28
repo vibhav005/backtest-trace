@@ -26,5 +26,16 @@ Read `docs/index.md`, the relevant strategy contract in `docs/engine/`, and appl
 
 Work in narrowly scoped branches and PRs. State the governing requirement, tests run, limitations, and documentation changed. Update the relevant page under `docs/evidence/` with real artifact links; never claim an unperformed test or review.
 
-There are no application commands yet. When scaffolding lands, document the exact install, test, lint, build, and development commands here and in `README.md` in the same PR.
+Use Node.js `26.13.1` LTS and pnpm `11.5.0`. Install with
+`pnpm install --frozen-lockfile`. Run the application with `pnpm dev`.
 
+Before handing off a change, run the applicable commands:
+
+- `pnpm lint` checks formatting, imports, and lint rules with Biome.
+- `pnpm typecheck` checks strict TypeScript without emitting files.
+- `pnpm test` runs the Vitest suite once.
+- `pnpm build` typechecks and produces the static bundle.
+- `pnpm check` runs all four release gates in order.
+
+The local machine may have a different Node version; an engine warning is not a
+release pass. CI on the pinned Node version is the authoritative scaffold check.

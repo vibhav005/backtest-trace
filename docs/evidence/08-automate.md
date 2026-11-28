@@ -1,5 +1,5 @@
 ---
-status: Not started
+status: In progress
 last_reviewed: 2026-11-28
 ---
 
@@ -7,7 +7,14 @@ last_reviewed: 2026-11-28
 
 [Evidence index](index.md)
 
-No CI, scheduled task, automated deployment, or maintenance workflow exists.
+A pull-request and `main` GitHub Actions workflow has been authored for frozen
+dependency installation, lint, type checking, tests, and build on Node 26.13.1.
+Third-party actions are pinned to exact commit SHAs and the workflow grants only
+read access to repository contents.
+
+The workflow is still an uncommitted local artifact and has never run. No branch
+protection, deployment, scheduled maintenance, or failure/success dry run exists.
+This is automation implementation, not automation proof.
 
 ## Proof required
 
@@ -21,4 +28,4 @@ No CI, scheduled task, automated deployment, or maintenance workflow exists.
 Automation must not receive broker credentials or download restricted market data.
 Pin third-party actions and document update ownership.
 
-**Gate status:** Not started.
+**Gate status:** In progress; not passed.

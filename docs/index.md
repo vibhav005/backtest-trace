@@ -15,11 +15,13 @@ process as code.
 - [Product requirements](product/prd.md)
 - [Domain glossary](product/glossary.md)
 - [Experience principles](design/experience-principles.md)
+- [Low-fidelity user flow](design/low-fidelity-flow.md)
 
 ## Architecture
 
 - [System overview](architecture/overview.md)
 - [Technology stack and planned modules](architecture/technology-stack.md)
+- [Dependency register](architecture/dependency-register.md)
 - [Browser-first and local-data decision](architecture/adr/0001-browser-first-local-data.md)
 - [Synchronized option-quotes decision](architecture/adr/0002-synchronized-option-quotes.md)
 - [Deterministic execution and money decision](architecture/adr/0003-deterministic-execution-and-money.md)
@@ -35,7 +37,9 @@ process as code.
 
 - [Test strategy](qa/test-strategy.md)
 - [One-month roadmap](release/roadmap.md)
+- [Delivery backlog](release/backlog.md)
 - [Codex Evidence Pack](evidence/index.md)
+- [Visual build timeline](evidence/visual-timeline.md)
 
 ## Documentation Rules
 

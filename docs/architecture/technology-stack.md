@@ -1,10 +1,10 @@
 # Technology Stack
 
-**Status** Proposed v1 baseline. Approve before scaffolding.
+**Status** Approved v1 baseline. Scaffold started 2026-11-28.
 
 Backtest Trace is a static, browser-first application. V1 needs no backend,
-account system, broker connection, hosted database, or paid service. Exact
-package versions will be pinned when the first implementation slice begins.
+account system, broker connection, hosted database, or paid service. Current
+direct versions and their purposes are recorded in the dependency register.
 
 | Area | Choice | Reason |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ package versions will be pinned when the first implementation slice begins.
 | CI and hosting | GitHub Actions and GitHub Pages | Public, reproducible checks and static hosting with no application hosting fee. |
 | Documentation | Versioned Markdown under `docs/` | Product, architecture, engine rules, decisions, and evidence evolve beside the code. |
 
-## Planned module boundaries
+## Scaffolded and planned module boundaries
 
 ```text
 src/domain/       deterministic strategy, calendar, execution, ledger, metrics
@@ -39,4 +39,5 @@ tests/            golden, property, integration, and browser tests
 Dependencies are added only for the slice that uses them, after checking their
 licence and maintenance state. Private market data, credentials, and broker
 exports never enter the public build or test fixtures. See the
-[architecture overview](overview.md) and [browser-first ADR](adr/0001-browser-first-local-data.md).
+[dependency register](dependency-register.md), [architecture overview](overview.md),
+and [browser-first ADR](adr/0001-browser-first-local-data.md).

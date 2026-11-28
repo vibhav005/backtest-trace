@@ -1,5 +1,5 @@
 ---
-status: Not started
+status: In progress
 last_reviewed: 2026-11-28
 ---
 
@@ -7,10 +7,20 @@ last_reviewed: 2026-11-28
 
 [Evidence index](index.md)
 
-No application test suite or durable application-test output exists yet. The
-[test strategy](../qa/test-strategy.md) defines intended coverage, not achieved
-coverage. Documentation links were checked during the foundation session, which
-does not start or complete the product Test stage.
+The scaffold has one identity smoke test. On 2026-11-28, `pnpm lint`,
+`pnpm typecheck`, `pnpm test`, and `pnpm build` passed locally after an invalid
+ARIA label and a sandbox-incompatible Vitest fork pool were corrected. The test
+run covered one file and one test; it does not exercise trading behavior.
+A later fresh `pnpm check` passed the same four gates in sequence after test
+discovery was expanded for future TypeScript and TSX suites under `src/` and
+`tests/`.
+
+The host used Node 25.2.1, which violates the repository's pinned Node 26.13.1
+engine. Therefore these local results are provisional. CI on the pinned runtime
+has been authored but has not run, and no commit identifies these results yet.
+See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
+The [test strategy](../qa/test-strategy.md) remains intended coverage, not
+achieved coverage.
 
 ## Proof required
 
@@ -25,4 +35,4 @@ does not start or complete the product Test stage.
 Test results must identify the exact commit and environment. No result may rely on
 private or redistributed market data.
 
-**Gate status:** Not started.
+**Gate status:** In progress; not passed.

@@ -1,5 +1,5 @@
 ---
-status: Not started
+status: In progress
 last_reviewed: 2026-11-28
 ---
 
@@ -7,8 +7,16 @@ last_reviewed: 2026-11-28
 
 [Evidence index](index.md)
 
-No application code, dependency setup, or implementation evidence is claimed.
-Build begins only after the Plan gate passes.
+After sponsor approval of the v1 PRD, branch `chore/project-scaffold` introduced
+the TypeScript, React, Vite, Vitest, and Biome application foundation. It includes
+an honest project-identity screen, initial module boundaries, pinned direct
+dependencies, and CI configuration. The exact scope is recorded in the
+[scaffold session](sessions/2026-11-28-scaffold.md).
+The slice is tracked by [GitHub issue #1](https://github.com/vibhav005/backtest-trace/issues/1).
+
+No strategy, market-data, simulation, portfolio, or persistence behavior is
+implemented. The scaffold is still an uncommitted local change: it has no PR,
+remote CI result, or review evidence yet.
 
 ## Proof required
 
@@ -21,4 +29,4 @@ Build begins only after the Plan gate passes.
 Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
-**Gate status:** Not started.
+**Gate status:** In progress; not passed.

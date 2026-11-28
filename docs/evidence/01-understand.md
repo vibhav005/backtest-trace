@@ -18,6 +18,8 @@ of a preferred implementation.
   Iron Condor 14-to-4 DTE workflow plus a separate EMA20/50 equity workflow for
   further definition. The current framing is captured in the
   [problem and product concept](../product/problem.md).
+- The sponsor reported intended-trader approval of the frozen v1 requirements on
+  2026-11-28 and authorized the project to proceed to implementation scaffolding.
 - Planning identified trust, replayability, explicit assumptions, private data,
   and market-data licensing as primary risks.
 - The current [browser-first data decision](../architecture/adr/0001-browser-first-local-data.md)
@@ -27,9 +29,9 @@ of a preferred implementation.
   planning conversation. The intended data source and its permitted use still
   require source-specific evidence before a real-data workflow can ship.
 
-The linked documents are planning evidence, not user validation. The intended
-trader has not yet been interviewed and no usability observation has been
-recorded.
+The reported approval validates the documented rules at a planning level. Dated,
+consent-safe interview notes and direct usability observations have not yet been
+preserved as durable evidence.
 
 ## Proof required to pass
 
@@ -39,4 +41,5 @@ recorded.
 - assumptions and regulatory/data constraints with primary sources; and
 - explicit validation or rejection of the proposed product concept.
 
-**Gate status:** Not passed.
+**Gate status:** In progress; requirements approved, durable discovery and
+usability evidence pending.
