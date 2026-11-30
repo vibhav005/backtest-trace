@@ -1,2 +1,2 @@
 /** Original synthetic demonstration fixtures only. */
-export {};
+export * from "./canonical-market-data";

@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 ---
 
 # 03 — Build
@@ -14,8 +14,15 @@ dependencies, and CI configuration. The exact scope is recorded in the
 [scaffold session](sessions/2026-11-28-scaffold.md).
 The slice is tracked by [GitHub issue #1](https://github.com/vibhav005/backtest-trace/issues/1).
 
-No strategy, market-data, simulation, portfolio, or persistence behavior is
-implemented. The final test correction landed in
+No strategy, simulation, portfolio, or persistence behavior is implemented. The
+first post-foundation slice, tracked by
+[issue #2](https://github.com/vibhav005/backtest-trace/issues/2), adds the
+canonical market-data types, pure validator and normalizer, exact decimal
+checks, explicit calendar lookup, and an original synthetic fixture. Its
+[implementation session](sessions/2026-11-30-canonical-data.md) records the
+test-first boundary and non-goals.
+
+The foundation's final test correction landed in
 [`b44f089`](https://github.com/vibhav005/backtest-trace/commit/b44f0898eb829f75942bd182405271bd7f608df4),
 whose pinned-runtime [pull-request CI](https://github.com/vibhav005/backtest-trace/actions/runs/46177795545)
 passed. [PR #13](https://github.com/vibhav005/backtest-trace/pull/13) merged as
@@ -35,5 +42,5 @@ also passed. The merge closed
 Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
-**Gate status:** In progress; the foundation checkpoint is complete and later
-implementation slices remain.
+**Gate status:** In progress; the foundation checkpoint is complete and the
+canonical-data slice is the first behavior implementation.

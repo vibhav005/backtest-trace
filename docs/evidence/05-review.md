@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 ---
 
 # 05 — Review
@@ -69,3 +69,20 @@ Accepted risks must name an owner and rationale. “No findings” is credible o
 when review scope and commands are preserved.
 
 **Gate status:** In progress; the foundation review checkpoint is complete.
+
+## Canonical-data review checkpoint
+
+Issue #2 received three independent read-only Codex CLI reviews using
+`gpt-6.2-astra` at `high` reasoning. The first reported three P1 and five P2
+findings; tests and narrow corrections addressed all eight. The second reported
+three P2 validator gaps and two P3 documentation/evidence gaps. Three new tests
+reproduced the validator findings before correction. The final review reported
+two P2 coverage-report defects and one P3 evidence gap; two additional failing
+tests drove the behavior corrections. The exact findings, resolutions, command,
+and remaining pinned-runtime CI boundary are recorded in the
+[canonical-data session](sessions/2026-11-30-canonical-data.md).
+
+A custom-prompt invocation combined with `--uncommitted` failed at CLI argument
+validation and performed no review. A later rerun inside the restricted sandbox
+failed to initialize its local runtime; the same supported command then ran
+read-only after approval. Neither tooling failure is counted as review evidence.

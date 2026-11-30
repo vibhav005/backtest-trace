@@ -1,6 +1,7 @@
 # Technology Stack
 
-**Status** Approved v1 baseline. Scaffold started 2026-11-28.
+**Status** Approved v1 baseline. Foundation merged 2026-11-29; canonical-data
+boundary implemented 2026-11-30.
 
 Backtest Trace is a static, browser-first application. V1 needs no backend,
 account system, broker connection, hosted database, or paid service. Current
@@ -24,16 +25,16 @@ direct versions and their purposes are recorded in the dependency register.
 | CI and hosting | GitHub Actions and GitHub Pages | Public, reproducible checks and static hosting with no application hosting fee. |
 | Documentation | Versioned Markdown under `docs/` | Product, architecture, engine rules, decisions, and evidence evolve beside the code. |
 
-## Scaffolded and planned module boundaries
+## Implemented and planned module boundaries
 
 ```text
-src/domain/       deterministic strategy, calendar, execution, ledger, metrics
-src/import/       parsing, validation, normalization, coverage reports
+src/domain/       canonical market data and calendar lookup; strategies planned
+src/import/       canonical validation and normalization; file adapters planned
 src/worker/       typed messages around import and replay
 src/storage/      local run history and audit-bundle import/export
 src/ui/           React screens and the project-specific visual system
-src/fixtures/     original synthetic demonstration data
-tests/            golden, property, integration, and browser tests
+src/fixtures/     original synthetic canonical-data fixture; demos planned
+tests/            unit tests exist; golden, property, and browser tests planned
 ```
 
 Dependencies are added only for the slice that uses them, after checking their
