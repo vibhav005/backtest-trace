@@ -54,6 +54,17 @@ passed on the pinned runtime. Its
 [implementation session](sessions/2026-11-30-calendar-dte.md) records the scope,
 red/green sequence, reviews, and durable proof.
 
+[Issue #4](https://github.com/vibhav005/backtest-trace/issues/4) now has a local
+test-first implementation of exact paise parsing, side-correct option fills,
+configurable adverse basis points, per-order brokerage, atomic four-leg open and
+close validation, and deterministic cash/position reconciliation. The
+[execution module](../../src/domain/execution.ts) and executable
+[golden ledger oracle](../../src/domain/execution.test.ts) reproduce eight fills,
+₹22 gross P&L, ₹160 brokerage, -₹138 net P&L, and zero open positions. The
+[implementation session](sessions/2026-11-30-money-execution.md) records the
+red/green and independent-review sequence. Commit, PR, and pinned-runtime CI are
+not yet claimed.
+
 ## Proof required
 
 - small, reviewable commits or PRs linked to PRD acceptance criteria;
@@ -66,4 +77,5 @@ Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
 **Gate status:** In progress; the foundation, canonical-data, and calendar/DTE
-checkpoints are merged. Strategy execution and money-ledger work remain pending.
+checkpoints are merged. The execution-money checkpoint passes locally after
+review corrections and awaits commit, PR, and pinned-runtime CI.

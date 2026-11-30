@@ -1,6 +1,7 @@
 # ADR 0003 · Deterministic Execution and Money
 
-**Status** Accepted design decision. Implementation planned.
+**Status** Accepted. Exact execution and ledger primitives are implemented;
+strategy replay and persisted receipts remain planned.
 
 ## Context
 
