@@ -1,6 +1,54 @@
 # Market data contract
 
-**Status** Proposed normalized records for the planned import and validation pipeline.
+**Status** Canonical schema v1 and validation implemented; file adapters and
+strategy eligibility remain planned.
+
+**Last reviewed** 2026-11-30
+
+## Canonical schema v1
+
+The [domain model](../../src/domain/market-data.ts) defines one versioned
+`CanonicalDataset`. The root carries schema version `1`, dataset ID, an opaque
+non-blank content digest, `Asia/Kolkata`, inclusive calendar coverage, and
+provenance. Separate arrays hold exchange-calendar days, option contracts,
+synchronized snapshot metadata, option quotes, and equity bars. Every
+source-derived record carries a non-blank opaque `sourceRef` that normalization
+preserves unchanged.
+
+The [validator](../../src/import/validate-dataset.ts) accepts `unknown` and
+returns either a normalized dataset or deterministic issues with stable `code`,
+`path`, `message`, and optional `sourceRef`. Successful and failed results can
+also carry deterministic nonfatal diagnostics for usable data gaps. It never
+mutates its input. Valid shuffled arrays are sorted by canonical keys; duplicate
+keys fail instead of being silently overwritten.
+
+V1 INR strings use ordinary decimal notation with at most two fractional digits.
+Validation parses them transiently as integer paise for exact comparisons and
+tick checks, while output retains the original accepted strings. Scientific
+notation, signs, commas, leading-zero variants, and sub-paisa values are invalid.
+Volume is an optional non-negative whole-number string. NSE instants use strict
+RFC 3339 timestamps with `+05:30` and at most three fractional-second digits;
+structural validation accepts observations at the supplied session boundaries,
+while later strategy rules decide stricter entry and exit cutoffs.
+
+The digest remains opaque in this slice because the canonical hashing algorithm
+and self-field exclusions are not yet frozen. Recomputing it would make an
+undocumented identity claim.
+
+### Example validation issues
+
+| Code | Example |
+| --- | --- |
+| `REQUIRED` / `INVALID_PROVENANCE` | Missing dataset ID, source description, or stated usage rights. |
+| `CALENDAR_COVERAGE_GAP` | A date inside declared coverage has no open/closed classification. |
+| `INVALID_CALENDAR_SESSION` | An open session does not increase, or a closure carries session timestamps. |
+| `EXPIRY_ON_CLOSED_SESSION` | An option expiry is classified as a confirmed exchange closure. |
+| `DUPLICATE_CONTRACT_ID` / `DUPLICATE_QUOTE_KEY` | Stable entity or snapshot-contract key repeats. |
+| `UNKNOWN_SESSION_DATE` | A quote snapshot or bar refers to a date absent from calendar coverage. |
+| `OBSERVATION_ON_CLOSED_SESSION` | A record appears on an explicitly closed date. |
+| `BID_ABOVE_ASK` / `OFF_TICK_QUOTE` | Executable quote sides conflict or do not align to the historical tick. |
+| `INVALID_OHLC_BOUNDS` / `OVERLAPPING_EQUITY_BAR` | A raw bar violates price bounds or overlaps its own symbol/interval stream. |
+| `MISSING_EQUITY_BAR` | A nonfatal diagnostic identifies a gap between otherwise valid adjacent bars. |
 
 ## Dataset and calendar
 
@@ -12,6 +60,9 @@ date supplies its session open and close instants, while a closed date supplies
 a reason when known. A date absent from coverage is unknown, not a confirmed
 closure, and must never be rolled silently. Keep the actual expiry date, series
 designation, lot size and tick with the applicable historical contract metadata.
+An option expiry classified by the supplied calendar as a confirmed closure is
+invalid. An expiry outside supplied calendar coverage remains unknown rather
+than being treated as closed.
 NSE issues effective-dated revisions to contract lot sizes. [NSE contract specifications](https://www.nseindia.com/products-services/equity-derivatives-contract-specifications), [NSE lot-size revision circular](https://nsearchives.nseindia.com/content/circulars/FAOP70616.pdf)
 
 ## Options
@@ -36,5 +87,14 @@ is outside v1 and the report must warn that an affected raw series can distort a
 EMA comparison. Volume is optional and must be non-negative when supplied.
 Validate chronological, non-overlapping bars, expected session coverage and
 consistent OHLC bounds.
+
+Intraday bars are anchored to the supplied session open. A `5m`, `15m`, or `1h`
+bar normally closes one interval later; the last bar may be shortened only to
+end exactly at the supplied session close. A `1d` bar spans the complete supplied
+session. Within one session, the next expected opening is the prior bar close;
+across sessions, it is the next supplied open-session start, skipping confirmed
+closures. A later opening produces a `MISSING_EQUITY_BAR` diagnostic without
+rejecting the dataset, so replay can expose missing next-open data instead of
+silently filling at a later bar.
 
 Sort validated events chronologically and retain source references for audit. Show the requested period, data covered and why candidates were skipped or left unresolved. For pricing details, see [costs and rounding](costs-and-rounding.md).

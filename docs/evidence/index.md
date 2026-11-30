@@ -1,6 +1,6 @@
 ---
 status: Draft
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 ---
 
 # Codex Evidence Pack
@@ -13,9 +13,9 @@ and release URLs will be added only after they exist.
 | --- | --- | --- |
 | Understand | In progress — requirements approved | [01 — Understand](01-understand.md) |
 | Plan | In progress — PRD approved, backlog published | [02 — Plan](02-plan.md) |
-| Build | In progress — foundation merged | [03 — Build](03-build.md) |
-| Test | In progress — foundation checks passed locally and in CI | [04 — Test](04-test.md) |
-| Review | In progress — foundation PR #13 merged after final CI and review | [05 — Review](05-review.md) |
+| Build | In progress — canonical-data slice implemented locally | [03 — Build](03-build.md) |
+| Test | In progress — canonical-data red/green and full local check recorded | [04 — Test](04-test.md) |
+| Review | In progress — foundation complete; canonical-data corrections reviewed locally | [05 — Review](05-review.md) |
 | Document | In progress — foundation documented | [06 — Document](06-document.md) |
 | Ship | Not started | [07 — Ship](07-ship.md) |
 | Automate | In progress — foundation PR and main CI passed | [08 — Automate](08-automate.md) |
@@ -32,6 +32,9 @@ and release URLs will be added only after they exist.
 - [2026-11-28 PR #13 review session](sessions/2026-11-28-pr13-review.md)
   records findings, resolutions, the failed formal-review attempt, and the
   completed merge outcome and review history.
+- [2026-11-30 canonical-data session](sessions/2026-11-30-canonical-data.md)
+  records issue #2's contract decisions, red-green tests, local verification,
+  and explicit proof boundary.
 - [Documentation index](../index.md) maps the current product, architecture,
   engine, delivery, and evidence sources of truth. Its existence is planning
   evidence; it does not by itself complete the Document stage.

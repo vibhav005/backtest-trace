@@ -1,2 +1,2 @@
 /** Parsing, validation, normalization, and coverage-report boundary. */
-export {};
+export * from "./validate-dataset";

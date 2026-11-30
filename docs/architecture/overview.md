@@ -1,6 +1,7 @@
 # Planned Architecture
 
-**Status** Approved design baseline. The application shell and empty module boundaries are scaffolded; the replay components below remain planned.
+**Status** Approved design baseline. The application shell and canonical-data
+boundary are implemented; replay components remain planned.
 
 Backtest Trace is a browser-first research tool for replaying a mechanical NIFTY
 50 Iron Condor and a separate equity EMA crossover strategy. A public demo uses

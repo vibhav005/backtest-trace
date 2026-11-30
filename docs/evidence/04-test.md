@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 ---
 
 # 04 — Test
@@ -75,6 +75,29 @@ passed. [PR #13](https://github.com/vibhav005/backtest-trace/pull/13) then merge
 as [`0cc4273`](https://github.com/vibhav005/backtest-trace/commit/0cc4273e97689e41b0febca1878d9d7af0e1decb),
 and its [main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46177867947)
 passed the same pinned-runtime gate.
+
+On 2026-11-30, issue #2 began with a validator stub and 29 synthetic tests. The
+focused red run failed all 29; after the dependency-free implementation, all 29
+passed. A contradictory closure/session case then failed one of 30 tests before
+the narrow calendar fix made all 30 pass. An early local `pnpm check` checkpoint
+passed lint, strict type checking, three test files and 33 tests, and the
+production build.
+
+Review-driven tests then expanded the focused suite to 38 tests; six failed
+before the first correction and all 38 passed afterward. The repository then
+passed 41 tests. A second review added three cases for closed-session expiries,
+nonfatal internal bar gaps, and declared-but-malformed parent references. All
+three first failed in a 41-test focused run, then all 41 passed after correction.
+The first corrected full check stopped at one formatter difference before type
+checking. After that mechanical correction, a fresh `pnpm check` passed lint,
+strict type checking, three test files with 44 tests, and the production build.
+After the final review corrections, the focused validator suite passed 43 tests
+and a fresh repository `pnpm check` passed all four gates with three test files
+and 46 tests.
+These results used local Node 25.2.1, so the issue #2 pull request still requires
+authoritative CI on pinned Node 26.13.1. See the
+[canonical-data session](sessions/2026-11-30-canonical-data.md).
+
 See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
 The [test strategy](../qa/test-strategy.md) remains intended coverage, not
 achieved strategy coverage.
@@ -92,5 +115,5 @@ achieved strategy coverage.
 Test results must identify the exact commit and environment. No result may rely on
 private or redistributed market data.
 
-**Gate status:** In progress; the foundation test checkpoint is complete and
-strategy coverage has not started.
+**Gate status:** In progress; foundation and local canonical-data checks are
+recorded, while strategy coverage has not started.

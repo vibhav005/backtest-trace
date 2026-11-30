@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 ---
 
 # 06 — Document
@@ -26,6 +26,11 @@ A read-only local check found no missing relative Markdown link targets; a
 repeatable documentation-link command is still required before release.
 The [visual build timeline](visual-timeline.md) begins with a real foundation
 capture and defines evidence-safe filenames for later application milestones.
+The implemented [market-data contract](../engine/data-contract.md) now names the
+canonical schema, exact decimal and timestamp boundaries, normalization rules,
+and example validation codes. The
+[technology stack](../architecture/technology-stack.md) distinguishes the
+implemented domain/import modules from planned replay modules.
 
 ## Proof still required
 

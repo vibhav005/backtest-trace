@@ -2,9 +2,9 @@
 
 **Trace every rule, fill, fee, and result.**
 
-**Status** · V1 scope approved, application foundation merged
+**Status** · V1 scope approved, canonical data validation implemented
 
-**Last reviewed** · 2026-11-29
+**Last reviewed** · 2026-11-30
 
 Backtest Trace is an explainable strategy-backtesting project for a trader who
 wants to see how each rule produced every simulated trade. V1 centers on a
@@ -20,8 +20,10 @@ reconcile its fills and costs. The planned Iron Condor report will keep weekly
 and monthly expiry results in separate cohorts and show skipped and unresolved
 cases alongside completed trades.
 
-The current application is an honest foundation screen only. Strategy behavior,
-results, imports, and charts arrive through test-first implementation slices.
+The current application screen remains an honest foundation view. Canonical
+market-data types, validation, normalization, and synthetic tests now exist;
+strategy behavior, file adapters, results, and charts arrive through later
+test-first slices.
 
 ## Visual build journey
 
