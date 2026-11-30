@@ -93,8 +93,9 @@ tests-first summary, review history, limitations, and local result. Its pinned
 passed before the PR merged as
 [`5b6d774`](https://github.com/vibhav005/backtest-trace/commit/5b6d774ec9b992b9906e8b19be76ded9e4bb0b04).
 
-**Gate status:** In progress; the foundation and canonical-data review
-checkpoints are complete, while simulation-specific review remains future work.
+**Gate status:** In progress; the foundation, canonical-data, and calendar/DTE
+review checkpoints are complete, while simulation-specific review remains future
+work.
 
 ## Calendar/DTE review checkpoint
 
@@ -104,8 +105,7 @@ Regression tests reproduced the findings before correction: confirmed-closed
 expiries are now rejected, `rolled` records only a successful fallback,
 unrepresentable targets fail deterministically, and the oracle includes an open
 expiry plus synthetic contract metadata. The exact command and results are in
-the [calendar/DTE session](sessions/2026-11-30-calendar-dte.md). Corrected review
-and pinned-runtime CI remain pending.
+the [calendar/DTE session](sessions/2026-11-30-calendar-dte.md).
 
 The corrected high-reasoning review then found one P2 repeated-calendar-index
 cost and one P3 weekend-oracle metadata gap. A failing regression now prevents a
@@ -115,5 +115,10 @@ reads its expiry from a second synthetic contract.
 The final high-reasoning review found no resolution defect and two P3 evidence
 improvements. The lookup regression now bounds numeric row reads across more
 than 500 records, and the session record links directly to its implementation
-artifacts. The local review checkpoint is complete; pinned-runtime CI remains
-pending.
+artifacts. The review checkpoint is complete. The reviewed implementation landed
+as
+[`1b8dfa9`](https://github.com/vibhav005/backtest-trace/commit/1b8dfa953bf74242fdea0a5124ad9a19ba0b5388),
+and [PR #17](https://github.com/vibhav005/backtest-trace/pull/17) passed its
+[pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46394800776)
+before merging as
+[`52c897f`](https://github.com/vibhav005/backtest-trace/commit/52c897f51b2716dbaa717bbebe150bb4c3131326).

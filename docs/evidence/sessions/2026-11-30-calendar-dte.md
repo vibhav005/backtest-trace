@@ -1,8 +1,8 @@
 ---
 date: 2026-11-30
 last_reviewed: 2026-11-30
-stages: [Build, Test, Review, Document]
-status: Final reviewed implementation session
+stages: [Build, Test, Review, Document, Automate]
+status: Merged checkpoint
 ---
 
 # Calendar and DTE Resolution Session
@@ -91,10 +91,16 @@ requires zero diagnostics. The focused Issue #3 tests then passed two files and
 15 tests; the final `pnpm check` passed 28 checked files, five test files with 61
 tests, strict TypeScript, and the production build.
 
-The local host used Node 25.2.1 instead of required Node 26.13.1. This record
-therefore claims local feedback and completed independent review only.
-Pinned-runtime CI, commit, pull request, merge, and issue closure are not yet
-claimed.
+The local host used Node 25.2.1 instead of required Node 26.13.1, so its results
+remain local feedback. Durable proof is provided by implementation commit
+[`1b8dfa9`](https://github.com/vibhav005/backtest-trace/commit/1b8dfa953bf74242fdea0a5124ad9a19ba0b5388),
+[PR #17](https://github.com/vibhav005/backtest-trace/pull/17), its successful
+[pinned-runtime CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46394800776),
+merge commit
+[`52c897f`](https://github.com/vibhav005/backtest-trace/commit/52c897f51b2716dbaa717bbebe150bb4c3131326),
+the closed [issue #3](https://github.com/vibhav005/backtest-trace/issues/3), and
+the successful
+[main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46395772350).
 
 ## Implemented artifacts
 

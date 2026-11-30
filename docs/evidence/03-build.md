@@ -40,12 +40,19 @@ closing [issue #2](https://github.com/vibhav005/backtest-trace/issues/2).
 The resulting [main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46375344167)
 passed on the pinned runtime.
 
-[Issue #3](https://github.com/vibhav005/backtest-trace/issues/3) now has a local
+[Issue #3](https://github.com/vibhav005/backtest-trace/issues/3) added a
 test-first implementation of calendar-day target calculation and supplied-session
 resolution. The pure domain module reports resolved, unknown-coverage, and
-no-fallback outcomes from a hand-auditable synthetic oracle. Its
+no-fallback outcomes from a hand-auditable synthetic oracle. The implementation
+landed as
+[`1b8dfa9`](https://github.com/vibhav005/backtest-trace/commit/1b8dfa953bf74242fdea0a5124ad9a19ba0b5388).
+[PR #17](https://github.com/vibhav005/backtest-trace/pull/17) merged it as
+[`52c897f`](https://github.com/vibhav005/backtest-trace/commit/52c897f51b2716dbaa717bbebe150bb4c3131326),
+closing the issue. The resulting
+[main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46395772350)
+passed on the pinned runtime. Its
 [implementation session](sessions/2026-11-30-calendar-dte.md) records the scope,
-red/green sequence, and proof boundary.
+red/green sequence, reviews, and durable proof.
 
 ## Proof required
 
@@ -58,5 +65,5 @@ red/green sequence, and proof boundary.
 Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
-**Gate status:** In progress; the foundation and canonical-data checkpoints are
-merged, and calendar/DTE resolution is implemented locally pending review and CI.
+**Gate status:** In progress; the foundation, canonical-data, and calendar/DTE
+checkpoints are merged. Strategy execution and money-ledger work remain pending.
