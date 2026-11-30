@@ -1,6 +1,9 @@
 # NIFTY 50 iron condor
 
-**Status** Frozen strategy rules. Engine implementation is planned.
+**Status** Frozen strategy rules. Calendar/DTE resolution is implemented;
+selection, fills, exits, and receipts remain planned.
+
+**Last reviewed** 2026-11-30
 
 ## Run settings
 
@@ -17,6 +20,16 @@ Record the target and resolved dates. An absent calendar date is unknown coverag
 not a closure. If no eligible fallback session exists, skip an unopened expiry or
 mark an already-open position unresolved; never invent a session. A missing quote
 on a confirmed open session is a quote-data gap.
+
+The implemented resolver returns the expiry, requested DTE, target date,
+resolved date, actual DTE, and whether a roll occurred. A confirmed closure is
+scanned forward one supplied calendar date at a time. Encountering an unknown
+date stops resolution with `unknown-coverage`; reaching expiry without an open
+session returns `no-fallback`. Entry failures produce `skip`, while exit failures
+produce `unresolved`. `rolled` is true only when a different open session was
+selected, not merely attempted. A confirmed-closed expiry and a target outside
+the representable `YYYY-MM-DD` range are rejected. The resolver does not infer
+weekdays or query a network.
 
 Search the entire resolved entry session from 09:45 IST until strictly before the
 exchange close. Use the first complete synchronized snapshot with a valid basket.

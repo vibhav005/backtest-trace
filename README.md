@@ -2,7 +2,7 @@
 
 **Trace every rule, fill, fee, and result.**
 
-**Status** · V1 scope approved, canonical data validation implemented
+**Status** · V1 scope approved, calendar and DTE resolution implemented
 
 **Last reviewed** · 2026-11-30
 
@@ -21,9 +21,9 @@ and monthly expiry results in separate cohorts and show skipped and unresolved
 cases alongside completed trades.
 
 The current application screen remains an honest foundation view. Canonical
-market-data types, validation, normalization, and synthetic tests now exist;
-strategy behavior, file adapters, results, and charts arrive through later
-test-first slices.
+market-data validation and deterministic 14/4-DTE session resolution now exist;
+strategy selection, execution, file adapters, results, and charts arrive through
+later test-first slices.
 
 ## Visual build journey
 

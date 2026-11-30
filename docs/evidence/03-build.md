@@ -40,6 +40,13 @@ closing [issue #2](https://github.com/vibhav005/backtest-trace/issues/2).
 The resulting [main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46375344167)
 passed on the pinned runtime.
 
+[Issue #3](https://github.com/vibhav005/backtest-trace/issues/3) now has a local
+test-first implementation of calendar-day target calculation and supplied-session
+resolution. The pure domain module reports resolved, unknown-coverage, and
+no-fallback outcomes from a hand-auditable synthetic oracle. Its
+[implementation session](sessions/2026-11-30-calendar-dte.md) records the scope,
+red/green sequence, and proof boundary.
+
 ## Proof required
 
 - small, reviewable commits or PRs linked to PRD acceptance criteria;
@@ -52,4 +59,4 @@ Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
 **Gate status:** In progress; the foundation and canonical-data checkpoints are
-merged, while strategy implementation has not started.
+merged, and calendar/DTE resolution is implemented locally pending review and CI.

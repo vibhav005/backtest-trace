@@ -101,6 +101,31 @@ and the merge commit's
 both passed the full gate on pinned Node 26.13.1. See the
 [canonical-data session](sessions/2026-11-30-canonical-data.md).
 
+Issue #3 began with a deliberate resolver stub: all seven initial calendar/DTE
+tests failed. Input-boundary cases were added before implementation, and the
+focused suite then passed one file and 11 tests. The first full check stopped on
+formatting before type checking; after the mechanical correction, `pnpm check`
+passed lint, strict TypeScript, four test files with 57 tests, and the production
+build. This used local Node 25.2.1, so review and pinned-runtime CI remain pending.
+See the [calendar/DTE session](sessions/2026-11-30-calendar-dte.md).
+
+The first independent review added closed-expiry, successful-roll semantics,
+representable-target, and explicit-expiry-oracle regressions. Six assertions
+failed before correction. The corrected focused suite passed 13 tests, and a
+fresh full check passed four test files with 59 tests plus lint, strict
+TypeScript, and the production build. Pinned-runtime CI remains pending.
+
+The corrected review added one performance regression that first failed on a
+full-calendar scan. Binary-search lookup made the focused suite pass 14 tests;
+the explicit weekend-expiry fixture correction required no behavior change. The
+first full check stopped at formatting, then the corrected `pnpm check` passed
+four test files with 60 tests, lint, strict TypeScript, and the production build.
+
+The final audit replaced two unsuccessful standalone-runner probes with a
+permanent oracle contract test. The Issue #3 suites passed two files and 15
+tests, and the final full gate passed five files with 61 tests plus lint, strict
+TypeScript, and the production build.
+
 See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
 The [test strategy](../qa/test-strategy.md) remains intended coverage, not
 achieved strategy coverage.
@@ -118,5 +143,6 @@ achieved strategy coverage.
 Test results must identify the exact commit and environment. No result may rely on
 private or redistributed market data.
 
-**Gate status:** In progress; foundation and canonical-data checks passed locally
-and on the pinned CI runtime, while strategy coverage has not started.
+**Gate status:** In progress; foundation and canonical-data checks passed on CI,
+and reviewed calendar/DTE checks pass locally pending final corrected review and
+pinned-runtime CI.
