@@ -1,7 +1,7 @@
 # Technology Stack
 
 **Status** Approved v1 baseline. Foundation merged 2026-11-29; canonical-data
-boundary implemented 2026-11-30.
+and calendar/DTE boundaries implemented 2026-11-30.
 
 Backtest Trace is a static, browser-first application. V1 needs no backend,
 account system, broker connection, hosted database, or paid service. Current
@@ -28,12 +28,12 @@ direct versions and their purposes are recorded in the dependency register.
 ## Implemented and planned module boundaries
 
 ```text
-src/domain/       canonical market data and calendar lookup; strategies planned
+src/domain/       canonical data plus calendar/DTE resolution; strategies planned
 src/import/       canonical validation and normalization; file adapters planned
 src/worker/       typed messages around import and replay
 src/storage/      local run history and audit-bundle import/export
 src/ui/           React screens and the project-specific visual system
-src/fixtures/     original synthetic canonical-data fixture; demos planned
+src/fixtures/     original canonical-data and DTE calendar fixtures; demos planned
 tests/            unit tests exist; golden, property, and browser tests planned
 ```
 

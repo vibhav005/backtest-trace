@@ -31,6 +31,11 @@ canonical schema, exact decimal and timestamp boundaries, normalization rules,
 and example validation codes. The
 [technology stack](../architecture/technology-stack.md) distinguishes the
 implemented domain/import modules from planned replay modules.
+The [options strategy contract](../engine/options-strategy-contract.md) now maps
+its frozen calendar rule to the implemented resolution fields and explicit
+unknown/no-fallback outcomes. The
+[calendar/DTE session](sessions/2026-11-30-calendar-dte.md) records only local
+implementation evidence until review and CI exist.
 
 ## Proof still required
 
