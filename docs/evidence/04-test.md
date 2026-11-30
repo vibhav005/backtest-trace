@@ -166,6 +166,11 @@ unknown runtime sides and phases, retained direct prices, recorded slippage, and
 unknown fill kinds. Two of 21 focused tests failed before correction. The
 focused suite then passed 21 tests, and the final `pnpm check` passed lint,
 strict TypeScript, six files with 82 tests, and the production build.
+The implementation's
+[pull-request CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46448630107)
+and the merge commit's
+[main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46448805583)
+both passed the full gate on pinned Node 26.13.1.
 
 See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
 The [test strategy](../qa/test-strategy.md) remains intended coverage, not
@@ -184,6 +189,6 @@ achieved strategy coverage.
 Test results must identify the exact commit and environment. No result may rely on
 private or redistributed market data.
 
-**Gate status:** In progress; foundation, canonical-data, and reviewed
-calendar/DTE checks passed locally and on pinned CI. Reviewed execution-money
-checks pass locally; pinned CI and later strategy coverage remain pending.
+**Gate status:** In progress; foundation, canonical-data, calendar/DTE, and
+reviewed execution-money checks passed locally and on pinned CI. Later strategy
+coverage remains pending.

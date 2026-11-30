@@ -38,7 +38,7 @@ unknown/no-fallback outcomes. The
 review, merge, and CI evidence. The [cost contract](../engine/costs-and-rounding.md)
 now links the implemented exact-money, fill, basket, and ledger boundary, while
 the [money/execution session](sessions/2026-11-30-money-execution.md) preserves
-its local proof and explicit pre-PR limitations.
+its local proof, review history, merge, and pinned-runtime verification.
 
 ## Proof still required
 

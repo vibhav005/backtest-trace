@@ -131,8 +131,7 @@ tests reproduced all behavioral findings: quotes must already align to their
 contract tick, an exit must reverse an explicit held basket, ledger quantities
 must remain positive safe integers, and open-position ordering must use a
 locale-independent comparison. The evidence pages now link the implementation
-and golden oracle. Exact findings, corrections, and the pending pinned-runtime
-boundary are recorded in the
+and golden oracle. Exact findings and corrections are recorded in the
 [money/execution session](sessions/2026-11-30-money-execution.md).
 
 The corrected high-reasoning review found three further P2 close-boundary gaps.
@@ -162,5 +161,12 @@ validated, direct and option audit fields are retained and checked, unknown fill
 kinds fail closed, and the cost/clamp contracts distinguish frozen strategy
 defaults from primitive configuration. Review findings are resolved locally.
 
-**Gate status:** In progress; findings from six local execution-money reviews
-are resolved. Commit, pull request, and pinned-runtime CI remain pending.
+The reviewed implementation landed as
+[`1cc9cc3`](https://github.com/vibhav005/backtest-trace/commit/1cc9cc38e75525a741ccde53e9b8f5e478f98540).
+[PR #19](https://github.com/vibhav005/backtest-trace/pull/19) passed its
+[pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46448630107)
+before merging as
+[`03e5b13`](https://github.com/vibhav005/backtest-trace/commit/03e5b13b7e121bd020745684441a642e5d2edb63).
+
+**Gate status:** In progress; the execution-money review checkpoint is complete.
+Later simulation-specific review remains future work.

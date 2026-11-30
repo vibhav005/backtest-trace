@@ -37,6 +37,14 @@ passed before merge, and the resulting
 [main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/46395772350)
 also passed on Node 26.13.1.
 
+The workflow checked the execution-money implementation on
+[PR #19](https://github.com/vibhav005/backtest-trace/pull/19). Its
+[pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/46448630107)
+passed before merge, and the resulting
+[`03e5b13`](https://github.com/vibhav005/backtest-trace/commit/03e5b13b7e121bd020745684441a642e5d2edb63)
+[main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/46448805583)
+also passed on Node 26.13.1.
+
 ## Proof required
 
 - GitHub Actions for tests, type checks, build, documentation links, dependency

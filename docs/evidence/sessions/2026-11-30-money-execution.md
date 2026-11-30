@@ -2,7 +2,7 @@
 date: 2026-11-30
 last_reviewed: 2026-11-30
 stages: [Build, Test, Review, Document]
-status: Final reviewed local implementation session
+status: Merged and verified implementation session
 ---
 
 # Exact Money and Execution Session
@@ -102,10 +102,16 @@ strategy defaults from configurable primitive verification and explains close
 inheritance. The focused suite passed 21 tests, and `pnpm check` passed 31
 Biome-checked files, strict TypeScript, six test files with 82 tests, and build.
 
-The local host used Node 25.2.1 instead of required Node 26.13.1. This session
-therefore claims local feedback and six completed independent reviews only.
-Commit, pull request, pinned-runtime CI, merge, and issue closure are not yet
-claimed.
+The local host used Node 25.2.1 instead of required Node 26.13.1, so those local
+results were provisional. The implementation landed in
+[`1cc9cc3`](https://github.com/vibhav005/backtest-trace/commit/1cc9cc38e75525a741ccde53e9b8f5e478f98540).
+[PR #19](https://github.com/vibhav005/backtest-trace/pull/19) passed its
+[pinned-runtime CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46448630107)
+before merging as
+[`03e5b13`](https://github.com/vibhav005/backtest-trace/commit/03e5b13b7e121bd020745684441a642e5d2edb63).
+The merge closed [Issue #4](https://github.com/vibhav005/backtest-trace/issues/4),
+and its [main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46448805583)
+passed the same pinned-runtime gate.
 
 ## Implemented artifacts
 

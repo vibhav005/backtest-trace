@@ -13,12 +13,12 @@ and release URLs will be added only after they exist.
 | --- | --- | --- |
 | Understand | In progress — requirements approved | [01 — Understand](01-understand.md) |
 | Plan | In progress — PRD approved, backlog published | [02 — Plan](02-plan.md) |
-| Build | In progress — execution-money slice implemented locally | [03 — Build](03-build.md) |
-| Test | In progress — execution-money red/green and local full gate recorded | [04 — Test](04-test.md) |
-| Review | In progress — execution-money local review checkpoint complete | [05 — Review](05-review.md) |
+| Build | In progress — execution-money checkpoint merged | [03 — Build](03-build.md) |
+| Test | In progress — execution-money local and pinned-CI gates passed | [04 — Test](04-test.md) |
+| Review | In progress — execution-money review checkpoint complete | [05 — Review](05-review.md) |
 | Document | In progress — foundation documented | [06 — Document](06-document.md) |
 | Ship | Not started | [07 — Ship](07-ship.md) |
-| Automate | In progress — foundation, canonical-data, and calendar/DTE PR/main CI passed | [08 — Automate](08-automate.md) |
+| Automate | In progress — four merged checkpoints passed PR/main CI | [08 — Automate](08-automate.md) |
 
 ## Supporting ledgers
 
@@ -40,7 +40,7 @@ and release URLs will be added only after they exist.
   merge, and pinned-runtime verification.
 - [2026-11-30 money/execution session](sessions/2026-11-30-money-execution.md)
   records issue #4's exact arithmetic, golden ledger, failing tests, local gate,
-  independent review, and explicit pre-PR proof boundary.
+  independent review, merge, and pinned-runtime verification.
 - [Documentation index](../index.md) maps the current product, architecture,
   engine, delivery, and evidence sources of truth. Its existence is planning
   evidence; it does not by itself complete the Document stage.
