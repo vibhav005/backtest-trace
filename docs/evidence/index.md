@@ -13,12 +13,12 @@ and release URLs will be added only after they exist.
 | --- | --- | --- |
 | Understand | In progress — requirements approved | [01 — Understand](01-understand.md) |
 | Plan | In progress — PRD approved, backlog published | [02 — Plan](02-plan.md) |
-| Build | In progress — canonical-data slice implemented locally | [03 — Build](03-build.md) |
-| Test | In progress — canonical-data red/green and full local check recorded | [04 — Test](04-test.md) |
-| Review | In progress — foundation complete; canonical-data corrections reviewed locally | [05 — Review](05-review.md) |
+| Build | In progress — canonical-data checkpoint merged | [03 — Build](03-build.md) |
+| Test | In progress — canonical-data local and pinned-runtime checks passed | [04 — Test](04-test.md) |
+| Review | In progress — foundation and canonical-data checkpoints reviewed | [05 — Review](05-review.md) |
 | Document | In progress — foundation documented | [06 — Document](06-document.md) |
 | Ship | Not started | [07 — Ship](07-ship.md) |
-| Automate | In progress — foundation PR and main CI passed | [08 — Automate](08-automate.md) |
+| Automate | In progress — foundation and canonical-data PR/main CI passed | [08 — Automate](08-automate.md) |
 
 ## Supporting ledgers
 
