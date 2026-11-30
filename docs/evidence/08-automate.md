@@ -29,6 +29,14 @@ passed before merge, and the resulting
 [main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/46375344167)
 also passed on Node 26.13.1.
 
+The workflow also checked the calendar/DTE implementation on
+[PR #17](https://github.com/vibhav005/backtest-trace/pull/17). Its
+[pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/46394800776)
+passed before merge, and the resulting
+[`52c897f`](https://github.com/vibhav005/backtest-trace/commit/52c897f51b2716dbaa717bbebe150bb4c3131326)
+[main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/46395772350)
+also passed on Node 26.13.1.
+
 ## Proof required
 
 - GitHub Actions for tests, type checks, build, documentation links, dependency
