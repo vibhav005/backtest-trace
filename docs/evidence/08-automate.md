@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 ---
 
 # 08 — Automate
@@ -20,6 +20,14 @@ merged as [`0cc4273`](https://github.com/vibhav005/backtest-trace/commit/0cc4273
 the [main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/46177867947)
 also passed. No branch protection, deployment, scheduled maintenance, or
 deliberate failure dry run exists, so the Automate gate remains in progress.
+
+The same workflow checked the canonical-data implementation on
+[PR #15](https://github.com/vibhav005/backtest-trace/pull/15). Its
+[pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/46370583547)
+passed before merge, and the resulting
+[`5b6d774`](https://github.com/vibhav005/backtest-trace/commit/5b6d774ec9b992b9906e8b19be76ded9e4bb0b04)
+[main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/46375344167)
+also passed on Node 26.13.1.
 
 ## Proof required
 

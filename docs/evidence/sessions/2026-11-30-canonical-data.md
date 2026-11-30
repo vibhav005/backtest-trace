@@ -1,8 +1,8 @@
 ---
 date: 2026-11-30
 last_reviewed: 2026-11-30
-stages: [Build, Test, Document]
-status: Implementation session
+stages: [Build, Test, Review, Document, Automate]
+status: Merged checkpoint
 ---
 
 # Canonical Market-Data Session
@@ -110,10 +110,16 @@ record. An earlier custom-prompt plus `--uncommitted` invocation failed argument
 validation and performed no analysis; a sandboxed rerun later failed local
 runtime initialization before the same command succeeded with read-only access.
 
-The local host was Node 25.2.1 rather than required Node 26.13.1. This record
-therefore claims local feedback only. Pinned-runtime CI, commit, pull request,
-and merge proof are not claimed here; the issue and its
-eventual pull-request history are the durable sources for those artifacts.
+The local host was Node 25.2.1 rather than required Node 26.13.1, so its results
+remained provisional. The implementation landed as
+[`46becf0`](https://github.com/vibhav005/backtest-trace/commit/46becf0ad89c82de83df7d7e78e2cfe9d5a85548).
+[PR #15](https://github.com/vibhav005/backtest-trace/pull/15) passed the pinned
+[pull-request CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46370583547)
+and merged as
+[`5b6d774`](https://github.com/vibhav005/backtest-trace/commit/5b6d774ec9b992b9906e8b19be76ded9e4bb0b04).
+The merge closed [issue #2](https://github.com/vibhav005/backtest-trace/issues/2),
+and its [main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46375344167)
+passed the same pinned-runtime gate.
 
 ## Implemented artifacts
 

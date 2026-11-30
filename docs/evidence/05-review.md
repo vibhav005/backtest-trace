@@ -68,8 +68,6 @@ also passed.
 Accepted risks must name an owner and rationale. “No findings” is credible only
 when review scope and commands are preserved.
 
-**Gate status:** In progress; the foundation review checkpoint is complete.
-
 ## Canonical-data review checkpoint
 
 Issue #2 received three independent read-only Codex CLI reviews using
@@ -86,3 +84,14 @@ A custom-prompt invocation combined with `--uncommitted` failed at CLI argument
 validation and performed no review. A later rerun inside the restricted sandbox
 failed to initialize its local runtime; the same supported command then ran
 read-only after approval. Neither tooling failure is counted as review evidence.
+
+The reviewed implementation landed in
+[`46becf0`](https://github.com/vibhav005/backtest-trace/commit/46becf0ad89c82de83df7d7e78e2cfe9d5a85548).
+[PR #15](https://github.com/vibhav005/backtest-trace/pull/15) preserved the
+tests-first summary, review history, limitations, and local result. Its pinned
+[CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46370583547)
+passed before the PR merged as
+[`5b6d774`](https://github.com/vibhav005/backtest-trace/commit/5b6d774ec9b992b9906e8b19be76ded9e4bb0b04).
+
+**Gate status:** In progress; the foundation and canonical-data review
+checkpoints are complete, while simulation-specific review remains future work.

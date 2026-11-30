@@ -94,8 +94,11 @@ strict type checking, three test files with 44 tests, and the production build.
 After the final review corrections, the focused validator suite passed 43 tests
 and a fresh repository `pnpm check` passed all four gates with three test files
 and 46 tests.
-These results used local Node 25.2.1, so the issue #2 pull request still requires
-authoritative CI on pinned Node 26.13.1. See the
+These local results used Node 25.2.1. The implementation commit's
+[pull-request CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46370583547)
+and the merge commit's
+[main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46375344167)
+both passed the full gate on pinned Node 26.13.1. See the
 [canonical-data session](sessions/2026-11-30-canonical-data.md).
 
 See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
@@ -115,5 +118,5 @@ achieved strategy coverage.
 Test results must identify the exact commit and environment. No result may rely on
 private or redistributed market data.
 
-**Gate status:** In progress; foundation and local canonical-data checks are
-recorded, while strategy coverage has not started.
+**Gate status:** In progress; foundation and canonical-data checks passed locally
+and on the pinned CI runtime, while strategy coverage has not started.

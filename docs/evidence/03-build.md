@@ -31,6 +31,15 @@ and the resulting [main-branch CI run](https://github.com/vibhav005/backtest-tra
 also passed. The merge closed
 [GitHub issue #1](https://github.com/vibhav005/backtest-trace/issues/1).
 
+The canonical-data implementation landed as
+[`46becf0`](https://github.com/vibhav005/backtest-trace/commit/46becf0ad89c82de83df7d7e78e2cfe9d5a85548).
+[PR #15](https://github.com/vibhav005/backtest-trace/pull/15) merged it into
+`main` as
+[`5b6d774`](https://github.com/vibhav005/backtest-trace/commit/5b6d774ec9b992b9906e8b19be76ded9e4bb0b04),
+closing [issue #2](https://github.com/vibhav005/backtest-trace/issues/2).
+The resulting [main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46375344167)
+passed on the pinned runtime.
+
 ## Proof required
 
 - small, reviewable commits or PRs linked to PRD acceptance criteria;
@@ -42,5 +51,5 @@ also passed. The merge closed
 Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
-**Gate status:** In progress; the foundation checkpoint is complete and the
-canonical-data slice is the first behavior implementation.
+**Gate status:** In progress; the foundation and canonical-data checkpoints are
+merged, while strategy implementation has not started.
