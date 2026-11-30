@@ -1,6 +1,9 @@
 # Costs and rounding
 
-**Status** Frozen v1 execution economics and exact-arithmetic rules. Engine implementation is planned.
+**Status** Frozen v1 execution economics. Exact money, fill, brokerage, atomic
+basket, and ledger primitives are implemented; strategy integration is planned.
+
+**Last reviewed** 2026-11-30
 
 ## Modeled options fills
 
@@ -20,6 +23,20 @@ an impossible zero-price exchange fill when the bid is already one tick. Record
 that the adverse adjustment was clamped; the modeled fill remains one tick.
 
 Parse INR decimals into integer paise for cash, costs and fills. Multiply by whole quantities and compare percentage thresholds using rational arithmetic. Use decimal strings for portable JSON values and format rounded rupee displays independently. [ECMAScript BigInt type](https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-bigint-type)
+
+The implemented [money](../../src/domain/money.ts) and
+[execution](../../src/domain/execution.ts) primitives use `bigint` paise,
+side-correct quotes, configurable integer basis points, and one brokerage charge
+per returned fill. Option entry baskets require four unique instruments with two
+buys and two sells at one timestamp and quantity. Exit baskets must explicitly
+reverse every held instrument and quantity before any close fills are returned.
+
+The frozen strategy defaults remain 50 adverse basis points (0.5%) and ₹20 per
+filled order. Primitive callers may supply other values for deterministic
+verification, but a basket records one effective configuration. Its close
+inherits that configuration and rejects conflicting overrides; reconciliation
+checks each fill against its recorded effective values. V1 does not expose these
+settings in the UI.
 
 ## Cash and exit triggers
 

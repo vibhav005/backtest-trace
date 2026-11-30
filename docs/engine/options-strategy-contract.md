@@ -1,7 +1,8 @@
 # NIFTY 50 iron condor
 
-**Status** Frozen strategy rules. Calendar/DTE resolution is implemented;
-selection, fills, exits, and receipts remain planned.
+**Status** Frozen strategy rules. Calendar/DTE resolution and generic fill,
+brokerage, atomic-basket, and ledger primitives are implemented; selection,
+strategy exits, and receipts remain planned.
 
 **Last reviewed** 2026-11-30
 

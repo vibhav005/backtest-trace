@@ -132,6 +132,41 @@ and the merge commit's
 [main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46395772350)
 both passed the full gate on pinned Node 26.13.1.
 
+Issue #4 began with deliberate money and execution stubs; all 14 initial tests
+failed. The first implementation made all 14 pass. A new two-buy/two-sell basket
+invariant then failed one of 16 tests before correction. The first local full
+gate passed six files and 77 tests after Biome-only import and layout fixes.
+
+Independent review produced four behavioral regressions. The focused suite then
+failed five of 17 tests against off-tick quote acceptance, unbound exit baskets,
+tampered negative ledger quantities, locale-dependent position ordering, and the
+new close API stub. After narrow corrections, all 17 passed. A fresh `pnpm check`
+passed lint, strict TypeScript, six files with 78 tests, and the production build.
+The host used Node 25.2.1, so pinned Node 26.13.1 CI is still required. See the
+[money/execution session](sessions/2026-11-30-money-execution.md).
+
+The third review added two failing regressions for host-dependent offset-free
+timestamps and a forged, unsynchronized held basket. After correction, the
+focused suite passed 18 tests and the true final `pnpm check` passed lint, strict
+TypeScript, six files with 79 tests, and the production build.
+
+The fourth review added two failing regressions for an impossible held fill and
+equivalent timestamp spellings. Held option fills are now recomputed from their
+recorded inputs, while synchronization compares exact instants. The focused
+suite passed 19 tests and a fresh full gate passed six files with 80 tests.
+
+The fifth review added three failing regressions for round-trip cost inheritance,
+mixed opening-leg settings, and unmodelable ledger prices. Basket executions now
+record one effective configuration and every ledger fill is model-verified. The
+focused suite passed 20 tests and a full gate passed six files with 81
+tests plus lint, strict TypeScript, and build.
+
+The bounded sixth review added one new focused case plus ledger assertions for
+unknown runtime sides and phases, retained direct prices, recorded slippage, and
+unknown fill kinds. Two of 21 focused tests failed before correction. The
+focused suite then passed 21 tests, and the final `pnpm check` passed lint,
+strict TypeScript, six files with 82 tests, and the production build.
+
 See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
 The [test strategy](../qa/test-strategy.md) remains intended coverage, not
 achieved strategy coverage.
@@ -150,5 +185,5 @@ Test results must identify the exact commit and environment. No result may rely 
 private or redistributed market data.
 
 **Gate status:** In progress; foundation, canonical-data, and reviewed
-calendar/DTE checks passed locally and on the pinned CI runtime. Later strategy
-and simulation coverage remains pending.
+calendar/DTE checks passed locally and on pinned CI. Reviewed execution-money
+checks pass locally; pinned CI and later strategy coverage remain pending.

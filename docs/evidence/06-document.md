@@ -34,8 +34,11 @@ implemented domain/import modules from planned replay modules.
 The [options strategy contract](../engine/options-strategy-contract.md) now maps
 its frozen calendar rule to the implemented resolution fields and explicit
 unknown/no-fallback outcomes. The
-[calendar/DTE session](sessions/2026-11-30-calendar-dte.md) records only local
-implementation evidence until review and CI exist.
+[calendar/DTE session](sessions/2026-11-30-calendar-dte.md) records its completed
+review, merge, and CI evidence. The [cost contract](../engine/costs-and-rounding.md)
+now links the implemented exact-money, fill, basket, and ledger boundary, while
+the [money/execution session](sessions/2026-11-30-money-execution.md) preserves
+its local proof and explicit pre-PR limitations.
 
 ## Proof still required
 

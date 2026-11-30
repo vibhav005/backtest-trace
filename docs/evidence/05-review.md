@@ -122,3 +122,45 @@ and [PR #17](https://github.com/vibhav005/backtest-trace/pull/17) passed its
 [pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46394800776)
 before merging as
 [`52c897f`](https://github.com/vibhav005/backtest-trace/commit/52c897f51b2716dbaa717bbebe150bb4c3131326).
+
+## Execution-money review checkpoint
+
+Issue #4 received a read-only Codex CLI review using `gpt-6.2-astra` at `high`
+reasoning. It found four P2 correctness defects and one P3 evidence gap. New
+tests reproduced all behavioral findings: quotes must already align to their
+contract tick, an exit must reverse an explicit held basket, ledger quantities
+must remain positive safe integers, and open-position ordering must use a
+locale-independent comparison. The evidence pages now link the implementation
+and golden oracle. Exact findings, corrections, and the pending pinned-runtime
+boundary are recorded in the
+[money/execution session](sessions/2026-11-30-money-execution.md).
+
+The corrected high-reasoning review found three further P2 close-boundary gaps.
+New failing assertions now require a close timestamp strictly after entry,
+preserve each held contract's tick, and reject order IDs already used by the
+opening basket. All three were corrected without adding strategy-trigger logic.
+
+The third high-reasoning review found two P2 public-API gaps and one P3 evidence
+gap. Exact timestamp validation now rejects offset-free inputs before fill
+creation, and close validation proves the complete held opening was one atomic,
+synchronized basket. The evidence session now records the full gate after those
+corrections rather than relying on an earlier run.
+
+The fourth high-reasoning review found two P2 atomic-constructor gaps. Held
+fills are now verified against their recorded quote side, tick, adverse basis
+points, and brokerage before closing. Basket synchronization compares parsed
+instants, so canonical timestamps with or without `.000` remain equivalent.
+
+The fifth high-reasoning review found three P2 configuration and reconciliation
+gaps. Closing now inherits and enforces the opening basket's effective slippage
+and brokerage, all opening legs must share those settings, and ledger summaries
+reject option or direct prices that their recorded model inputs cannot produce.
+
+The bounded sixth high-reasoning review found five P2 runtime and audit-integrity
+gaps plus two P3 documentation gaps. Runtime sides and opening phases are now
+validated, direct and option audit fields are retained and checked, unknown fill
+kinds fail closed, and the cost/clamp contracts distinguish frozen strategy
+defaults from primitive configuration. Review findings are resolved locally.
+
+**Gate status:** In progress; findings from six local execution-money reviews
+are resolved. Commit, pull request, and pinned-runtime CI remain pending.
