@@ -170,3 +170,27 @@ before merging as
 
 **Gate status:** In progress; the execution-money review checkpoint is complete.
 Later simulation-specific review remains future work.
+
+## Iron Condor entry review checkpoint
+
+Issue #5 received a read-only Codex CLI review using `gpt-6.2-astra` at `high`
+reasoning. It found one P1 and five P2 gaps. Seven focused tests reproduced the
+behavioral findings before correction. The selector now verifies the supplied
+14-DTE resolution against the same dataset, uses a collision-free nested quote
+index, rejects non-string percentage inputs, reports the affected leg, and uses
+a canonically valid synthetic oracle with a discriminating expiry/series test.
+Exact commands and the remaining pre-PR boundary are in the
+[Iron Condor entry session](sessions/2026-11-30-condor-entry.md).
+
+The corrected high-reasoning review found one P2 repeated full-history quote
+index cost, two P2 coverage weaknesses, and two P3 fixture weaknesses. A failing
+read-count regression now proves one quote index per immutable dataset. The
+forged-roll, 09:45 boundary, reversed-order ATM tie, and missing-contract tests
+now distinguish the required behavior from plausible regressions.
+
+The final bounded high-reasoning audit reported no PR-blocking defect. It also
+confirmed that two distinct expiries selected their own snapshots while sharing
+one cached quote index.
+
+**Gate status:** In progress; the Iron Condor entry review checkpoint is complete
+locally. Pinned-runtime CI remains pending.

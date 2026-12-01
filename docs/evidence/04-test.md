@@ -176,6 +176,28 @@ See the [scaffold session](sessions/2026-11-28-scaffold.md) for the exact scope.
 The [test strategy](../qa/test-strategy.md) remains intended coverage, not
 achieved strategy coverage.
 
+Issue #5 began with a deliberate entry-selector stub. All 13 focused tests
+failed before implementation. The first narrow implementation made them pass;
+an exact expiry/series isolation case and resolved-session integration case then
+raised the focused suite to 15 tests. The original synthetic oracle covers a
+complete basket, missing quote continuation, non-positive credit, ATM tie,
+invalid settings, mixed lot sizes, unusable quotes, exact-leg refusal, close-time
+exclusion, and overlap prevention. Final review and pinned-runtime evidence are
+pending. The first high-reasoning review added seven failing focused cases for
+calendar-resolution forgery, quote-key collision, runtime input coercion,
+canonical-fixture validity, affected-leg evidence, and discriminating cohort
+isolation. After narrow corrections, the focused suite passed 20 tests and a
+fresh full gate passed seven files with 102 tests plus lint, strict TypeScript,
+and build.
+
+The second review added a failing quote-index reuse regression and strengthened
+four boundary cases for a plausible forged roll, the 09:45 lower cutoff, ATM
+tie ordering, and a canonically valid missing contract. The focused suite passed
+22 tests, and the fresh full gate passed seven files with 104 tests plus lint,
+strict TypeScript, and build.
+The final bounded audit added no correction and independently confirmed all 22
+focused tests plus two distinct expiry searches sharing one quote-index build.
+
 ## Proof required
 
 - fresh CI and local output for unit, golden, property, browser, accessibility,
@@ -189,6 +211,6 @@ achieved strategy coverage.
 Test results must identify the exact commit and environment. No result may rely on
 private or redistributed market data.
 
-**Gate status:** In progress; foundation, canonical-data, calendar/DTE, and
-reviewed execution-money checks passed locally and on pinned CI. Later strategy
-coverage remains pending.
+**Gate status:** In progress; foundation through execution-money passed locally
+and on pinned CI. Reviewed Iron Condor entry tests pass locally; final audit,
+pinned CI, and later strategy coverage remain pending.

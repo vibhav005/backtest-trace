@@ -69,6 +69,16 @@ red/green and independent-review sequence. The implementation landed as
 closing the issue. Its pull-request and main-branch checks passed on the pinned
 runtime.
 
+[Issue #5](https://github.com/vibhav005/backtest-trace/issues/5) now has a local
+test-first implementation of Iron Condor entry selection. The pure selector
+requires a resolved 14-DTE session, searches synchronized snapshots from 09:45
+until strictly before close, selects the exact four contracts, delegates fills
+to the execution primitive, and preserves candidate skip reasons. Its original
+[synthetic oracle](../../src/fixtures/iron-condor-entry.ts) contains no market
+data. Two high-reasoning reviews were corrected and the final bounded audit
+reported no PR-blocking defect. Commit, PR, and pinned-runtime CI are not yet
+claimed.
+
 ## Proof required
 
 - small, reviewable commits or PRs linked to PRD acceptance criteria;
@@ -80,5 +90,5 @@ runtime.
 Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
-**Gate status:** In progress; the foundation, canonical-data, calendar/DTE, and
-execution-money checkpoints are merged and verified on pinned CI.
+**Gate status:** In progress; four checkpoints are merged. The Iron Condor entry
+checkpoint passes its final local review and awaits durable GitHub proof.
