@@ -1,6 +1,6 @@
 ---
 status: Active
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Model Ledger
@@ -43,6 +43,7 @@ or reasoning level is not visible, say so instead of inferring it.
 | 2026-11-30 | Review | Review the uncommitted issue #5 Iron Condor entry implementation | Codex CLI `gpt-6.2-astra` | `high` | Entry-time integrity and no-look-ahead quote joins justified adversarial review; it found one P1 and five P2 gaps that received failing regressions and corrections | [Iron Condor entry session](sessions/2026-11-30-condor-entry.md) |
 | 2026-11-30 | Review | Re-review the corrected issue #5 Iron Condor entry implementation | Codex CLI `gpt-6.2-astra` | `high` | The repaired integrity boundaries and acceptance evidence needed another adversarial pass; it found one P2 indexing cost, two P2 coverage gaps, and two P3 fixture gaps that were corrected | [Iron Condor entry session](sessions/2026-11-30-condor-entry.md) |
 | 2026-11-30 | Review | Final bounded audit of issue #5 Iron Condor entry | Codex CLI `gpt-6.2-astra` | `high` | The final pass was limited to unresolved correctness, look-ahead, deterministic selection, and evidence blockers; it reported none and independently exercised distinct expiries over one cached quote index | [Iron Condor entry session](sessions/2026-11-30-condor-entry.md) |
+| 2026-12-01 | Document, Automate | Reconcile Iron Condor entry evidence after merge | Codex (current configured model; exact ID not exposed) | Session default; exact level not exposed | The bounded closeout verified the implementation commit, PR, issue closure, merge commit, and PR/main pinned-runtime CI without changing application behavior | [Iron Condor entry session](sessions/2026-11-30-condor-entry.md), [PR #21](https://github.com/vibhav005/backtest-trace/pull/21) |
 
 Future entries must include the task boundary and explain why the chosen reasoning
 effort fit that work. Link the resulting commit, PR, review, test run, or document.

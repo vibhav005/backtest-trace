@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # 03 — Build
@@ -69,15 +69,19 @@ red/green and independent-review sequence. The implementation landed as
 closing the issue. Its pull-request and main-branch checks passed on the pinned
 runtime.
 
-[Issue #5](https://github.com/vibhav005/backtest-trace/issues/5) now has a local
+[Issue #5](https://github.com/vibhav005/backtest-trace/issues/5) added a
 test-first implementation of Iron Condor entry selection. The pure selector
 requires a resolved 14-DTE session, searches synchronized snapshots from 09:45
 until strictly before close, selects the exact four contracts, delegates fills
 to the execution primitive, and preserves candidate skip reasons. Its original
 [synthetic oracle](../../src/fixtures/iron-condor-entry.ts) contains no market
 data. Two high-reasoning reviews were corrected and the final bounded audit
-reported no PR-blocking defect. Commit, PR, and pinned-runtime CI are not yet
-claimed.
+reported no PR-blocking defect. The implementation landed as
+[`b35cd08`](https://github.com/vibhav005/backtest-trace/commit/b35cd08f43be46ca429f2ee0bff1e426d9d3a9e2).
+[PR #21](https://github.com/vibhav005/backtest-trace/pull/21) merged it as
+[`0d4a701`](https://github.com/vibhav005/backtest-trace/commit/0d4a701bbd6905cca4f4f6d971f40e3690022788),
+closing the issue. Its pull-request and main-branch checks passed on the pinned
+runtime.
 
 ## Proof required
 
@@ -90,5 +94,5 @@ claimed.
 Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
-**Gate status:** In progress; four checkpoints are merged. The Iron Condor entry
-checkpoint passes its final local review and awaits durable GitHub proof.
+**Gate status:** In progress; five checkpoints through Iron Condor entry are
+merged and verified on pinned CI.

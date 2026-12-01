@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # 04 — Test
@@ -182,8 +182,8 @@ an exact expiry/series isolation case and resolved-session integration case then
 raised the focused suite to 15 tests. The original synthetic oracle covers a
 complete basket, missing quote continuation, non-positive credit, ATM tie,
 invalid settings, mixed lot sizes, unusable quotes, exact-leg refusal, close-time
-exclusion, and overlap prevention. Final review and pinned-runtime evidence are
-pending. The first high-reasoning review added seven failing focused cases for
+exclusion, and overlap prevention. The first high-reasoning review added seven
+failing focused cases for
 calendar-resolution forgery, quote-key collision, runtime input coercion,
 canonical-fixture validity, affected-leg evidence, and discriminating cohort
 isolation. After narrow corrections, the focused suite passed 20 tests and a
@@ -197,6 +197,11 @@ tie ordering, and a canonically valid missing contract. The focused suite passed
 strict TypeScript, and build.
 The final bounded audit added no correction and independently confirmed all 22
 focused tests plus two distinct expiry searches sharing one quote-index build.
+The implementation's
+[pull-request CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46609307906)
+and the merge commit's
+[main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46609489556)
+both passed the full gate on pinned Node 26.13.1.
 
 ## Proof required
 
@@ -212,5 +217,5 @@ Test results must identify the exact commit and environment. No result may rely 
 private or redistributed market data.
 
 **Gate status:** In progress; foundation through execution-money passed locally
-and on pinned CI. Reviewed Iron Condor entry tests pass locally; final audit,
-pinned CI, and later strategy coverage remain pending.
+and on pinned CI. Reviewed Iron Condor entry checks also passed locally and on
+pinned CI; later strategy coverage remains pending.

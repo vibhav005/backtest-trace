@@ -1,8 +1,8 @@
 ---
 date: 2026-11-30
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 stages: [Build, Test, Review, Document]
-status: Final reviewed local implementation session
+status: Merged and verified implementation session
 ---
 
 # Iron Condor Entry Session
@@ -68,9 +68,16 @@ The final bounded `high` audit reported no PR-blocking defect. It independently
 confirmed all 22 focused tests and exercised two distinct expiries selecting
 their own snapshots while sharing one quote-index build.
 
-The local host uses Node 25.2.1 instead of required Node 26.13.1, so pinned CI
-remains authoritative. Commit, pull request, pinned-runtime CI, merge, and issue
-closure are not yet claimed.
+The local host used Node 25.2.1 instead of required Node 26.13.1, so its results
+were provisional. The implementation landed in
+[`b35cd08`](https://github.com/vibhav005/backtest-trace/commit/b35cd08f43be46ca429f2ee0bff1e426d9d3a9e2).
+[PR #21](https://github.com/vibhav005/backtest-trace/pull/21) passed its
+[pinned-runtime CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46609307906)
+before merging as
+[`0d4a701`](https://github.com/vibhav005/backtest-trace/commit/0d4a701bbd6905cca4f4f6d971f40e3690022788).
+The merge closed [Issue #5](https://github.com/vibhav005/backtest-trace/issues/5),
+and its [main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46609489556)
+passed the same pinned-runtime gate.
 
 ## Implemented artifacts
 
