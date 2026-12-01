@@ -1,6 +1,7 @@
 # ADR 0002 · Synchronized Option Quotes
 
-**Status** Accepted design decision. Implementation planned.
+**Status** Accepted design decision. Entry selection implemented; exit
+integration planned.
 
 ## Context
 

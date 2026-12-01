@@ -1,15 +1,18 @@
 # NIFTY 50 iron condor
 
-**Status** Frozen strategy rules. Calendar/DTE resolution and generic fill,
-brokerage, atomic-basket, and ledger primitives are implemented; selection,
-strategy exits, and receipts remain planned.
+**Status** Frozen strategy rules. Calendar/DTE resolution, entry selection, and
+generic execution primitives are implemented; strategy exits and receipts remain
+planned.
 
 **Last reviewed** 2026-11-30
 
 ## Run settings
 
 - Trade NSE NIFTY 50 index options. Run weekly and monthly expiry series independently and record the series on every receipt.
-- Require explicit positive `profitTargetPercent` and `stopLossPercent` for every run. Both inputs start blank.
+- Require explicit positive `profitTargetPercent` and `stopLossPercent` for every
+  run. Both inputs start blank. The entry boundary accepts ordinary unsigned
+  decimal strings with at least one non-zero digit; signs, exponent notation,
+  blank values, and zero are invalid.
 - Trade one lot using the lot size valid for the selected contracts on the entry session. Allow at most one open position per run.
 
 ## Entry session and contracts
@@ -51,6 +54,15 @@ incomplete or invalid candidate. Hold the same four contract IDs through exit.
 Execute the legs as one modeled basket at the snapshot and charge each leg order
 separately. If no candidate qualifies before close, record why the expiry was
 skipped.
+
+The implemented entry selector requires the calendar module's resolved 14-DTE
+entry result rather than a caller-supplied bare date. It filters contracts by
+NSE, NIFTY 50, expiry, series, and listing validity; sorts eligible snapshots by
+their exact instant; and records a stable reason for every rejected candidate.
+An existing held basket blocks another entry. Missing spot, strikes, exact legs,
+quotes, common lot size, or positive modeled gross credit are never repaired or
+substituted. Leg-specific failures retain the role, contract ID when known,
+right, and expected strike for audit.
 
 ## Exit
 

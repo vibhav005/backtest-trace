@@ -1,7 +1,8 @@
 # Technology Stack
 
 **Status** Approved v1 baseline. Foundation merged 2026-11-29; canonical-data,
-calendar/DTE, and execution-money boundaries implemented 2026-11-30.
+calendar/DTE, execution-money, and Iron Condor entry boundaries implemented
+2026-11-30.
 
 Backtest Trace is a static, browser-first application. V1 needs no backend,
 account system, broker connection, hosted database, or paid service. Current
@@ -28,13 +29,13 @@ direct versions and their purposes are recorded in the dependency register.
 ## Implemented and planned module boundaries
 
 ```text
-src/domain/       canonical data, calendar/DTE, money, fills, and ledger; strategies planned
+src/domain/       canonical data, calendar/DTE, money, fills, ledger, and Condor entry; exits planned
 src/import/       canonical validation and normalization; file adapters planned
 src/worker/       typed messages around import and replay
 src/storage/      local run history and audit-bundle import/export
 src/ui/           React screens and the project-specific visual system
-src/fixtures/     original canonical-data and DTE calendar fixtures; demos planned
-tests/            unit and one golden ledger test exist; property and browser tests planned
+src/fixtures/     original canonical-data, DTE, and Condor-entry fixtures; demos planned
+tests/            domain/import unit tests and golden arithmetic oracles; property/browser tests planned
 ```
 
 Dependencies are added only for the slice that uses them, after checking their

@@ -1,7 +1,7 @@
 # Market data contract
 
-**Status** Canonical schema v1 and validation implemented; file adapters and
-strategy eligibility remain planned.
+**Status** Canonical schema v1, validation, and Iron Condor entry eligibility
+implemented; file adapters and remaining strategy integration are planned.
 
 **Last reviewed** 2026-11-30
 
@@ -74,6 +74,13 @@ NSE issues effective-dated revisions to contract lot sizes. [NSE contract specif
 | Quote | Snapshot ID, contract ID, bid and ask in INR decimal strings. |
 
 Each basket needs four options from the same observation. At entry, the same observation supplies the underlying price used for ATM selection; an exit revalues the four contract IDs already opened and does not require spot. Require a usable, positive price for each executable side, with bid at or below ask and prices consistent with the historical tick. Detect missing or conflicting quotes, missing metadata and observations outside a valid exchange session. Preserve gaps and coverage in the run report. Every observation used by a decision must be available by that event timestamp.
+
+The implemented entry selector consumes a validated canonical dataset. It uses
+the supplied open-session boundary, contemporaneous spot, exact contract
+identities, and bid/ask rows without inventing missing data. Candidate rejection
+is an auditable strategy outcome; it does not mutate or re-normalize the dataset.
+The selector treats the validated dataset as immutable and memoizes its
+collision-free quote index by dataset identity for repeated expiry searches.
 
 Some expired-options feeds provide candles, volume and open interest. Those inputs lack the bid and ask required for a four-leg snapshot. [Upstox expired historical candle fields](https://upstox.com/developer/api-documentation/get-expired-historical-candle-data/)
 

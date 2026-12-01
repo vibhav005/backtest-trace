@@ -39,6 +39,10 @@ review, merge, and CI evidence. The [cost contract](../engine/costs-and-rounding
 now links the implemented exact-money, fill, basket, and ledger boundary, while
 the [money/execution session](sessions/2026-11-30-money-execution.md) preserves
 its local proof, review history, merge, and pinned-runtime verification.
+The [options strategy contract](../engine/options-strategy-contract.md),
+[synchronized-quote ADR](../architecture/adr/0002-synchronized-option-quotes.md),
+and [entry session](sessions/2026-11-30-condor-entry.md) now map Issue #5's local
+selector, exact-leg rules, candidate outcomes, and completed local review history.
 
 ## Proof still required
 
