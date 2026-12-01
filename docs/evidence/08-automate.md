@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # 08 — Automate
@@ -43,6 +43,14 @@ The workflow checked the execution-money implementation on
 passed before merge, and the resulting
 [`03e5b13`](https://github.com/vibhav005/backtest-trace/commit/03e5b13b7e121bd020745684441a642e5d2edb63)
 [main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/46448805583)
+also passed on Node 26.13.1.
+
+The workflow checked the Iron Condor entry implementation on
+[PR #21](https://github.com/vibhav005/backtest-trace/pull/21). Its
+[pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/46609307906)
+passed before merge, and the resulting
+[`0d4a701`](https://github.com/vibhav005/backtest-trace/commit/0d4a701bbd6905cca4f4f6d971f40e3690022788)
+[main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/46609489556)
 also passed on Node 26.13.1.
 
 ## Proof required

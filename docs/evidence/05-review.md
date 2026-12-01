@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # 05 — Review
@@ -179,7 +179,7 @@ behavioral findings before correction. The selector now verifies the supplied
 14-DTE resolution against the same dataset, uses a collision-free nested quote
 index, rejects non-string percentage inputs, reports the affected leg, and uses
 a canonically valid synthetic oracle with a discriminating expiry/series test.
-Exact commands and the remaining pre-PR boundary are in the
+Exact commands, findings, and durable merge evidence are in the
 [Iron Condor entry session](sessions/2026-11-30-condor-entry.md).
 
 The corrected high-reasoning review found one P2 repeated full-history quote
@@ -192,5 +192,12 @@ The final bounded high-reasoning audit reported no PR-blocking defect. It also
 confirmed that two distinct expiries selected their own snapshots while sharing
 one cached quote index.
 
+The reviewed implementation landed as
+[`b35cd08`](https://github.com/vibhav005/backtest-trace/commit/b35cd08f43be46ca429f2ee0bff1e426d9d3a9e2).
+[PR #21](https://github.com/vibhav005/backtest-trace/pull/21) passed its
+[pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46609307906)
+before merging as
+[`0d4a701`](https://github.com/vibhav005/backtest-trace/commit/0d4a701bbd6905cca4f4f6d971f40e3690022788).
+
 **Gate status:** In progress; the Iron Condor entry review checkpoint is complete
-locally. Pinned-runtime CI remains pending.
+and verified on pinned CI. Later simulation-specific review remains future work.

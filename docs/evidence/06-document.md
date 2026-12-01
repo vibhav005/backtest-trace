@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # 06 — Document
@@ -41,8 +41,8 @@ the [money/execution session](sessions/2026-11-30-money-execution.md) preserves
 its local proof, review history, merge, and pinned-runtime verification.
 The [options strategy contract](../engine/options-strategy-contract.md),
 [synchronized-quote ADR](../architecture/adr/0002-synchronized-option-quotes.md),
-and [entry session](sessions/2026-11-30-condor-entry.md) now map Issue #5's local
-selector, exact-leg rules, candidate outcomes, and completed local review history.
+and [entry session](sessions/2026-11-30-condor-entry.md) now map Issue #5's merged
+selector, exact-leg rules, candidate outcomes, review history, and pinned CI.
 
 ## Proof still required
 
