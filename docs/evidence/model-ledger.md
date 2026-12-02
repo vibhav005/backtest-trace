@@ -1,6 +1,6 @@
 ---
 status: Active
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Model Ledger
@@ -53,6 +53,7 @@ or reasoning level is not visible, say so instead of inferring it.
 | 2026-12-01 | Review | Re-verify exact-four held-contract fallback for issue #6 | Codex CLI `gpt-6.2-astra` | `medium` | The narrow pass found that JavaScript sparse arrays bypassed an `every` check; a regression and resolved-count check closed the gap | [Iron Condor exit session](sessions/2026-12-01-condor-exit.md) |
 | 2026-12-01 | Review | Verify malformed extra-fill handling for issue #6 | Codex CLI `gpt-6.2-astra` | `medium` | The bounded pass found that four known contracts inside a longer fill array could still infer a session; the fallback now requires exactly four original fills too | [Iron Condor exit session](sessions/2026-12-01-condor-exit.md) |
 | 2026-12-01 | Review | Final exact-four invariant audit for issue #6 | Codex CLI `gpt-6.2-astra` | `medium` | The final bounded pass confirmed exactly four original fills, four canonical contract resolutions, and one common expiry across unknown, sparse, and extra-fill cases | [Iron Condor exit session](sessions/2026-12-01-condor-exit.md) |
+| 2026-12-02 | Document, Automate | Reconcile Iron Condor exit evidence after merge | Codex (current configured model; exact ID not exposed) | Session default; exact level not exposed | The bounded closeout verified the implementation commit, PR, issue closure, merge commit, and PR/main pinned-runtime CI without changing application behavior | [Iron Condor exit session](sessions/2026-12-01-condor-exit.md), [PR #23](https://github.com/vibhav005/backtest-trace/pull/23) |
 
 Future entries must include the task boundary and explain why the chosen reasoning
 effort fit that work. Link the resulting commit, PR, review, test run, or document.

@@ -1,6 +1,6 @@
 ---
 status: Draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Codex Evidence Pack
@@ -13,12 +13,12 @@ and release URLs will be added only after they exist.
 | --- | --- | --- |
 | Understand | In progress — requirements approved | [01 — Understand](01-understand.md) |
 | Plan | In progress — PRD approved, backlog published | [02 — Plan](02-plan.md) |
-| Build | In progress — Iron Condor entry checkpoint merged | [03 — Build](03-build.md) |
-| Test | In progress — entry-selection local and pinned-CI gates passed | [04 — Test](04-test.md) |
-| Review | In progress — Iron Condor entry review checkpoint complete | [05 — Review](05-review.md) |
+| Build | In progress — Iron Condor exit checkpoint merged | [03 — Build](03-build.md) |
+| Test | In progress — exit-selector local and pinned-CI gates passed | [04 — Test](04-test.md) |
+| Review | In progress — Iron Condor exit review checkpoint complete | [05 — Review](05-review.md) |
 | Document | In progress — foundation documented | [06 — Document](06-document.md) |
 | Ship | Not started | [07 — Ship](07-ship.md) |
-| Automate | In progress — five merged checkpoints passed PR/main CI | [08 — Automate](08-automate.md) |
+| Automate | In progress — six merged checkpoints passed PR/main CI | [08 — Automate](08-automate.md) |
 
 ## Supporting ledgers
 
@@ -43,6 +43,9 @@ and release URLs will be added only after they exist.
   independent review, merge, and pinned-runtime verification.
 - [2026-11-30 Iron Condor entry session](sessions/2026-11-30-condor-entry.md)
   records issue #5's selector contract, synthetic oracle, red/green tests,
+  review corrections, merge, and pinned-runtime verification.
+- [2026-12-01 Iron Condor exit session](sessions/2026-12-01-condor-exit.md)
+  records issue #6's exit contract, exact-held-leg receipts, red/green tests,
   review corrections, merge, and pinned-runtime verification.
 - [Documentation index](../index.md) maps the current product, architecture,
   engine, delivery, and evidence sources of truth. Its existence is planning

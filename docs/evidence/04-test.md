@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # 04 — Test
@@ -216,15 +216,18 @@ both passed the full gate on pinned Node 26.13.1.
 Test results must identify the exact commit and environment. No result may rely on
 private or redistributed market data.
 
-**Gate status:** In progress; foundation through execution-money passed locally
-and on pinned CI. Reviewed Iron Condor entry checks also passed locally and on
-pinned CI; later strategy coverage remains pending.
+**Gate status:** In progress; foundation through Iron Condor exits passed locally
+and on pinned CI; later strategy coverage remains pending.
 
 Issue #6 began with six focused failures against a deliberate exit stub. The
 suite now covers target, stop, tied and scheduled exits, exact and fractional
 threshold boundaries, eight-fill reconciliation, missing legs, unresolved and
 unavailable calendars, stale resolutions, held-receipt tampering, rolled dates,
 strict close, and earlier price exits despite later calendar gaps. The corrected
-focused suite passes 20 tests. The post-correction `pnpm check` passed eight test
-files with 124 tests plus lint, strict TypeScript, and build; details are in the
-[exit session](sessions/2026-12-01-condor-exit.md).
+focused suite passes 21 tests. The final `pnpm check` passed eight test files
+with 125 tests plus lint, strict TypeScript, and build. The implementation's
+[pull-request CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46843939839)
+and merge commit's
+[main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46844908130)
+both passed the full gate on pinned Node 26.13.1. Details are in the [exit
+session](sessions/2026-12-01-condor-exit.md).
