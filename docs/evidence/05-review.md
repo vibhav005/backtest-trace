@@ -201,3 +201,20 @@ before merging as
 
 **Gate status:** In progress; the Iron Condor entry review checkpoint is complete
 and verified on pinned CI. Later simulation-specific review remains future work.
+
+## Iron Condor exit review checkpoint
+
+Issue #6 received four read-only Codex CLI reviews using `gpt-6.2-astra` at
+`high` reasoning. The first found unavailable-session API, receipt context,
+opening integrity, error attribution, indexing, and threshold-boundary gaps. The
+second confirmed those corrections and found the temporal rule that a missing
+future scheduled session must not suppress an earlier target or stop, plus
+entry-snapshot, leg-identity, unresolved-context, lazy-scan, and cache gaps.
+Each behavioral finding received a regression and narrow correction. A final
+high-reasoning pass added canonical ATM, held-contract expiry, and runtime-type
+checks. Four narrow `medium` reviews then hardened the error-receipt fallback
+against unknown contracts, sparse arrays, and extra fills. The last pass
+confirmed that expiry evidence requires exactly four original fills, four
+canonical resolutions, and one common expiry. The local review checkpoint is
+complete; PR review and pinned CI remain pending. Details are in the [exit
+session](sessions/2026-12-01-condor-exit.md).

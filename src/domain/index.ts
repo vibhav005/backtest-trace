@@ -2,5 +2,7 @@
 export * from "./calendar";
 export * from "./execution";
 export * from "./iron-condor-entry";
+export * from "./iron-condor-exit";
 export * from "./market-data";
 export * from "./money";
+export * from "./option-index";

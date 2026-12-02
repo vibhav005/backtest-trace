@@ -96,3 +96,10 @@ credentials, and licensed market data must remain untracked.
 
 **Gate status:** In progress; five checkpoints through Iron Condor entry are
 merged and verified on pinned CI.
+
+[Issue #6](https://github.com/vibhav005/backtest-trace/issues/6) now has a local,
+test-first Iron Condor exit selector and complete eight-fill receipt. It closes
+the exact held basket once, preserves tied reasons, retains unresolved state,
+and uses shared immutable indexes. The
+[implementation session](sessions/2026-12-01-condor-exit.md) records its scope,
+red/green sequence, review corrections, and pending durable proof.

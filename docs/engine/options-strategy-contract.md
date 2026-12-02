@@ -1,10 +1,9 @@
 # NIFTY 50 iron condor
 
-**Status** Frozen strategy rules. Calendar/DTE resolution, entry selection, and
-generic execution primitives are implemented; strategy exits and receipts remain
-planned.
+**Status** Frozen strategy rules. Calendar/DTE resolution, entry selection,
+strategy exits, audit receipts, and generic execution primitives are implemented.
 
-**Last reviewed** 2026-11-30
+**Last reviewed** 2026-12-01
 
 ## Run settings
 
@@ -79,5 +78,13 @@ reason. The position remains modeled as open, so end that cohort run and do not
 enter later expiries. Mark its requested range as incomplete. Count unresolved
 positions separately from realized results. See the [data contract](data-contract.md)
 and [cost and rounding rules](costs-and-rounding.md).
+
+The implemented exit selector verifies the supplied 4-DTE resolution against the
+same immutable dataset. Target and stop exits remain eligible on known sessions
+before an unavailable scheduled boundary; a future calendar gap cannot erase an
+earlier decision. It reverses the exact held contract IDs atomically, compares
+unrounded rational thresholds to gross P&L, records tied reasons once, and emits
+an eight-fill receipt. Unresolved receipts retain the opening decision, series,
+calendar outcome, quote-gap evidence, and cohort-halt state.
 
 The model assumes simultaneous execution at recorded quotes with the configured adjustment. An exchange order book records quantities and can change between orders. [NSE equity derivatives contract specifications](https://www.nseindia.com/products-services/equity-derivatives-contract-specifications), [NSE market timings](https://www.nseindia.com/market-data/market-timings), [OIC short iron condor](https://www.optionseducation.org/strategies/all-strategies/short-condor)
