@@ -1,9 +1,9 @@
 # Costs and rounding
 
 **Status** Frozen v1 execution economics. Exact money, fill, brokerage, atomic
-basket, and ledger primitives are implemented; strategy integration is planned.
+basket, ledger primitives, and Iron Condor exit integration are implemented.
 
-**Last reviewed** 2026-11-30
+**Last reviewed** 2026-12-01
 
 ## Modeled options fills
 

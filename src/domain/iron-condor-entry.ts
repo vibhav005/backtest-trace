@@ -15,6 +15,7 @@ import type {
   OptionSnapshot,
 } from "./market-data";
 import { parseInrPaise } from "./money";
+import { type OptionQuoteIndex, optionQuoteIndexFor } from "./option-index";
 
 export interface IronCondorEntryRequest {
   readonly entrySession: ResolvedDteSession;
@@ -131,14 +132,13 @@ interface LegSelection {
   readonly legs: readonly SelectedLeg[];
 }
 
-type QuoteIndex = ReadonlyMap<string, ReadonlyMap<string, OptionQuote>>;
+type QuoteIndex = OptionQuoteIndex;
 
 const NIFTY_UNDERLYING = "NIFTY 50";
 const IST_OFFSET_MS = 19_800_000;
 const TIMESTAMP_PATTERN =
   /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?\+05:30$/;
 const POSITIVE_PERCENT_PATTERN = /^(?:0|[1-9]\d*)(?:\.\d+)?$/;
-const quoteIndexes = new WeakMap<CanonicalDataset, QuoteIndex>();
 
 function parseTimestamp(value: string): TimestampValue | undefined {
   const match = TIMESTAMP_PATTERN.exec(value);
@@ -356,26 +356,6 @@ function quoteFor(
   return quotes.get(snapshotId)?.get(contractId);
 }
 
-function indexQuotes(quotes: readonly OptionQuote[]): QuoteIndex {
-  const bySnapshot = new Map<string, Map<string, OptionQuote>>();
-  for (const quote of quotes) {
-    const byContract = bySnapshot.get(quote.snapshotId) ?? new Map<string, OptionQuote>();
-    byContract.set(quote.contractId, quote);
-    bySnapshot.set(quote.snapshotId, byContract);
-  }
-  return bySnapshot;
-}
-
-function quoteIndexFor(dataset: CanonicalDataset): QuoteIndex {
-  const existing = quoteIndexes.get(dataset);
-  if (existing) {
-    return existing;
-  }
-  const created = indexQuotes(dataset.optionQuotes);
-  quoteIndexes.set(dataset, created);
-  return created;
-}
-
 function usableQuote(
   quote: OptionQuote,
   contract: OptionContract,
@@ -532,7 +512,7 @@ export function findIronCondorEntry(
     return { status: "skipped", reason: "NO_ELIGIBLE_SNAPSHOT", candidateSkips: [] };
   }
   const contracts = eligibleContracts(dataset, request);
-  const quotes = quoteIndexFor(dataset);
+  const quotes = optionQuoteIndexFor(dataset);
   const candidateSkips: IronCondorCandidateSkip[] = [];
   for (const snapshot of snapshots) {
     const candidate = evaluateCandidate(snapshot, contracts, quotes);

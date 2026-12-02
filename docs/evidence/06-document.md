@@ -43,6 +43,10 @@ The [options strategy contract](../engine/options-strategy-contract.md),
 [synchronized-quote ADR](../architecture/adr/0002-synchronized-option-quotes.md),
 and [entry session](sessions/2026-11-30-condor-entry.md) now map Issue #5's merged
 selector, exact-leg rules, candidate outcomes, review history, and pinned CI.
+The [exit session](sessions/2026-12-01-condor-exit.md) and updated
+[options contract](../engine/options-strategy-contract.md) now map Issue #6's
+exact-held-leg exits, rational triggers, contextual receipts, unresolved state,
+and review history. Commit, PR, and pinned-runtime links remain pending.
 
 ## Proof still required
 
