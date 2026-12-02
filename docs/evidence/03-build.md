@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # 03 — Build
@@ -83,6 +83,17 @@ reported no PR-blocking defect. The implementation landed as
 closing the issue. Its pull-request and main-branch checks passed on the pinned
 runtime.
 
+[Issue #6](https://github.com/vibhav005/backtest-trace/issues/6) added the
+test-first Iron Condor exit selector and complete eight-fill receipt. It closes
+the exact held basket once, preserves tied reasons, retains unresolved state,
+and uses shared immutable indexes. The implementation landed as
+[`5058342`](https://github.com/vibhav005/backtest-trace/commit/50583421373cdc624271444bf9092a8f537a460a).
+[PR #23](https://github.com/vibhav005/backtest-trace/pull/23) merged it as
+[`58237b8`](https://github.com/vibhav005/backtest-trace/commit/58237b813a10763618c921f0db460eabb17db702),
+closing the issue. Its pull-request and main-branch checks passed on the pinned
+runtime. The [implementation session](sessions/2026-12-01-condor-exit.md)
+records the red/green sequence, review corrections, and durable proof.
+
 ## Proof required
 
 - small, reviewable commits or PRs linked to PRD acceptance criteria;
@@ -94,12 +105,5 @@ runtime.
 Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
-**Gate status:** In progress; five checkpoints through Iron Condor entry are
+**Gate status:** In progress; six checkpoints through Iron Condor exits are
 merged and verified on pinned CI.
-
-[Issue #6](https://github.com/vibhav005/backtest-trace/issues/6) now has a local,
-test-first Iron Condor exit selector and complete eight-fill receipt. It closes
-the exact held basket once, preserves tied reasons, retains unresolved state,
-and uses shared immutable indexes. The
-[implementation session](sessions/2026-12-01-condor-exit.md) records its scope,
-red/green sequence, review corrections, and pending durable proof.

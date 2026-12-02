@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # 05 — Review
@@ -215,6 +215,12 @@ high-reasoning pass added canonical ATM, held-contract expiry, and runtime-type
 checks. Four narrow `medium` reviews then hardened the error-receipt fallback
 against unknown contracts, sparse arrays, and extra fills. The last pass
 confirmed that expiry evidence requires exactly four original fills, four
-canonical resolutions, and one common expiry. The local review checkpoint is
-complete; PR review and pinned CI remain pending. Details are in the [exit
-session](sessions/2026-12-01-condor-exit.md).
+canonical resolutions, and one common expiry. The reviewed implementation
+landed as
+[`5058342`](https://github.com/vibhav005/backtest-trace/commit/50583421373cdc624271444bf9092a8f537a460a).
+[PR #23](https://github.com/vibhav005/backtest-trace/pull/23) passed its
+[pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/46843939839)
+before merging as
+[`58237b8`](https://github.com/vibhav005/backtest-trace/commit/58237b813a10763618c921f0db460eabb17db702).
+The review checkpoint is complete and verified on pinned CI. Details are in the
+[exit session](sessions/2026-12-01-condor-exit.md).

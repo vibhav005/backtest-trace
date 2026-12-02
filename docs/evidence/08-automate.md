@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # 08 — Automate
@@ -51,6 +51,14 @@ The workflow checked the Iron Condor entry implementation on
 passed before merge, and the resulting
 [`0d4a701`](https://github.com/vibhav005/backtest-trace/commit/0d4a701bbd6905cca4f4f6d971f40e3690022788)
 [main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/46609489556)
+also passed on Node 26.13.1.
+
+The workflow checked the Iron Condor exit implementation on
+[PR #23](https://github.com/vibhav005/backtest-trace/pull/23). Its
+[pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/46843939839)
+passed before merge, and the resulting
+[`58237b8`](https://github.com/vibhav005/backtest-trace/commit/58237b813a10763618c921f0db460eabb17db702)
+[main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/46844908130)
 also passed on Node 26.13.1.
 
 ## Proof required

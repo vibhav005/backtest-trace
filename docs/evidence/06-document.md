@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # 06 — Document
@@ -46,7 +46,7 @@ selector, exact-leg rules, candidate outcomes, review history, and pinned CI.
 The [exit session](sessions/2026-12-01-condor-exit.md) and updated
 [options contract](../engine/options-strategy-contract.md) now map Issue #6's
 exact-held-leg exits, rational triggers, contextual receipts, unresolved state,
-and review history. Commit, PR, and pinned-runtime links remain pending.
+review history, implementation commit, merged PR, issue closure, and pinned CI.
 
 ## Proof still required
 
