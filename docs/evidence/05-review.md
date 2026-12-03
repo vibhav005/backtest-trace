@@ -253,6 +253,8 @@ inventory and did not inspect the new untracked implementation or return a
 verdict, so it is not represented as a completed independent review. The
 subsequent direct boundary audit found five reproducible API, progress, input,
 and receipt gaps. Each received a failing assertion and narrow correction; an
-additional runtime test verifies the real message-event bridge. An independent
-verdict and pinned CI remain pending. Details are in the [local import and worker
-session](sessions/2026-12-03-local-import-worker.md).
+additional runtime test verifies the real message-event bridge. Three GitHub
+`@codex review` requests, including one after repository enablement, also
+received no response and are not claimed as reviews. PR and main CI passed on
+the pinned runtime; the missing independent verdict remains an explicit review
+limitation. Details are in the [local import and worker session](sessions/2026-12-03-local-import-worker.md).

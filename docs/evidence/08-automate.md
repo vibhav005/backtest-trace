@@ -69,6 +69,14 @@ passed before merge, and the resulting
 [main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/47076309840)
 also passed on Node 26.13.1.
 
+The workflow checked the local import and worker implementation on
+[PR #27](https://github.com/vibhav005/backtest-trace/pull/27). Its
+[pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/47093670317)
+passed before merge, and the resulting
+[`64db49b`](https://github.com/vibhav005/backtest-trace/commit/64db49b2d7c526354cea08ef18915123c6b4d79c)
+[main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/47095552865)
+also passed on Node 26.13.1.
+
 ## Proof required
 
 - GitHub Actions for tests, type checks, build, documentation links, dependency

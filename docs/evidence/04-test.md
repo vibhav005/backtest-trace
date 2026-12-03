@@ -216,8 +216,8 @@ both passed the full gate on pinned Node 26.13.1.
 Test results must identify the exact commit and environment. No result may rely on
 private or redistributed market data.
 
-**Gate status:** In progress; foundation through the equity EMA engine passed
-locally and on pinned CI; later integration and release coverage remains pending.
+**Gate status:** In progress; foundation through local import and worker execution
+passed locally and on pinned CI; later product and release coverage remains pending.
 
 Issue #6 began with six focused failures against a deliberate exit stub. The
 suite now covers target, stop, tied and scheduled exits, exact and fractional
@@ -258,4 +258,7 @@ and the absence of network calls. Details are in the [local import and worker
 session](sessions/2026-12-03-local-import-worker.md).
 The first full gate exposed and corrected one lint-only shadowed-name issue. A
 fresh final `pnpm check` passed 14 test files with 162 tests plus Biome, strict
-TypeScript, and the production build. Pinned-runtime CI remains pending.
+TypeScript, and the production build. [PR #27 CI](https://github.com/vibhav005/backtest-trace/actions/runs/47093670317)
+and the merge commit's
+[main-branch CI](https://github.com/vibhav005/backtest-trace/actions/runs/47095552865)
+both passed the same full gate on pinned Node 26.13.1.
