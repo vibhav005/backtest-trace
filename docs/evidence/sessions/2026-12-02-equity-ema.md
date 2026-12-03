@@ -1,8 +1,8 @@
 ---
 date: 2026-12-02
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 stages: [Build, Test, Review, Document]
-status: Review corrections complete; verification review, PR, and pinned CI pending
+status: Merged and verified on pinned CI; extra bounded review verdict unavailable
 ---
 
 # Equity EMA 20/50 Session
@@ -51,9 +51,28 @@ post-seed recurrence, and deterministic fixed-point indicator state removes the
 false exit. The corrected focused suite passes 19 tests.
 
 After the fixed-point correction, a fresh local `pnpm check` passed Biome,
-strict TypeScript, nine test files with 144 tests, and the production build. A
-final bounded review remains pending. Local Node 25.2.1 differs from required
-Node 26.13.1, so PR CI remains authoritative.
+strict TypeScript, nine test files with 144 tests, and the production build.
+Local Node 25.2.1 differed from required Node 26.13.1, so pinned CI remained the
+authoritative release check.
+
+An additional bounded read-only review was attempted after the correction. The
+Windows Codex CLI inspected the requested files but detached before returning a
+final verdict, including when retried through structured output. No clean-review
+claim is made from those attempts; the two completed high-reasoning reviews and
+their corrections remain the durable review evidence.
+
+## Durable outcome
+
+The implementation landed as
+[`6d67f7e`](https://github.com/vibhav005/backtest-trace/commit/6d67f7e7cd72d18a7625ff3da53b433f0f4c95d7).
+[PR #25](https://github.com/vibhav005/backtest-trace/pull/25) passed its
+[pinned-runtime CI](https://github.com/vibhav005/backtest-trace/actions/runs/47041068273)
+before merging as
+[`1c841d0`](https://github.com/vibhav005/backtest-trace/commit/1c841d0cd8c7b329bb2355eaed9710ae41c1f29d),
+which closed [Issue #7](https://github.com/vibhav005/backtest-trace/issues/7).
+The merge commit's
+[main-branch CI](https://github.com/vibhav005/backtest-trace/actions/runs/47076309840)
+also passed the full gate on pinned Node 26.13.1.
 
 ## Artifacts
 

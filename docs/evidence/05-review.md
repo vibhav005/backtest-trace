@@ -233,11 +233,14 @@ and three P3 boundary defects. New regressions reproduce equivalent canonical
 timestamp spellings, decimal-price EMA equality, opaque order-ID collisions,
 skipped-open evidence, direct-fill timing, varying SMA seeds, null requests,
 canonical symbol identity, low-price fixtures, and finite-indicator handling.
-All findings are corrected locally. A verification review and pinned CI remain
-pending; exact details are in the [equity EMA session](sessions/2026-12-02-equity-ema.md).
+All findings were corrected before merge; exact details are in the [equity EMA
+session](sessions/2026-12-02-equity-ema.md).
 The second high-reasoning review cleared the original findings and identified
 one P2 numerical-integrity defect: binary floating-point recurrence could make
 mathematically equal EMA values differ and fabricate a bearish exit. A focused
 regression reproduces that sequence, and the engine now uses documented
-fixed-point indicator state. A final bounded verification and pinned CI remain
-pending.
+fixed-point indicator state. Additional bounded-review attempts inspected the
+tree but the Windows CLI detached without returning a verdict, so they are not
+claimed as clean reviews. [PR #25](https://github.com/vibhav005/backtest-trace/pull/25)
+and its merge commit both passed pinned CI; the durable implementation and
+automation evidence are complete despite that explicitly retained review gap.

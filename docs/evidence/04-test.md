@@ -216,8 +216,8 @@ both passed the full gate on pinned Node 26.13.1.
 Test results must identify the exact commit and environment. No result may rely on
 private or redistributed market data.
 
-**Gate status:** In progress; foundation through Iron Condor exits passed locally
-and on pinned CI; later strategy coverage remains pending.
+**Gate status:** In progress; foundation through the equity EMA engine passed
+locally and on pinned CI; later integration and release coverage remains pending.
 
 Issue #6 began with six focused failures against a deliberate exit stub. The
 suite now covers target, stop, tied and scheduled exits, exact and fractional
@@ -241,5 +241,8 @@ fill-before-close access, malformed settings, canonical validity, and shuffled
 input determinism. It also proves that mathematically equal post-seed EMA values
 cannot fabricate a crossover through floating-point rounding. The corrected
 local `pnpm check` passed nine test files with 144 tests plus lint, strict
-TypeScript, and build. Final bounded review and pinned CI remain pending; details
-are in the [equity EMA session](sessions/2026-12-02-equity-ema.md).
+TypeScript, and build. [PR #25 CI](https://github.com/vibhav005/backtest-trace/actions/runs/47041068273)
+and the merge commit's
+[main-branch CI](https://github.com/vibhav005/backtest-trace/actions/runs/47076309840)
+both passed the same full gate on pinned Node 26.13.1. Details are in the
+[equity EMA session](sessions/2026-12-02-equity-ema.md).

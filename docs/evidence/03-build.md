@@ -105,13 +105,17 @@ records the red/green sequence, review corrections, and durable proof.
 Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
-**Gate status:** In progress; six checkpoints through Iron Condor exits are
-merged and verified on pinned CI.
+**Gate status:** In progress; seven checkpoints through the equity EMA engine
+are merged and verified on pinned CI.
 
-[Issue #7](https://github.com/vibhav005/backtest-trace/issues/7) now has a local,
+[Issue #7](https://github.com/vibhav005/backtest-trace/issues/7) added a
 test-first long-only EMA 20/50 engine and project-owned synthetic oracle. The
 pure module SMA-seeds both indicators, detects strict completed-close crosses,
 resolves only the exact next expected open, sizes whole shares inside allocation
 and brokerage, and retains unfilled or terminal-open state. The [implementation
-session](sessions/2026-12-02-equity-ema.md) records its red/green sequence and
-pending review and durable proof.
+session](sessions/2026-12-02-equity-ema.md) records its red/green sequence,
+review corrections, merge, issue closure, and pinned-runtime proof. The
+implementation landed as
+[`6d67f7e`](https://github.com/vibhav005/backtest-trace/commit/6d67f7e7cd72d18a7625ff3da53b433f0f4c95d7),
+and [PR #25](https://github.com/vibhav005/backtest-trace/pull/25) merged it as
+[`1c841d0`](https://github.com/vibhav005/backtest-trace/commit/1c841d0cd8c7b329bb2355eaed9710ae41c1f29d).

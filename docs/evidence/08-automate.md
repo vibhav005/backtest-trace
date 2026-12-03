@@ -61,6 +61,14 @@ passed before merge, and the resulting
 [main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/46844908130)
 also passed on Node 26.13.1.
 
+The workflow checked the equity EMA implementation on
+[PR #25](https://github.com/vibhav005/backtest-trace/pull/25). Its
+[pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/47041068273)
+passed before merge, and the resulting
+[`1c841d0`](https://github.com/vibhav005/backtest-trace/commit/1c841d0cd8c7b329bb2355eaed9710ae41c1f29d)
+[main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/47076309840)
+also passed on Node 26.13.1.
+
 ## Proof required
 
 - GitHub Actions for tests, type checks, build, documentation links, dependency

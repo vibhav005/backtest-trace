@@ -50,8 +50,10 @@ review history, implementation commit, merged PR, issue closure, and pinned CI.
 The [equity strategy contract](../engine/equity-strategy-contract.md), [data
 contract](../engine/data-contract.md), [cost contract](../engine/costs-and-rounding.md),
 and [equity EMA session](sessions/2026-12-02-equity-ema.md) now map Issue #7's
-local engine, synthetic oracle, exact execution rules, and provisional test
-evidence. Review, commit, PR, merge, and pinned-runtime links remain pending.
+engine, synthetic oracle, exact execution rules, review corrections,
+implementation commit, merged PR, issue closure, and pinned-runtime proof. The
+session also preserves the failed extra-review capture rather than overstating
+its outcome.
 
 ## Proof still required
 
