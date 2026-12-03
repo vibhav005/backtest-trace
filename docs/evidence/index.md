@@ -47,6 +47,9 @@ and release URLs will be added only after they exist.
 - [2026-12-01 Iron Condor exit session](sessions/2026-12-01-condor-exit.md)
   records issue #6's exit contract, exact-held-leg receipts, red/green tests,
   review corrections, merge, and pinned-runtime verification.
+- [2026-12-02 equity EMA session](sessions/2026-12-02-equity-ema.md) records
+  issue #7's fixed-point indicator contract, next-open execution, red/green
+  tests, review corrections and limitation, merge, and pinned-runtime proof.
 - [Documentation index](../index.md) maps the current product, architecture,
   engine, delivery, and evidence sources of truth. Its existence is planning
   evidence; it does not by itself complete the Document stage.

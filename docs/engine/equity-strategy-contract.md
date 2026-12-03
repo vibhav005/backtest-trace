@@ -1,7 +1,7 @@
 # Equity EMA crossover
 
 **Status** Frozen strategy rules. The pure engine and synthetic golden oracle
-are implemented locally; verification review, merge, and pinned CI remain pending.
+are merged and verified on pinned CI; file adapters and UI integration remain planned.
 
 **Last reviewed** 2026-12-02
 
