@@ -244,3 +244,15 @@ tree but the Windows CLI detached without returning a verdict, so they are not
 claimed as clean reviews. [PR #25](https://github.com/vibhav005/backtest-trace/pull/25)
 and its merge commit both passed pinned CI; the durable implementation and
 automation evidence are complete despite that explicitly retained review gap.
+
+## Local import and worker review checkpoint
+
+Issue #8 received an attempted read-only Codex CLI review using
+`gpt-6.2-astra` at `high` reasoning. The Windows process detached after its
+inventory and did not inspect the new untracked implementation or return a
+verdict, so it is not represented as a completed independent review. The
+subsequent direct boundary audit found five reproducible API, progress, input,
+and receipt gaps. Each received a failing assertion and narrow correction; an
+additional runtime test verifies the real message-event bridge. An independent
+verdict and pinned CI remain pending. Details are in the [local import and worker
+session](sessions/2026-12-03-local-import-worker.md).

@@ -54,6 +54,10 @@ engine, synthetic oracle, exact execution rules, review corrections,
 implementation commit, merged PR, issue closure, and pinned-runtime proof. The
 session also preserves the failed extra-review capture rather than overstating
 its outcome.
+The [browser-first ADR](../architecture/adr/0001-browser-first-local-data.md),
+[data contract](../engine/data-contract.md), and [local import/worker session](sessions/2026-12-03-local-import-worker.md)
+map Issue #8's versioned format, deterministic coverage, synthetic provenance,
+typed message order, privacy boundary, and explicit deferred UI/persistence work.
 
 ## Proof still required
 

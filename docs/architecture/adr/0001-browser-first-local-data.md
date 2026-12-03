@@ -1,6 +1,8 @@
 # ADR 0001 · Browser-First Local Data
 
-**Status** Accepted design decision. Implementation planned.
+**Status** Accepted. Canonical JSON import, synthetic demos, and native worker
+execution are implemented; file-selection UI, local history, and audit export
+remain planned.
 
 ## Context
 
@@ -15,3 +17,13 @@ Build a static browser application. Bundle synthetic fixtures and make CSV or JS
 - A visitor can run the public demo without credentials.
 - Private import and export are separate from the public fixture set. Data obtained under a provider agreement follows that agreement. [NSE data usage policy](https://www.nseindia.com/market-data/nse-data-policy)
 - Local history depends on the browser profile and origin. Export is the portable copy.
+
+## Implemented boundary
+
+The browser-facing import format is `backtest-trace/canonical-json@1`. Selected
+file text is parsed, validated, normalized, and replayed locally through a native
+module worker. Typed messages report parsing, validation, normalized coverage,
+replay progress, success, or generic failure without a network client. CSV
+adapters, file-selection UI, IndexedDB history, and audit export are later
+slices; the public build currently exposes only deterministic project-owned
+synthetic demonstrations.

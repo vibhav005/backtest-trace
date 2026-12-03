@@ -1,9 +1,9 @@
 # Market data contract
 
-**Status** Canonical schema v1, validation, Iron Condor eligibility, and equity
-EMA replay integration implemented; file adapters remain planned.
+**Status** Canonical schema v1, validation, local JSON import, coverage reports,
+and both replay integrations implemented; CSV adapters remain planned.
 
-**Last reviewed** 2026-12-02
+**Last reviewed** 2026-12-03
 
 ## Canonical schema v1
 
@@ -34,6 +34,23 @@ while later strategy rules decide stricter entry and exit cutoffs.
 The digest remains opaque in this slice because the canonical hashing algorithm
 and self-field exclusions are not yet frozen. Recomputing it would make an
 undocumented identity claim.
+
+## Local import and coverage
+
+The [local adapter](../../src/import/local-import.ts) accepts the explicit format
+identifier `backtest-trace/canonical-json@1`. It parses text without reading a
+path or making a network request, delegates all structural rules to the canonical
+validator, and returns stable parse, format, or validation failures. Successful
+imports include the normalized dataset and a deterministic report covering the
+declared date range, provenance kind, calendar sessions, option records, equity
+bars, distinct equity streams, and nonfatal diagnostics.
+
+The [worker protocol](../../src/worker/protocol.ts) revalidates datasets before
+simulation and emits the coverage report before its replay message. The
+[synthetic demo registry](../../src/fixtures/demo.ts) creates a fresh,
+project-owned Iron Condor lifecycle or equity EMA dataset for each run. Imported
+text, validation details, and normalized datasets remain inside browser worker
+messages; no upload or broker connection exists.
 
 ### Example validation issues
 

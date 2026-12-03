@@ -119,3 +119,10 @@ implementation landed as
 [`6d67f7e`](https://github.com/vibhav005/backtest-trace/commit/6d67f7e7cd72d18a7625ff3da53b433f0f4c95d7),
 and [PR #25](https://github.com/vibhav005/backtest-trace/pull/25) merged it as
 [`1c841d0`](https://github.com/vibhav005/backtest-trace/commit/1c841d0cd8c7b329bb2355eaed9710ae41c1f29d).
+
+[Issue #8](https://github.com/vibhav005/backtest-trace/issues/8) now has a local,
+test-first canonical JSON adapter, deterministic coverage report, two
+project-owned public demos, and a typed native-worker path for both replay
+engines. The [implementation session](sessions/2026-12-03-local-import-worker.md)
+records the red/green sequence and current limitations; review and durable merge
+proof remain pending.

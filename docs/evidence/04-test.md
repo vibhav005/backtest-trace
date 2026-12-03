@@ -246,3 +246,16 @@ and the merge commit's
 [main-branch CI](https://github.com/vibhav005/backtest-trace/actions/runs/47076309840)
 both passed the same full gate on pinned Node 26.13.1. Details are in the
 [equity EMA session](sessions/2026-12-02-equity-ema.md).
+
+Issue #8 started with three focused suites failing because the local import,
+demo registry, and worker protocol modules did not exist. A fourth worker-client
+test also failed before the native module-worker factory was added. Boundary
+audit regressions raised the focused suite to 18 tests covering deterministic normalization and coverage,
+stable parse/validation failures, fresh synthetic demos, both strategy replays,
+truthful message ordering, malformed direct calls and envelopes, valid expiry
+settings, retained DTE sessions, runtime construction and wiring, identical reruns,
+and the absence of network calls. Details are in the [local import and worker
+session](sessions/2026-12-03-local-import-worker.md).
+The first full gate exposed and corrected one lint-only shadowed-name issue. A
+fresh final `pnpm check` passed 14 test files with 162 tests plus Biome, strict
+TypeScript, and the production build. Pinned-runtime CI remains pending.
