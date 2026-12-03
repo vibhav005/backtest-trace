@@ -105,8 +105,8 @@ records the red/green sequence, review corrections, and durable proof.
 Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
-**Gate status:** In progress; seven checkpoints through the equity EMA engine
-are merged and verified on pinned CI.
+**Gate status:** In progress; eight checkpoints through local import and worker
+execution are merged and verified on pinned CI.
 
 [Issue #7](https://github.com/vibhav005/backtest-trace/issues/7) added a
 test-first long-only EMA 20/50 engine and project-owned synthetic oracle. The
@@ -120,9 +120,13 @@ implementation landed as
 and [PR #25](https://github.com/vibhav005/backtest-trace/pull/25) merged it as
 [`1c841d0`](https://github.com/vibhav005/backtest-trace/commit/1c841d0cd8c7b329bb2355eaed9710ae41c1f29d).
 
-[Issue #8](https://github.com/vibhav005/backtest-trace/issues/8) now has a local,
+[Issue #8](https://github.com/vibhav005/backtest-trace/issues/8) added a local,
 test-first canonical JSON adapter, deterministic coverage report, two
 project-owned public demos, and a typed native-worker path for both replay
-engines. The [implementation session](sessions/2026-12-03-local-import-worker.md)
-records the red/green sequence and current limitations; review and durable merge
-proof remain pending.
+engines. The implementation landed as
+[`c2c8406`](https://github.com/vibhav005/backtest-trace/commit/c2c840654207cb217589b7622ea2affc1ecd09b5),
+and [PR #27](https://github.com/vibhav005/backtest-trace/pull/27) merged it as
+[`64db49b`](https://github.com/vibhav005/backtest-trace/commit/64db49b2d7c526354cea08ef18915123c6b4d79c).
+The [implementation session](sessions/2026-12-03-local-import-worker.md) records
+the red/green sequence, audit corrections, review limitation, issue closure, and
+pinned-runtime proof.

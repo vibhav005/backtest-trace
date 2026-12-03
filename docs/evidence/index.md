@@ -52,7 +52,8 @@ and release URLs will be added only after they exist.
   tests, review corrections and limitation, merge, and pinned-runtime proof.
 - [2026-12-03 local import and worker session](sessions/2026-12-03-local-import-worker.md)
   records issue #8's versioned local format, coverage report, synthetic demos,
-  worker protocol, red-green tests, privacy boundary, and deferred scope.
+  worker protocol, red-green tests, privacy boundary, review limitation, merge,
+  pinned-runtime proof, and deferred scope.
 - [Documentation index](../index.md) maps the current product, architecture,
   engine, delivery, and evidence sources of truth. Its existence is planning
   evidence; it does not by itself complete the Document stage.
