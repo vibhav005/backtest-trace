@@ -107,3 +107,11 @@ credentials, and licensed market data must remain untracked.
 
 **Gate status:** In progress; six checkpoints through Iron Condor exits are
 merged and verified on pinned CI.
+
+[Issue #7](https://github.com/vibhav005/backtest-trace/issues/7) now has a local,
+test-first long-only EMA 20/50 engine and project-owned synthetic oracle. The
+pure module SMA-seeds both indicators, detects strict completed-close crosses,
+resolves only the exact next expected open, sizes whole shares inside allocation
+and brokerage, and retains unfilled or terminal-open state. The [implementation
+session](sessions/2026-12-02-equity-ema.md) records its red/green sequence and
+pending review and durable proof.

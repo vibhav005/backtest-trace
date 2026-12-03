@@ -224,3 +224,20 @@ before merging as
 [`58237b8`](https://github.com/vibhav005/backtest-trace/commit/58237b813a10763618c921f0db460eabb17db702).
 The review checkpoint is complete and verified on pinned CI. Details are in the
 [exit session](sessions/2026-12-01-condor-exit.md).
+
+## Equity EMA review checkpoint
+
+Issue #7 received a read-only Codex CLI review using `gpt-6.2-astra` at `high`
+reasoning. It found two P1 correctness defects, five P2 audit/coverage defects,
+and three P3 boundary defects. New regressions reproduce equivalent canonical
+timestamp spellings, decimal-price EMA equality, opaque order-ID collisions,
+skipped-open evidence, direct-fill timing, varying SMA seeds, null requests,
+canonical symbol identity, low-price fixtures, and finite-indicator handling.
+All findings are corrected locally. A verification review and pinned CI remain
+pending; exact details are in the [equity EMA session](sessions/2026-12-02-equity-ema.md).
+The second high-reasoning review cleared the original findings and identified
+one P2 numerical-integrity defect: binary floating-point recurrence could make
+mathematically equal EMA values differ and fabricate a bearish exit. A focused
+regression reproduces that sequence, and the engine now uses documented
+fixed-point indicator state. A final bounded verification and pinned CI remain
+pending.

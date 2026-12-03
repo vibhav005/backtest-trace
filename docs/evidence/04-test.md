@@ -231,3 +231,15 @@ and merge commit's
 [main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/46844908130)
 both passed the full gate on pinned Node 26.13.1. Details are in the [exit
 session](sessions/2026-12-01-condor-exit.md).
+
+Issue #7 began with six focused failures against a deliberate equity-engine
+stub. The first implementation made those acceptance scenarios pass; boundary
+coverage and review regressions then raised the focused suite to 19 tests. The oracle proves SMA
+seeding, strict crosses, no short sale, exact daily and intraday next-open fills,
+missing entry and exit opens, allocation boundaries, terminal positions,
+fill-before-close access, malformed settings, canonical validity, and shuffled
+input determinism. It also proves that mathematically equal post-seed EMA values
+cannot fabricate a crossover through floating-point rounding. The corrected
+local `pnpm check` passed nine test files with 144 tests plus lint, strict
+TypeScript, and build. Final bounded review and pinned CI remain pending; details
+are in the [equity EMA session](sessions/2026-12-02-equity-ema.md).

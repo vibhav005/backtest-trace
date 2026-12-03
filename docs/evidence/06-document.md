@@ -47,6 +47,11 @@ The [exit session](sessions/2026-12-01-condor-exit.md) and updated
 [options contract](../engine/options-strategy-contract.md) now map Issue #6's
 exact-held-leg exits, rational triggers, contextual receipts, unresolved state,
 review history, implementation commit, merged PR, issue closure, and pinned CI.
+The [equity strategy contract](../engine/equity-strategy-contract.md), [data
+contract](../engine/data-contract.md), [cost contract](../engine/costs-and-rounding.md),
+and [equity EMA session](sessions/2026-12-02-equity-ema.md) now map Issue #7's
+local engine, synthetic oracle, exact execution rules, and provisional test
+evidence. Review, commit, PR, merge, and pinned-runtime links remain pending.
 
 ## Proof still required
 

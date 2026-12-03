@@ -1,9 +1,9 @@
 # Market data contract
 
-**Status** Canonical schema v1, validation, and Iron Condor entry eligibility
-implemented; file adapters and remaining strategy integration are planned.
+**Status** Canonical schema v1, validation, Iron Condor eligibility, and equity
+EMA replay integration implemented; file adapters remain planned.
 
-**Last reviewed** 2026-11-30
+**Last reviewed** 2026-12-02
 
 ## Canonical schema v1
 
@@ -105,3 +105,9 @@ rejecting the dataset, so replay can expose missing next-open data instead of
 silently filling at a later bar.
 
 Sort validated events chronologically and retain source references for audit. Show the requested period, data covered and why candidates were skipped or left unresolved. For pricing details, see [costs and rounding](costs-and-rounding.md).
+
+The implemented [equity engine](../../src/domain/equity-ema.ts) consumes one
+validated canonical symbol/interval stream. It sorts bars deterministically,
+derives the exact next expected open from bar/session boundaries, refuses to
+substitute a later observation, and reads a fill bar's open before its close is
+allowed into indicator state.
