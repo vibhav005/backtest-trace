@@ -1,7 +1,8 @@
 # Planned Architecture
 
-**Status** Approved design baseline. The application shell and canonical-data
-boundary are implemented; replay components remain planned.
+**Status** Approved design baseline. The application shell, canonical-data
+boundary, deterministic engines, local JSON import, synthetic demos, and replay
+worker are implemented; presentation and persistence remain planned.
 
 Backtest Trace is a browser-first research tool for replaying a mechanical NIFTY
 50 Iron Condor and a separate equity EMA crossover strategy. A public demo uses
@@ -30,6 +31,14 @@ flowchart LR
 An audit trail records the dataset identifier, contract and calendar inputs, versioned strategy settings, engine version, fill and fee assumptions, and every skipped or unresolved event. Reports display source coverage and completion status alongside modeled results.
 
 Month one centers on a repeatable synthetic replay and a documented local import contract. Real historical research depends on obtaining eligible data with the required coverage. Broker connectivity, live execution, and account synchronization are outside the design for this release.
+
+The implemented [local import](../../src/import/local-import.ts) accepts only the
+versioned canonical JSON v1 format and returns validation issues or a normalized
+dataset with coverage counts. The [worker protocol](../../src/worker/protocol.ts)
+revalidates every replay input, emits coverage before replay, and dispatches the
+existing strategy engines. The [browser factory](../../src/worker/client.ts)
+loads that protocol through a native module worker; none of these boundaries
+fetch or upload data.
 
 ## Decisions and contracts
 

@@ -1,2 +1,3 @@
 /** Typed browser-worker boundary around import and replay. */
-export {};
+export * from "./client";
+export * from "./protocol";

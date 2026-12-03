@@ -50,6 +50,9 @@ and release URLs will be added only after they exist.
 - [2026-12-02 equity EMA session](sessions/2026-12-02-equity-ema.md) records
   issue #7's fixed-point indicator contract, next-open execution, red/green
   tests, review corrections and limitation, merge, and pinned-runtime proof.
+- [2026-12-03 local import and worker session](sessions/2026-12-03-local-import-worker.md)
+  records issue #8's versioned local format, coverage report, synthetic demos,
+  worker protocol, red-green tests, privacy boundary, and deferred scope.
 - [Documentation index](../index.md) maps the current product, architecture,
   engine, delivery, and evidence sources of truth. Its existence is planning
   evidence; it does not by itself complete the Document stage.
