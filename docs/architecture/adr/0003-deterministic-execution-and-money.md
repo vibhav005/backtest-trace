@@ -1,7 +1,8 @@
 # ADR 0003 · Deterministic Execution and Money
 
-**Status** Accepted. Exact execution, ledger primitives, and Iron Condor trade
-receipts are implemented; cohort replay and persistence remain planned.
+**Status** Accepted. Exact execution, ledger primitives, Iron Condor receipts,
+and equity EMA replay are implemented; cohort orchestration and persistence
+remain planned.
 
 ## Context
 

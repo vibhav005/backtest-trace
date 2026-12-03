@@ -1,9 +1,10 @@
 # Costs and rounding
 
 **Status** Frozen v1 execution economics. Exact money, fill, brokerage, atomic
-basket, ledger primitives, and Iron Condor exit integration are implemented.
+basket, ledger primitives, Iron Condor exits, and equity EMA execution are
+implemented.
 
-**Last reviewed** 2026-12-01
+**Last reviewed** 2026-12-02
 
 ## Modeled options fills
 
@@ -57,6 +58,10 @@ For a synthetic 50-unit lot, a gross credit of ₹12 per unit and closing debit 
 Charge ₹20 for each filled equity order. A completed entry and exit therefore
 deduct ₹40 from gross P&L; an unfilled signal has no charge. The receipt records
 the entry and exit charges separately.
+
+The [equity engine](../../src/domain/equity-ema.ts) subtracts the entry charge
+before whole-share sizing, delegates each observed-open fill to the direct-fill
+primitive, and reconciles every completed entry/exit pair through the ledger.
 
 V1 models the stated brokerage only. It does not model STT, GST on transaction
 charges, exchange or regulator fees, stamp duty, DP charges, margin, interest,

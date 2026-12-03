@@ -1,8 +1,8 @@
 # Technology Stack
 
-**Status** Approved v1 baseline. Foundation merged 2026-11-29; canonical-data,
-calendar/DTE, execution-money, and Iron Condor entry boundaries implemented
-2026-11-30.
+**Status** Approved v1 baseline. Foundation, canonical-data, calendar/DTE,
+execution-money, and Iron Condor boundaries are merged; equity EMA replay is
+implemented locally.
 
 Backtest Trace is a static, browser-first application. V1 needs no backend,
 account system, broker connection, hosted database, or paid service. Current
@@ -29,12 +29,12 @@ direct versions and their purposes are recorded in the dependency register.
 ## Implemented and planned module boundaries
 
 ```text
-src/domain/       canonical data, calendar/DTE, money, fills, ledger, and Condor entry; exits planned
+src/domain/       canonical data, calendar/DTE, money, fills, ledger, Condor replay, and equity EMA replay
 src/import/       canonical validation and normalization; file adapters planned
 src/worker/       typed messages around import and replay
 src/storage/      local run history and audit-bundle import/export
 src/ui/           React screens and the project-specific visual system
-src/fixtures/     original canonical-data, DTE, and Condor-entry fixtures; demos planned
+src/fixtures/     original canonical-data, DTE, Condor, and equity EMA fixtures; UI demos planned
 tests/            domain/import unit tests and golden arithmetic oracles; property/browser tests planned
 ```
 

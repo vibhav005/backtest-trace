@@ -1,6 +1,9 @@
 # Equity EMA crossover
 
-**Status** Frozen strategy rules. Engine implementation is planned.
+**Status** Frozen strategy rules. The pure engine and synthetic golden oracle
+are implemented locally; verification review, merge, and pinned CI remain pending.
+
+**Last reviewed** 2026-12-02
 
 Run this long-only strategy independently of the NIFTY 50 options strategy. Accept 5-minute, 15-minute, hourly or daily bars when the supplied dataset validates for that timeframe. Each run requires a positive fixed rupee allocation.
 
@@ -14,7 +17,7 @@ EMA(N, N) = (C(1) + ... + C(N)) / N
 EMA(N, t) = alpha(N) × C(t) + (1 − alpha(N)) × EMA(N, t − 1)
 ```
 
-Use `N=20` for the fast EMA and `N=50` for the slow EMA. Wait until both the current and previous bars have both values before evaluating a crossing. Preserve indicator precision through comparison and round display values independently.
+Use `N=20` for the fast EMA and `N=50` for the slow EMA. Wait until both the current and previous bars have both values before evaluating a crossing. The engine carries EMA state in deterministic fixed-point arithmetic at `10^-24` paise computation precision. Strict cross comparisons use values rounded to `10^-18` paise, so differences below half that decision unit are equal. Convert to floating-point rupees only for receipt display; display conversion never drives a signal.
 
 ## Signals and fills
 
@@ -34,3 +37,9 @@ Use `N=20` for the fast EMA and `N=50` for the slow EMA. Wait until both the cur
 - Keep any position still open at the end of the dataset identified as open. Record any signal without an observed next-bar open separately from realized trades.
 
 The receipt records symbol, interval, allocation, indicator values, the signal bar close, the fill bar open, brokerage and net P&L. See the [data contract](data-contract.md) and [cost and rounding rules](costs-and-rounding.md). [TradingView strategy execution and next-bar fills](https://www.tradingview.com/pine-script-docs/faq/strategies/)
+
+The implemented [pure engine](../../src/domain/equity-ema.ts) processes one
+validated symbol/interval stream without React, storage, files, or network
+access. Its [synthetic oracle](../../src/fixtures/equity-ema.ts) proves the
+documented EMA values, exact next-open timing, whole-share sizing, long-only
+state, unfilled outcomes, and the -₹240 round trip.
