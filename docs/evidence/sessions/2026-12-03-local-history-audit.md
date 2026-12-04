@@ -26,9 +26,23 @@ eight fills reconcile independently to its fee and net summary.
 ## Local verification
 
 On Node 25.2.1 with pnpm 11.5.0, `pnpm check` passed Biome, strict TypeScript,
-18 test files with 196 tests, and the Vite production build. The repository
-requires Node 26.13.1; therefore this is provisional local evidence until the
-pull-request check passes on the pinned runtime.
+18 test files with 196 tests, and the Vite production build. The implementation
+landed as
+[`82c8e55`](https://github.com/vibhav005/backtest-trace/commit/82c8e55572faf1c94e4e1c3d135195fe9fd37ff4), and
+[PR #29](https://github.com/vibhav005/backtest-trace/pull/29) passed its
+[pinned Node 26.13.1 CI](https://github.com/vibhav005/backtest-trace/actions/runs/47268097641)
+before merging as
+[`8974c06`](https://github.com/vibhav005/backtest-trace/commit/8974c062a60826d99be132ff047aeddce10d2a58).
+[Issue #9](https://github.com/vibhav005/backtest-trace/issues/9) closed with
+the merge.
+
+The merge commit's
+[main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/47268195047)
+initially failed a pre-existing Vite watcher assertion at
+`tests/vite-config.test.ts:161`; all Issue #9 storage tests passed in that
+attempt. Rerunning the unchanged failed job passed lint, strict TypeScript, all
+196 tests, and the production build on Node 26.13.1. This evidence records both
+attempts rather than presenting the rerun as a first-attempt pass.
 
 ## Capability and model record
 
@@ -58,6 +72,9 @@ diagnostic paths across canonical sorting, validate complete equity signals,
 enforce atomic Condor basket timing and sides, bind selected legs, reconcile
 unresolved opening credit, require series attribution, validate 14-DTE/4-DTE
 session arithmetic, require no-trade evidence, and index filled signals once.
+No later independent review returned a clean verdict, so this session does not
+claim one. The reviewed corrections, merged PR, issue closure, and pinned-runtime
+verification are complete.
 
 ## Known boundary
 

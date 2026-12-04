@@ -1,6 +1,6 @@
 ---
 status: Draft
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-04
 ---
 
 # Codex Evidence Pack
@@ -13,12 +13,12 @@ and release URLs will be added only after they exist.
 | --- | --- | --- |
 | Understand | In progress — requirements approved | [01 — Understand](01-understand.md) |
 | Plan | In progress — PRD approved, backlog published | [02 — Plan](02-plan.md) |
-| Build | In progress — Iron Condor exit checkpoint merged | [03 — Build](03-build.md) |
-| Test | In progress — exit-selector local and pinned-CI gates passed | [04 — Test](04-test.md) |
-| Review | In progress — Iron Condor exit review checkpoint complete | [05 — Review](05-review.md) |
+| Build | In progress — local history and audit checkpoint merged | [03 — Build](03-build.md) |
+| Test | In progress — Issue #9 local and pinned-CI gates passed | [04 — Test](04-test.md) |
+| Review | In progress — Issue #9 findings corrected; no clean final verdict | [05 — Review](05-review.md) |
 | Document | In progress — foundation documented | [06 — Document](06-document.md) |
 | Ship | Not started | [07 — Ship](07-ship.md) |
-| Automate | In progress — six merged checkpoints passed PR/main CI | [08 — Automate](08-automate.md) |
+| Automate | In progress — Issue #9 passed PR CI and a documented main-CI rerun | [08 — Automate](08-automate.md) |
 
 ## Supporting ledgers
 
@@ -56,7 +56,8 @@ and release URLs will be added only after they exist.
   pinned-runtime proof, and deferred scope.
 - [2026-12-03 local history and audit session](sessions/2026-12-03-local-history-audit.md)
   records issue #9's record contract, red-green tests, opt-in persistence,
-  portable exact-money export, local gate, and current browser-test limitation.
+  portable exact-money export, review limitation, merge, issue closure, and
+  pinned-runtime proof including the main-CI rerun.
 - [Documentation index](../index.md) maps the current product, architecture,
   engine, delivery, and evidence sources of truth. Its existence is planning
   evidence; it does not by itself complete the Document stage.

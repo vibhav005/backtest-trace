@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-04
 ---
 
 # 05 — Review
@@ -269,8 +269,9 @@ The corrected boundary now binds settings and duplicate fields to the strategy
 receipt, validates fills through the domain ledger, reconciles realized P&L,
 checks the complete coverage report, rejects undeclared raw data and
 nonportable values, and handles blocked database upgrades without abandoning a
-later connection. A clean re-review verdict and pinned-runtime CI remain
-pending. The first verification review found three P1 and six P2 follow-ups:
+later connection. At that checkpoint, a clean re-review verdict and
+pinned-runtime CI remained pending. The first verification review found three
+P1 and six P2 follow-ups:
 undeclared nested input, repeated equity fills, incomplete Condor baskets,
 strategy field types, failure-setting provenance, nullable unresolved series,
 coverage derivation and diagnostics, and a zero-fill equity fixture. Each was
@@ -282,11 +283,13 @@ exit cash, unbound modeled costs, impossible coverage counts, incomplete session
 or lifecycle evidence, and invalid opened thresholds while preserving blocked
 runs whose blank thresholds caused the block. The worker now projects only its
 four declared settings and coverage is checked against validator-derived
-diagnostics. The full corrected local gate passes; a clean re-review and pinned
-CI remain pending.
+diagnostics. At that checkpoint, the full corrected local gate passed while a
+clean re-review and pinned CI remained pending.
 A fourth high-reasoning review found four P1 and six P2 findings: equivalent
 timestamp and normalized-diagnostic false rejections, incomplete signal and
 basket validation, selected-leg attribution, unresolved credit, closed-series
 attribution, DTE arithmetic, no-trade evidence, and a quadratic signal lookup.
 Each received a regression or structural assertion. The corrected focused and
-full local gates pass; no clean independent verdict or pinned CI is claimed.
+full local gates pass. [PR #29](https://github.com/vibhav005/backtest-trace/pull/29)
+and the unchanged rerun of its merge commit passed pinned-runtime CI. No clean
+independent verdict is claimed.
