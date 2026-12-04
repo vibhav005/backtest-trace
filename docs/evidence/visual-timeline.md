@@ -1,6 +1,6 @@
 ---
 status: Active
-last_reviewed: 2026-11-29
+last_reviewed: 2026-12-04
 ---
 
 # Visual Build Timeline
@@ -30,12 +30,35 @@ charts, trades, or performance claims.
 [main CI](https://github.com/vibhav005/backtest-trace/actions/runs/46177867947) ·
 [scaffold session](sessions/2026-11-28-scaffold.md)
 
+## 02 Investigation desk
+
+![Backtest Trace investigation desk](images/02-investigation-desk.png)
+
+**Captured:** 2026-12-04 from the local working tree on
+`feat/investigation-desk` at a 1440-pixel desktop viewport.
+
+The first product workspace joins synthetic canonical data, separate weekly,
+monthly, and equity playbooks, visible settings, and the run entry point. It is
+a real application render, not a mockup. The screenshot intentionally makes no
+performance claim and contains no imported market data.
+
+## 03 Narrow investigation desk
+
+![Backtest Trace investigation desk at a narrow viewport](images/03-investigation-desk-narrow.png)
+
+**Captured:** 2026-12-04 from the same working tree at a 390-CSS-pixel viewport.
+
+This distinct capture proves that the workspace becomes a single readable
+column. The first narrow capture exposed horizontal overflow from the semantic
+playbook fieldset; the retained image was made only after that defect was fixed.
+
+**Proof pending:** commit, pull request, pinned CI, and merge. See the
+[investigation-desk session](sessions/2026-12-04-investigation-desk.md).
+
 ## Planned captures
 
 | Image | Milestone | Capture only when |
 | --- | --- | --- |
-| `02-data-quality.png` | Canonical data and calendar | A synthetic import shows provenance, coverage, warnings, and blocking errors. |
-| `03-strategy-setup.png` | Strategy configuration | Iron Condor and EMA inputs enforce their frozen rules and validation. |
 | `04-replay-progress.png` | Deterministic replay | The worker exposes real validation, normalization, replay, and summary progress. |
 | `05-results.png` | Explainable results | Weekly, monthly, equity, skipped, and unresolved outcomes are visibly separated. |
 | `06-decision-receipt.png` | Trade reconciliation | A real synthetic trade exposes quotes, fills, slippage, fees, and exit reasons. |

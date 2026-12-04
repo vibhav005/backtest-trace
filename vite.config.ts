@@ -27,6 +27,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.{test,spec}.{ts,tsx}", "tests/**/*.{test,spec}.{ts,tsx}"],
+    exclude: ["tests/**/*-browser.test.ts"],
     pool: "threads",
   },
 });

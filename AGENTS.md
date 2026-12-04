@@ -34,6 +34,8 @@ Before handing off a change, run the applicable commands:
 - `pnpm lint` checks formatting, imports, and lint rules with Biome.
 - `pnpm typecheck` checks strict TypeScript without emitting files.
 - `pnpm test` runs the Vitest suite once.
+- `pnpm test:browser` runs the real Chrome investigation journey; set `CHROME_PATH`
+  when Chrome is not installed at a detected standard path.
 - `pnpm build` typechecks and produces the static bundle.
 - `pnpm check` runs all four release gates in order.
 

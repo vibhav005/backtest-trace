@@ -106,7 +106,8 @@ Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
 **Gate status:** In progress; nine checkpoints through local history and audit
-export are merged and verified on pinned CI.
+export are merged and verified on pinned CI. Issue #10's investigation desk is
+implemented locally and awaits review, commit, and pinned CI.
 
 [Issue #7](https://github.com/vibhav005/backtest-trace/issues/7) added a
 test-first long-only EMA 20/50 engine and project-owned synthetic oracle. The
@@ -141,3 +142,12 @@ The implementation landed as
 The [implementation session](sessions/2026-12-03-local-history-audit.md) records
 the red/green sequence, review corrections and limitation, issue closure, and
 pinned-runtime proof including the main-CI rerun.
+
+[Issue #10](https://github.com/vibhav005/backtest-trace/issues/10) now has a
+local test-first investigation desk joining the existing import, worker,
+strategy, exact-money, storage, and audit-package boundaries. It presents
+weekly options, monthly options, and equity separately; exposes validation,
+progress, empty, failed, cancelled, no-trade, incomplete, and unresolved
+states; and adds semantic timelines and responsive evidence without a new
+dependency. The [implementation session](sessions/2026-12-04-investigation-desk.md)
+records the current proof and pending boundaries.

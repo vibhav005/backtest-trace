@@ -2,9 +2,9 @@
 
 **Trace every rule, fill, fee, and result.**
 
-**Status** · V1 scope approved, calendar and DTE resolution implemented
+**Status** · Investigation desk implemented; release hardening in progress
 
-**Last reviewed** · 2026-11-30
+**Last reviewed** · 2026-12-04
 
 Backtest Trace is an explainable strategy-backtesting project for a trader who
 wants to see how each rule produced every simulated trade. V1 centers on a
@@ -14,25 +14,23 @@ mechanical NIFTY Iron Condor and includes a separate equities playbook for EMA
 It is an explainable research tool, not a broker, signal service, or source of
 investment advice. Modeled results are not broker contract notes.
 
-The planned main screen is an investigation desk. A user will choose a playbook
+The main screen is an investigation desk. A user can choose a playbook
 and dataset, confirm the assumptions, run the backtest, and open a trade to
 reconcile its fills and costs. The planned Iron Condor report will keep weekly
 and monthly expiry results in separate cohorts and show skipped and unresolved
 cases alongside completed trades.
 
-The current application screen remains an honest foundation view. Canonical
-market-data validation and deterministic 14/4-DTE session resolution now exist;
-strategy selection, execution, file adapters, results, and charts arrive through
-later test-first slices.
+The current application imports canonical JSON locally, runs both deterministic
+engines in native workers, explains result and gap states, reconciles exact-money
+ledgers, and supports opt-in browser history plus portable audit export.
 
 ## Visual build journey
 
-[![Backtest Trace foundation screen](docs/evidence/images/01-foundation.png)](docs/evidence/visual-timeline.md)
+[![Backtest Trace investigation desk](docs/evidence/images/02-investigation-desk.png)](docs/evidence/visual-timeline.md)
 
-**Milestone 01 · Foundation:** the first executable state establishes the
-product identity and trust principles without inventing strategy results. The
-[visual timeline](docs/evidence/visual-timeline.md) will add one real application
-capture at each verified milestone through the public release.
+**Milestone 02 · Investigation desk:** the working local-first journey joins
+data quality, strategy settings, replay evidence, ledgers, history, and export.
+The [visual timeline](docs/evidence/visual-timeline.md) preserves both milestones.
 
 ## V1 at a glance
 
@@ -70,10 +68,13 @@ The verification commands are:
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm test:browser
 pnpm build
 pnpm check
 ```
 
 `pnpm check` runs the same lint, type, test, and build gates required by CI. The
+separate required browser gate uses installed Google Chrome; set `CHROME_PATH`
+if it is not in a standard platform location. CI verifies Chrome before running it.
 foundation has one identity test and two Vite privacy-boundary tests; strategy
 tests begin with their behavior issues.
