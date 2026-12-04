@@ -8,7 +8,8 @@ last_reviewed: 2026-12-04
 [Evidence index](index.md)
 
 A pull-request and `main` GitHub Actions workflow has been authored for frozen
-dependency installation, lint, type checking, tests, and build on Node 26.13.1.
+dependency installation, lint, type checking, default tests, an explicit Chrome
+browser journey, and build on Node 26.13.1.
 Third-party actions are pinned to exact commit SHAs and the workflow grants only
 read access to repository contents.
 
@@ -85,6 +86,16 @@ passed before merge. The resulting
 [main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/47268195047)
 first failed a pre-existing Vite watcher assertion; rerunning the unchanged
 failed job passed the full gate on Node 26.13.1. Both attempts remain visible.
+
+The workflow checked the investigation desk on
+[PR #31](https://github.com/vibhav005/backtest-trace/pull/31). Its
+[pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/47278870794)
+passed before merge. The resulting
+[`ab2a30c`](https://github.com/vibhav005/backtest-trace/commit/ab2a30c25a86c1e09b4d1b0c3cdd3a35d5b6d1b3)
+[main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/47279512955)
+also passed on Node 26.13.1. Both runs verified the installed Chrome runtime and
+executed the synthetic import-to-export browser journey in addition to lint,
+type checking, 206 default tests, and the production build.
 
 ## Proof required
 

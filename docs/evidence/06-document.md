@@ -64,6 +64,11 @@ and [Issue #9 session](sessions/2026-12-03-local-history-audit.md) define the
 implemented opt-in persistence and portable receipt contract, implementation
 commit, merged PR, issue closure, review limitation, and pinned-runtime evidence
 including the main-CI rerun.
+The [investigation-desk session](sessions/2026-12-04-investigation-desk.md),
+[visual timeline](visual-timeline.md), updated browser-first and local-record
+ADRs, and repository README now map Issue #10's UI, real-browser journey,
+responsive captures, review corrections, implementation commit, merged PR,
+issue closure, and pinned PR/main CI.
 
 ## Proof still required
 

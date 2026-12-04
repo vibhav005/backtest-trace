@@ -290,5 +290,8 @@ A fresh local `pnpm check` passed 19 files with 206 tests plus Biome, strict
 TypeScript, and the production build on Node 25.2.1; the separate required
 `pnpm test:browser` gate passed one real-Chrome journey. Installed
 headless Chrome rendered the real Vite app at desktop and 390-CSS-pixel widths;
-the narrow pass found and drove correction of horizontal overflow. Pinned CI
-coverage now includes the critical Condor browser journey; pinned CI remains pending.
+the narrow pass found and drove correction of horizontal overflow.
+[PR #31 CI](https://github.com/vibhav005/backtest-trace/actions/runs/47278870794)
+and the merge commit's
+[main-branch CI](https://github.com/vibhav005/backtest-trace/actions/runs/47279512955)
+both passed on pinned Node 26.13.1, including the explicit Chrome journey.

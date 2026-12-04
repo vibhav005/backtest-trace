@@ -105,9 +105,8 @@ records the red/green sequence, review corrections, and durable proof.
 Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
-**Gate status:** In progress; nine checkpoints through local history and audit
-export are merged and verified on pinned CI. Issue #10's investigation desk is
-implemented locally and awaits review, commit, and pinned CI.
+**Gate status:** In progress; ten checkpoints through the investigation desk
+are merged and verified on pinned CI.
 
 [Issue #7](https://github.com/vibhav005/backtest-trace/issues/7) added a
 test-first long-only EMA 20/50 engine and project-owned synthetic oracle. The
@@ -143,11 +142,16 @@ The [implementation session](sessions/2026-12-03-local-history-audit.md) records
 the red/green sequence, review corrections and limitation, issue closure, and
 pinned-runtime proof including the main-CI rerun.
 
-[Issue #10](https://github.com/vibhav005/backtest-trace/issues/10) now has a
-local test-first investigation desk joining the existing import, worker,
+[Issue #10](https://github.com/vibhav005/backtest-trace/issues/10) added a
+test-first investigation desk joining the existing import, worker,
 strategy, exact-money, storage, and audit-package boundaries. It presents
 weekly options, monthly options, and equity separately; exposes validation,
 progress, empty, failed, cancelled, no-trade, incomplete, and unresolved
 states; and adds semantic timelines and responsive evidence without a new
-dependency. The [implementation session](sessions/2026-12-04-investigation-desk.md)
-records the current proof and pending boundaries.
+dependency. The implementation landed as
+[`f941480`](https://github.com/vibhav005/backtest-trace/commit/f941480810d53238733515a965eabab75e43fec7), and
+[PR #31](https://github.com/vibhav005/backtest-trace/pull/31) merged it as
+[`ab2a30c`](https://github.com/vibhav005/backtest-trace/commit/ab2a30c25a86c1e09b4d1b0c3cdd3a35d5b6d1b3).
+The [implementation session](sessions/2026-12-04-investigation-desk.md) records
+the red-green sequence, four review passes, issue closure, and pinned-runtime
+proof.
