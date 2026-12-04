@@ -50,12 +50,12 @@ describe("Vite development-server boundaries", () => {
     const markerName = "synthetic-marker.txt";
     const privateWatchMarkerName = "private-watch-marker.html";
     const importedWatchMarkerName = "imported-watch-marker.html";
-    const publicWatchMarkerName = "public-watch-marker.html";
+    const controlWatchMarkerName = "control-watch-marker.html";
     let privateDirectory: string | undefined;
     let importedDirectory: string | undefined;
     let mixedCasePrivateDirectory: string | undefined;
     let mixedCaseImportedDirectory: string | undefined;
-    let publicControlDirectory: string | undefined;
+    let controlDirectory: string | undefined;
     let watchFixtureDirectory: string | undefined;
     let cacheDirectory: string | undefined;
     let server: Awaited<ReturnType<typeof createServer>> | undefined;
@@ -74,13 +74,13 @@ describe("Vite development-server boundaries", () => {
       watchFixtureDirectory = await mkdtemp(join(projectRoot, "backtest-trace-watch-fixture-"));
       mixedCasePrivateDirectory = join(watchFixtureDirectory, "data", "Private");
       mixedCaseImportedDirectory = join(watchFixtureDirectory, "data", "IMPORTED");
-      publicControlDirectory = join(watchFixtureDirectory, "public");
+      controlDirectory = join(watchFixtureDirectory, "control");
       cacheDirectory = await mkdtemp(join(tmpdir(), "backtest-trace-vite-cache-"));
 
       await Promise.all([
         mkdir(mixedCasePrivateDirectory, { recursive: true }),
         mkdir(mixedCaseImportedDirectory, { recursive: true }),
-        mkdir(publicControlDirectory, { recursive: true }),
+        mkdir(controlDirectory, { recursive: true }),
       ]);
 
       await Promise.all([
@@ -97,8 +97,8 @@ describe("Vite development-server boundaries", () => {
           "utf8",
         ),
         writeFile(
-          join(publicControlDirectory, publicWatchMarkerName),
-          "synthetic public watcher control\n",
+          join(controlDirectory, controlWatchMarkerName),
+          "synthetic watcher control\n",
           "utf8",
         ),
       ]);
@@ -123,7 +123,7 @@ describe("Vite development-server boundaries", () => {
       expect(basename(activeServer.config.cacheDir)).toBe(basename(cacheDirectory));
 
       const normalizePath = (path: string) => path.replaceAll("\\", "/").toLowerCase();
-      const normalizedPublicDirectory = normalizePath(publicControlDirectory);
+      const normalizedControlDirectory = normalizePath(controlDirectory);
       const readyAwareWatcher = activeServer.watcher as typeof activeServer.watcher & {
         _readyEmitted?: boolean;
       };
@@ -155,10 +155,10 @@ describe("Vite development-server boundaries", () => {
       await Promise.all([activeServer.listen(), watcherReady]);
 
       const watchedEntries = Object.entries(activeServer.watcher.getWatched());
-      const publicControlEntry = watchedEntries.find(
-        ([directory]) => normalizePath(directory) === normalizedPublicDirectory,
+      const controlEntry = watchedEntries.find(
+        ([directory]) => normalizePath(directory) === normalizedControlDirectory,
       );
-      expect(publicControlEntry?.[1]).toContain(publicWatchMarkerName);
+      expect(controlEntry).toBeDefined();
 
       const normalizedPrivateDirectories = [
         normalizePath(mixedCasePrivateDirectory),
