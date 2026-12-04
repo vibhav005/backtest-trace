@@ -1,8 +1,8 @@
 # Technology Stack
 
 **Status** Approved v1 baseline. Foundation, canonical data, deterministic
-engines, local JSON import, synthetic demonstrations, and the native replay
-worker are implemented.
+engines, local JSON import, synthetic demonstrations, the native replay worker,
+and the local history/audit boundary are implemented.
 
 Backtest Trace is a static, browser-first application. V1 needs no backend,
 account system, broker connection, hosted database, or paid service. Current
@@ -32,7 +32,7 @@ direct versions and their purposes are recorded in the dependency register.
 src/domain/       canonical data, calendar/DTE, money, fills, ledger, Condor replay, and equity EMA replay
 src/import/       canonical validation, versioned local JSON import, and coverage reporting
 src/worker/       native worker factory plus typed import and replay messages
-src/storage/      local run history and audit-bundle import/export
+src/storage/      versioned receipts, opt-in IndexedDB history, and deterministic audit import/export
 src/ui/           React screens and the project-specific visual system
 src/fixtures/     project-owned canonical, DTE, Condor, equity, and public-demo fixtures
 tests/            domain/import/worker tests and golden arithmetic oracles; property/browser tests planned

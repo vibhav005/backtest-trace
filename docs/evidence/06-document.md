@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 ---
 
 # 06 — Document
@@ -59,6 +59,10 @@ The [browser-first ADR](../architecture/adr/0001-browser-first-local-data.md),
 map Issue #8's versioned format, deterministic coverage, synthetic provenance,
 typed message order, privacy boundary, review limitation, implementation commit,
 merged PR, issue closure, pinned CI, and explicit deferred UI/persistence work.
+The [local-record ADR](../architecture/adr/0004-versioned-local-run-records.md)
+and [Issue #9 session](sessions/2026-12-03-local-history-audit.md) define the
+implemented opt-in persistence and portable receipt contract. Durable PR,
+merge, and pinned-runtime evidence remain pending.
 
 ## Proof still required
 

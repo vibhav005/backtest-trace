@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 ---
 
 # 05 — Review
@@ -258,3 +258,35 @@ additional runtime test verifies the real message-event bridge. Three GitHub
 received no response and are not claimed as reviews. PR and main CI passed on
 the pinned runtime; the missing independent verdict remains an explicit review
 limitation. Details are in the [local import and worker session](sessions/2026-12-03-local-import-worker.md).
+
+## Local history and audit review checkpoint
+
+Issue #9 received a read-only Codex CLI review using `gpt-6.2-astra` at `high`
+reasoning. It found four P1 receipt-integrity gaps, six P2 validation,
+portability, IndexedDB, privacy, and documentation gaps, plus two P3 evidence
+gaps. Each reproducible behavior received a regression or stronger assertion.
+The corrected boundary now binds settings and duplicate fields to the strategy
+receipt, validates fills through the domain ledger, reconciles realized P&L,
+checks the complete coverage report, rejects undeclared raw data and
+nonportable values, and handles blocked database upgrades without abandoning a
+later connection. A clean re-review verdict and pinned-runtime CI remain
+pending. The first verification review found three P1 and six P2 follow-ups:
+undeclared nested input, repeated equity fills, incomplete Condor baskets,
+strategy field types, failure-setting provenance, nullable unresolved series,
+coverage derivation and diagnostics, and a zero-fill equity fixture. Each was
+corrected with executable coverage; a final clean verdict remains pending.
+The third high-reasoning review found three P1, nine P2, and one P3 follow-up.
+The resulting boundary rejects undeclared nested receipt data, swapped equity
+fills, missing signal ownership, duplicate Condor exits, inconsistent entry and
+exit cash, unbound modeled costs, impossible coverage counts, incomplete session
+or lifecycle evidence, and invalid opened thresholds while preserving blocked
+runs whose blank thresholds caused the block. The worker now projects only its
+four declared settings and coverage is checked against validator-derived
+diagnostics. The full corrected local gate passes; a clean re-review and pinned
+CI remain pending.
+A fourth high-reasoning review found four P1 and six P2 findings: equivalent
+timestamp and normalized-diagnostic false rejections, incomplete signal and
+basket validation, selected-leg attribution, unresolved credit, closed-series
+attribution, DTE arithmetic, no-trade evidence, and a quadratic signal lookup.
+Each received a regression or structural assertion. The corrected focused and
+full local gates pass; no clean independent verdict or pinned CI is claimed.

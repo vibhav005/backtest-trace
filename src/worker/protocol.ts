@@ -80,6 +80,7 @@ export interface IronCondorWorkerResult {
   readonly strategyVersion: "iron-condor-14dte-4dte-v1";
   readonly datasetId: string;
   readonly contentDigest: string;
+  readonly settings: IronCondorWorkerSettings;
   readonly sessions: IronCondorDteSessions;
   readonly entry: IronCondorEntryResult;
   readonly exit: IronCondorExitResult | null;
@@ -329,6 +330,12 @@ function processCondor(request: RunIronCondorWorkerRequest, emit: WorkerResponse
       strategyVersion: "iron-condor-14dte-4dte-v1",
       datasetId: dataset.datasetId,
       contentDigest: dataset.contentDigest,
+      settings: {
+        expiryDate: request.payload.settings.expiryDate,
+        series: request.payload.settings.series,
+        profitTargetPercent: request.payload.settings.profitTargetPercent,
+        stopLossPercent: request.payload.settings.stopLossPercent,
+      },
       sessions,
       entry,
       exit,

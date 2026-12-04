@@ -1,6 +1,6 @@
 ---
 status: Draft
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 ---
 
 # Codex Evidence Pack
@@ -54,6 +54,9 @@ and release URLs will be added only after they exist.
   records issue #8's versioned local format, coverage report, synthetic demos,
   worker protocol, red-green tests, privacy boundary, review limitation, merge,
   pinned-runtime proof, and deferred scope.
+- [2026-12-03 local history and audit session](sessions/2026-12-03-local-history-audit.md)
+  records issue #9's record contract, red-green tests, opt-in persistence,
+  portable exact-money export, local gate, and current browser-test limitation.
 - [Documentation index](../index.md) maps the current product, architecture,
   engine, delivery, and evidence sources of truth. Its existence is planning
   evidence; it does not by itself complete the Document stage.
