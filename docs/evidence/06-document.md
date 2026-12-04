@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-04
 ---
 
 # 06 — Document
@@ -61,8 +61,9 @@ typed message order, privacy boundary, review limitation, implementation commit,
 merged PR, issue closure, pinned CI, and explicit deferred UI/persistence work.
 The [local-record ADR](../architecture/adr/0004-versioned-local-run-records.md)
 and [Issue #9 session](sessions/2026-12-03-local-history-audit.md) define the
-implemented opt-in persistence and portable receipt contract. Durable PR,
-merge, and pinned-runtime evidence remain pending.
+implemented opt-in persistence and portable receipt contract, implementation
+commit, merged PR, issue closure, review limitation, and pinned-runtime evidence
+including the main-CI rerun.
 
 ## Proof still required
 

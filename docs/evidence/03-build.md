@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-04
 ---
 
 # 03 — Build
@@ -105,8 +105,8 @@ records the red/green sequence, review corrections, and durable proof.
 Each slice must leave the repository buildable and tested. Generated output,
 credentials, and licensed market data must remain untracked.
 
-**Gate status:** In progress; eight checkpoints through local import and worker
-execution are merged and verified on pinned CI.
+**Gate status:** In progress; nine checkpoints through local history and audit
+export are merged and verified on pinned CI.
 
 [Issue #7](https://github.com/vibhav005/backtest-trace/issues/7) added a
 test-first long-only EMA 20/50 engine and project-owned synthetic oracle. The
@@ -131,9 +131,13 @@ The [implementation session](sessions/2026-12-03-local-import-worker.md) records
 the red/green sequence, audit corrections, review limitation, issue closure, and
 pinned-runtime proof.
 
-[Issue #9](https://github.com/vibhav005/backtest-trace/issues/9) now has an
-uncommitted, test-first storage boundary: a versioned receipt builder, explicit
-history repository, native IndexedDB adapter, and deterministic audit-package
-codec. The [implementation session](sessions/2026-12-03-local-history-audit.md)
-records the current local proof and limitations. Commit, PR, merge, and pinned
-CI evidence do not exist yet.
+[Issue #9](https://github.com/vibhav005/backtest-trace/issues/9) added a
+test-first storage boundary: a versioned receipt builder, explicit history
+repository, native IndexedDB adapter, and deterministic audit-package codec.
+The implementation landed as
+[`82c8e55`](https://github.com/vibhav005/backtest-trace/commit/82c8e55572faf1c94e4e1c3d135195fe9fd37ff4), and
+[PR #29](https://github.com/vibhav005/backtest-trace/pull/29) merged it as
+[`8974c06`](https://github.com/vibhav005/backtest-trace/commit/8974c062a60826d99be132ff047aeddce10d2a58).
+The [implementation session](sessions/2026-12-03-local-history-audit.md) records
+the red/green sequence, review corrections and limitation, issue closure, and
+pinned-runtime proof including the main-CI rerun.

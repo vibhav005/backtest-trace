@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-04
 ---
 
 # 08 — Automate
@@ -76,6 +76,15 @@ passed before merge, and the resulting
 [`64db49b`](https://github.com/vibhav005/backtest-trace/commit/64db49b2d7c526354cea08ef18915123c6b4d79c)
 [main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/47095552865)
 also passed on Node 26.13.1.
+
+The workflow checked local history and audit export on
+[PR #29](https://github.com/vibhav005/backtest-trace/pull/29). Its
+[pull-request run](https://github.com/vibhav005/backtest-trace/actions/runs/47268097641)
+passed before merge. The resulting
+[`8974c06`](https://github.com/vibhav005/backtest-trace/commit/8974c062a60826d99be132ff047aeddce10d2a58)
+[main-branch run](https://github.com/vibhav005/backtest-trace/actions/runs/47268195047)
+first failed a pre-existing Vite watcher assertion; rerunning the unchanged
+failed job passed the full gate on Node 26.13.1. Both attempts remain visible.
 
 ## Proof required
 

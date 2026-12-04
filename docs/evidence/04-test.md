@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-04
 ---
 
 # 04 — Test
@@ -272,4 +272,8 @@ nested-data privacy, exact fill and signal ownership, trade chronology,
 four-leg reversal, separate basket cash, modeled costs, settings projection,
 coverage counts, sessions, and completion reasons. A fresh local `pnpm check`
 passed 18 files with 196 tests plus lint, strict TypeScript, and build on Node
-25.2.1. Pinned Node 26.13.1 CI remains pending.
+25.2.1. [PR #29 CI](https://github.com/vibhav005/backtest-trace/actions/runs/47268097641)
+passed the same full gate on pinned Node 26.13.1. The merge commit's
+[main run](https://github.com/vibhav005/backtest-trace/actions/runs/47268195047)
+first failed the pre-existing Vite watcher assertion while every Issue #9 test
+passed; its unchanged failed-job rerun passed all 196 tests and the full gate.
