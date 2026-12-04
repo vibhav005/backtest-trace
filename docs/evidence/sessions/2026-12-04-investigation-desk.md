@@ -1,5 +1,7 @@
 # 2026-12-04 · Investigation Desk
 
+**Status:** Merged and verified on pinned CI; no clean final review verdict
+
 ## Scope
 
 [Issue #10](https://github.com/vibhav005/backtest-trace/issues/10) turns the
@@ -38,6 +40,12 @@ required `pnpm test:browser` gate passed its real-Chrome journey. The repository
 requires Node 26.13.1 in CI, so this local run is provisional until the pull
 request passes the pinned workflow.
 
+[PR #31 CI](https://github.com/vibhav005/backtest-trace/actions/runs/47278870794)
+and the merge commit's
+[main-branch CI](https://github.com/vibhav005/backtest-trace/actions/runs/47279512955)
+later passed the complete gate on Node 26.13.1, including Chrome verification
+and the real-browser journey.
+
 A real Vite render was captured through installed headless Chrome at desktop
 and a 390-CSS-pixel narrow viewport. The narrow pass exposed a fieldset
 min-content overflow, which was corrected before retaining the responsive
@@ -73,7 +81,11 @@ downloaded package in an explicit browser gate with a verified Chrome runtime.
 
 ## Known boundary
 
-The automated browser evidence covers the critical synthetic Condor journey;
-equivalent interactive equity and negative-path cases remain for the
-release-quality issue. A post-build intended-trader walkthrough, commit,
-pull-request CI, merge, and main-branch CI are also pending.
+The implementation landed as
+[`f941480`](https://github.com/vibhav005/backtest-trace/commit/f941480810d53238733515a965eabab75e43fec7).
+[PR #31](https://github.com/vibhav005/backtest-trace/pull/31) merged it as
+[`ab2a30c`](https://github.com/vibhav005/backtest-trace/commit/ab2a30c25a86c1e09b4d1b0c3cdd3a35d5b6d1b3),
+and Issue #10 closed as completed. The automated browser evidence covers the
+critical synthetic Condor journey; equivalent interactive equity and
+negative-path cases plus a post-build intended-trader walkthrough remain for
+the release-quality issue. No clean final independent review verdict is claimed.

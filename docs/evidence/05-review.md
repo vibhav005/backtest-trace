@@ -325,6 +325,7 @@ gaps. Receipt callbacks are now accepted only from the active worker;
 entry-readiness runs in its own stale-safe worker; equity coverage requires 51
 matching bars; rejected imports identify retained coverage; reopened records
 render their validated decision evidence; file selection resets for same-file
-retry; and CI runs an explicit Chrome gate after verifying its runtime, then validates the
-downloaded package's run identity and eight-fill ledger. No clean later verdict
-or pinned-CI result is claimed.
+retry; and CI runs an explicit Chrome gate after verifying its runtime, then
+validates the downloaded package's run identity and eight-fill ledger. No clean
+later verdict is claimed. [PR #31](https://github.com/vibhav005/backtest-trace/pull/31) and
+its merge commit both passed pinned CI; the issue is closed as completed.

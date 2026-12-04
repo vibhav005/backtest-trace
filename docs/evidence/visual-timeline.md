@@ -52,8 +52,12 @@ This distinct capture proves that the workspace becomes a single readable
 column. The first narrow capture exposed horizontal overflow from the semantic
 playbook fieldset; the retained image was made only after that defect was fixed.
 
-**Proof pending:** commit, pull request, pinned CI, and merge. See the
-[investigation-desk session](sessions/2026-12-04-investigation-desk.md).
+**Durable proof:** implementation
+[`f941480`](https://github.com/vibhav005/backtest-trace/commit/f941480810d53238733515a965eabab75e43fec7),
+[PR #31](https://github.com/vibhav005/backtest-trace/pull/31), merge
+[`ab2a30c`](https://github.com/vibhav005/backtest-trace/commit/ab2a30c25a86c1e09b4d1b0c3cdd3a35d5b6d1b3), and
+[main CI](https://github.com/vibhav005/backtest-trace/actions/runs/47279512955).
+See the [investigation-desk session](sessions/2026-12-04-investigation-desk.md).
 
 ## Planned captures
 
