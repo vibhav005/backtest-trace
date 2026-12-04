@@ -277,3 +277,18 @@ passed the same full gate on pinned Node 26.13.1. The merge commit's
 [main run](https://github.com/vibhav005/backtest-trace/actions/runs/47268195047)
 first failed the pre-existing Vite watcher assertion while every Issue #9 test
 passed; its unchanged failed-job rerun passed all 196 tests and the full gate.
+
+Issue #10 began with a focused module-resolution failure before the
+investigation state contract existed. Ten focused UI contract tests now cover setup
+validation, exact-money formatting, semantic landmarks and run states, a real
+synthetic Condor timeline and ledger, equity signals, and the no-trade
+alternative, stale-response identity, atomic selected-stream coverage, and
+BigInt-bearing missing-leg evidence. A dependency-free real-Chrome test also
+imports the synthetic canonical file, runs the native worker, inspects the
+receipt, saves and reopens it through IndexedDB, and downloads its audit JSON.
+A fresh local `pnpm check` passed 19 files with 206 tests plus Biome, strict
+TypeScript, and the production build on Node 25.2.1; the separate required
+`pnpm test:browser` gate passed one real-Chrome journey. Installed
+headless Chrome rendered the real Vite app at desktop and 390-CSS-pixel widths;
+the narrow pass found and drove correction of horizontal overflow. Pinned CI
+coverage now includes the critical Condor browser journey; pinned CI remains pending.

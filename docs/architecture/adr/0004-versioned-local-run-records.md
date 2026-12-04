@@ -1,7 +1,6 @@
 # ADR 0004 · Versioned Local Run Records and Audit Packages
 
-**Status** Accepted and implemented for the storage boundary. Product controls
-that invoke save, reopen, delete, and export remain part of the UI slice.
+**Status** Accepted and implemented, including save, reopen, delete, and export controls.
 
 ## Context
 

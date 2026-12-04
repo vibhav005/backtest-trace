@@ -47,5 +47,13 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Verify browser runtime
+        run: google-chrome --version
+
+      - name: Test browser journey
+        run: pnpm test:browser
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+
       - name: Build
         run: pnpm build

@@ -2,8 +2,7 @@
 
 **Status** Approved design baseline. The application shell, canonical-data
 boundary, deterministic engines, local JSON import, synthetic demos, replay
-worker, local run-history boundary, and audit export are implemented;
-presentation remains planned.
+worker, investigation desk, local run-history controls, and audit export are implemented.
 
 Backtest Trace is a browser-first research tool for replaying a mechanical NIFTY
 50 Iron Condor and a separate equity EMA crossover strategy. A public demo uses

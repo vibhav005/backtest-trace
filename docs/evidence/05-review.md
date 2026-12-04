@@ -293,3 +293,38 @@ Each received a regression or structural assertion. The corrected focused and
 full local gates pass. [PR #29](https://github.com/vibhav005/backtest-trace/pull/29)
 and the unchanged rerun of its merge commit passed pinned-runtime CI. No clean
 independent verdict is claimed.
+
+## Investigation desk review checkpoint
+
+Issue #10 received two read-only Codex CLI reviews using `gpt-6.2-astra` at
+`high` reasoning. The first found seven P1, ten P2, and one P3 issue across
+explicit inputs, request and import races, dataset provenance, stale receipts,
+selected-stream coverage, explainability, history controls, UI-thread work, and
+evidence. The second found three P1, eleven P2, and one P3 follow-up across
+BigInt skip rendering, atomic basket coverage, interrupted imports, separate
+weekly/monthly drafts, exit semantics, strike evidence, diagnostics, reopened
+receipts, storage errors, synchronous worker failures, and evidence counts.
+Each reproducible correctness issue received a focused test or narrow
+structural correction. Receipt construction now runs in a dedicated worker.
+The fresh full local gate passes; no clean later review or pinned-CI verdict is
+claimed.
+
+A third high-reasoning review found two P1 and nine P2 follow-ups: entry-ready
+four-leg coverage, import-worker failure state, single-expiry scope,
+summarization cancellation, equity-specific coverage, diagnostic wording,
+confirmed-closed expiry validation, repeated quote scans, reopened open-position
+context, missing-strike evidence, and the absent real-browser journey. The
+corrections use the engine's exact entry selection for coverage, keep failed
+imports blocked, disclose single-expiry scope, preserve truthful result states,
+and add a dependency-free headless-Chrome import-to-export test. The corrected
+full local gate passes; no clean later verdict or pinned-CI result is claimed.
+
+A fourth high-reasoning review found one P1 stale receipt-worker callback and
+seven P2 coverage, history, import-retry, browser provisioning, and export-test
+gaps. Receipt callbacks are now accepted only from the active worker;
+entry-readiness runs in its own stale-safe worker; equity coverage requires 51
+matching bars; rejected imports identify retained coverage; reopened records
+render their validated decision evidence; file selection resets for same-file
+retry; and CI runs an explicit Chrome gate after verifying its runtime, then validates the
+downloaded package's run identity and eight-fill ledger. No clean later verdict
+or pinned-CI result is claimed.

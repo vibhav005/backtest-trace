@@ -1,8 +1,7 @@
 # ADR 0001 · Browser-First Local Data
 
 **Status** Accepted. Canonical JSON import, synthetic demos, native worker
-execution, opt-in local history, and audit export are implemented;
-file-selection and history UI remain planned.
+execution, file selection, opt-in local history controls, and audit export are implemented.
 
 ## Context
 
@@ -24,8 +23,8 @@ The browser-facing import format is `backtest-trace/canonical-json@1`. Selected
 file text is parsed, validated, normalized, and replayed locally through a native
 module worker. Typed messages report parsing, validation, normalized coverage,
 replay progress, success, or generic failure without a network client. CSV
-adapters and file-selection/history UI are later slices; the public build
-currently exposes only deterministic project-owned synthetic demonstrations.
+adapters remain a later slice. The public build exposes project-owned synthetic
+demonstrations and accepts compatible user-selected canonical JSON locally.
 The storage boundary saves only explicit versioned receipts, validates values
 on reopen, and exports portable packages without copying the raw imported
 dataset. See [ADR 0004](0004-versioned-local-run-records.md).

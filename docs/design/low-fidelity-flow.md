@@ -1,8 +1,8 @@
 # Low Fidelity User Flow
 
-**Status** · Draft awaiting intended-trader validation
+**Status** · Sponsor-reported intended-trader validation complete; approved for build
 
-**Last reviewed** · 2026-11-28
+**Last reviewed** · 2026-12-04
 
 Backtest Trace opens as an investigation desk, not a marketing dashboard. The
 user should be able to answer three questions without leaving the page: what was
@@ -126,6 +126,11 @@ engine versions, coverage report, events, receipts, and exact-value JSON. It doe
 not export an imported private market-data file by default.
 
 ## Intended trader validation
+
+On 2026-12-04, the sponsor reported that the intended trader approved the
+proposed flow with no confusing labels, steps, or requested changes. This is a
+sponsor-reported pre-build walkthrough, not an independently observed usability
+session. The post-build usability check below remains required.
 
 ### Pre-build walkthrough for the Plan gate
 
