@@ -1,8 +1,9 @@
-# Planned Architecture
+# Architecture
 
 **Status** Approved design baseline. The application shell, canonical-data
-boundary, deterministic engines, local JSON import, synthetic demos, and replay
-worker are implemented; presentation and persistence remain planned.
+boundary, deterministic engines, local JSON import, synthetic demos, replay
+worker, local run-history boundary, and audit export are implemented;
+presentation remains planned.
 
 Backtest Trace is a browser-first research tool for replaying a mechanical NIFTY
 50 Iron Condor and a separate equity EMA crossover strategy. A public demo uses
@@ -26,7 +27,7 @@ flowchart LR
 | Engine | Process canonical inputs chronologically. Enforce the strategy contract, simulate fills, and record state transitions and money. The engine receives data and settings as arguments without fetching market data. |
 | Worker | Keep import and replay responsive by moving expensive work off the UI thread. [Web Workers API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) |
 | Presentation | Show weekly and monthly options results separately. Show the equity strategy in its own run. Each modeled trade links to the input quotes or bars, fill assumptions, costs, and exit reason. |
-| Storage and export | Save user-selected runs in browser storage. Export the run configuration, provenance, ledger, and result. [IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) |
+| Storage and export | Explicitly save user-selected, versioned receipts in IndexedDB. Deterministically export configuration, provenance, coverage, events, fills, fees, summary, and completion state without copying the raw dataset. [IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) |
 
 An audit trail records the dataset identifier, contract and calendar inputs, versioned strategy settings, engine version, fill and fee assumptions, and every skipped or unresolved event. Reports display source coverage and completion status alongside modeled results.
 
@@ -40,12 +41,21 @@ existing strategy engines. The [browser factory](../../src/worker/client.ts)
 loads that protocol through a native module worker; none of these boundaries
 fetch or upload data.
 
+The [run-record builder](../../src/storage/run-record.ts) creates a complete,
+versioned receipt from a validated dataset and worker result. The opt-in
+[history repository](../../src/storage/history.ts) validates every save and
+reopen; its native [IndexedDB adapter](../../src/storage/indexeddb.ts) owns the
+browser-specific calls. [Audit export](../../src/storage/audit-package.ts)
+sorts keys, preserves exact integers as tagged decimal strings, and rejects
+invalid or unsupported packages.
+
 ## Decisions and contracts
 
 - [Technology stack and planned modules](technology-stack.md)
 - [ADR 0001 · Browser-first local data](adr/0001-browser-first-local-data.md)
 - [ADR 0002 · Synchronized option quotes](adr/0002-synchronized-option-quotes.md)
 - [ADR 0003 · Deterministic execution and money](adr/0003-deterministic-execution-and-money.md)
+- [ADR 0004 · Versioned local run records and audit packages](adr/0004-versioned-local-run-records.md)
 - [Options strategy](../engine/options-strategy-contract.md)
 - [Equity strategy](../engine/equity-strategy-contract.md)
 - [Data contract](../engine/data-contract.md)

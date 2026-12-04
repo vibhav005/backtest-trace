@@ -128,6 +128,7 @@ describe("typed local worker protocol", () => {
       kind: "run-iron-condor",
       result: {
         strategyVersion: "iron-condor-14dte-4dte-v1",
+        settings: { expiryDate: "2026-01-20", series: "weekly" },
         sessions: {
           entry: { status: "resolved", resolvedDate: "2026-01-06" },
           exit: { status: "resolved", resolvedDate: "2026-01-16" },
@@ -135,6 +136,35 @@ describe("typed local worker protocol", () => {
         entry: { status: "opened" },
         exit: { status: "closed", reasons: ["scheduled-exit"], fillCount: 8 },
       },
+    });
+  });
+
+  it("projects only declared Condor settings into the worker receipt", () => {
+    const messages = capture({
+      protocolVersion: WORKER_PROTOCOL_VERSION,
+      requestId: "condor-projection",
+      kind: "run-iron-condor",
+      payload: {
+        dataset: createSyntheticDemo("iron-condor-lifecycle-v1"),
+        settings: {
+          expiryDate: "2026-01-20",
+          series: "weekly",
+          profitTargetPercent: "50",
+          stopLossPercent: "100",
+          privateLabel: "do-not-retain",
+        },
+      },
+    });
+
+    const response = messages.at(-1);
+    expect(response).toMatchObject({ type: "success", kind: "run-iron-condor" });
+    if (response?.type !== "success" || response.kind !== "run-iron-condor")
+      throw new Error("Expected Condor success.");
+    expect(response.result.settings).toEqual({
+      expiryDate: "2026-01-20",
+      series: "weekly",
+      profitTargetPercent: "50",
+      stopLossPercent: "100",
     });
   });
 

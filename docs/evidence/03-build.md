@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 ---
 
 # 03 — Build
@@ -130,3 +130,10 @@ and [PR #27](https://github.com/vibhav005/backtest-trace/pull/27) merged it as
 The [implementation session](sessions/2026-12-03-local-import-worker.md) records
 the red/green sequence, audit corrections, review limitation, issue closure, and
 pinned-runtime proof.
+
+[Issue #9](https://github.com/vibhav005/backtest-trace/issues/9) now has an
+uncommitted, test-first storage boundary: a versioned receipt builder, explicit
+history repository, native IndexedDB adapter, and deterministic audit-package
+codec. The [implementation session](sessions/2026-12-03-local-history-audit.md)
+records the current local proof and limitations. Commit, PR, merge, and pinned
+CI evidence do not exist yet.

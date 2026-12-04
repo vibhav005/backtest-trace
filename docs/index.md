@@ -1,7 +1,7 @@
 # Backtest Trace Documentation
 
 **Status:** Draft
-**Last reviewed:** 2026-11-28
+**Last reviewed:** 2026-12-03
 
 This is the navigation hub and source-of-truth map for Backtest Trace. The
 product is an options-first, browser-based strategy-backtesting workbench that
@@ -25,6 +25,7 @@ process as code.
 - [Browser-first and local-data decision](architecture/adr/0001-browser-first-local-data.md)
 - [Synchronized option-quotes decision](architecture/adr/0002-synchronized-option-quotes.md)
 - [Deterministic execution and money decision](architecture/adr/0003-deterministic-execution-and-money.md)
+- [Versioned local run records and audit packages](architecture/adr/0004-versioned-local-run-records.md)
 
 ## Engine Contracts
 

@@ -1,6 +1,6 @@
 ---
 status: In progress
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 ---
 
 # 04 — Test
@@ -262,3 +262,14 @@ TypeScript, and the production build. [PR #27 CI](https://github.com/vibhav005/b
 and the merge commit's
 [main-branch CI](https://github.com/vibhav005/backtest-trace/actions/runs/47095552865)
 both passed the same full gate on pinned Node 26.13.1.
+
+Issue #9 began with four focused suites failing because the storage modules did
+not exist. The implemented suites cover versioned receipts, identity mismatch,
+full fee retention, explicit saves, deterministic ordering, deletion, database
+schema creation, corrupt/unsupported values, exact-integer export/import, and an
+independently reconciled synthetic Condor ledger. Review regressions also cover
+nested-data privacy, exact fill and signal ownership, trade chronology,
+four-leg reversal, separate basket cash, modeled costs, settings projection,
+coverage counts, sessions, and completion reasons. A fresh local `pnpm check`
+passed 18 files with 196 tests plus lint, strict TypeScript, and build on Node
+25.2.1. Pinned Node 26.13.1 CI remains pending.
