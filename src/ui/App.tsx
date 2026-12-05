@@ -1,3 +1,4 @@
+// biome-ignore-all lint/a11y/noNoninteractiveTabindex: The horizontally scrollable audit ledger must be keyboard reachable.
 import { type ReactNode, useEffect, useMemo, useReducer, useRef, useState } from "react";
 
 import { appIdentity } from "../app-identity";
@@ -79,10 +80,154 @@ function Status({ kind, children }: { readonly kind: string; readonly children: 
   );
 }
 
+const TOUR_STORAGE_KEY = "backtest-trace:onboarding:v1";
+
+const tourSteps = [
+  {
+    eyebrow: "Start with the purpose",
+    title: "A backtest is a replay, not a prediction.",
+    body: "Backtest Trace applies fixed rules to historical observations. It helps you inspect what the rules would have done; it does not forecast a trade or place an order.",
+    note: "Every result stays tied to its data, assumptions, fills, fees, and exit reason.",
+  },
+  {
+    eyebrow: "Choose one experiment",
+    title: "Pick the playbook that matches the rule you want to study.",
+    body: "Weekly and monthly Iron Condors are separate experiments. Equity EMA is a separate long-only strategy. Switching playbooks never blends their settings or results.",
+    note: "Use the synthetic examples first. Import private data only after the workflow feels familiar.",
+  },
+  {
+    eyebrow: "Check the evidence",
+    title: "The dataset decides which questions can be answered.",
+    body: "Coverage shows the dates, sessions, quotes, or bars available for the selected experiment. Missing observations stay missing—this tool never invents a quote or silently changes a strike.",
+    note: "A warning may lead to a skipped or unresolved result. That is evidence, not a software failure.",
+  },
+  {
+    eyebrow: "Run the rules",
+    title: "Settings are inputs to the replay, not performance promises.",
+    body: "For options, the profit target and stop loss are percentages of opening credit; brokerage and adverse slippage are modeled. For equities, allocation includes brokerage and fills use the observed next open without extra slippage.",
+    note: "The Run replay button activates only when the selected data and required settings are valid.",
+  },
+  {
+    eyebrow: "Read the receipt",
+    title: "Reconcile the path before you trust the total.",
+    body: "Start with the decision timeline, then inspect fills and fees, and finally reconcile gross P&L to net P&L. Save locally or export the audit package only after the evidence makes sense.",
+    note: "Saved receipts remain in this browser profile. Export is the portable copy.",
+  },
+] as const;
+
+function InfoNote({ title, children }: { readonly title: string; readonly children: ReactNode }) {
+  return (
+    <div className="info-note">
+      <span className="info-note-mark" aria-hidden="true">
+        i
+      </span>
+      <div>
+        <strong>{title}</strong>
+        <p>{children}</p>
+      </div>
+    </div>
+  );
+}
+
+function GuidedTour({
+  open,
+  onDismiss,
+}: {
+  readonly open: boolean;
+  readonly onDismiss: () => void;
+}) {
+  const [step, setStep] = useState(0);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const current = tourSteps[step] ?? tourSteps[0];
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      setStep(0);
+      dialog.showModal();
+    } else if (!open && dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || !dialogRef.current?.open) return;
+    globalThis.requestAnimationFrame?.(() => {
+      const title = titleRef.current;
+      if (title?.textContent === current.title) title.focus();
+    });
+  }, [open, current.title]);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="tour-dialog"
+      aria-labelledby="tour-title"
+      aria-describedby="tour-description"
+      onCancel={(event) => {
+        event.preventDefault();
+        onDismiss();
+      }}
+    >
+      <div className="tour-progress" aria-live="polite">
+        <span>
+          Step {step + 1} of {tourSteps.length}
+        </span>
+        <div aria-hidden="true">
+          {tourSteps.map((item, index) => (
+            <span className={index <= step ? "is-complete" : undefined} key={item.title} />
+          ))}
+        </div>
+      </div>
+      <p className="kicker">{current.eyebrow}</p>
+      <h2 id="tour-title" ref={titleRef} tabIndex={-1}>
+        {current.title}
+      </h2>
+      <p id="tour-description">{current.body}</p>
+      <div className="tour-note">
+        <strong>Keep in mind</strong>
+        <p>{current.note}</p>
+      </div>
+      <div className="tour-actions">
+        <button className="text-action" type="button" onClick={onDismiss}>
+          Skip tour
+        </button>
+        <div>
+          {step > 0 && (
+            <button type="button" onClick={() => setStep((currentStep) => currentStep - 1)}>
+              Back
+            </button>
+          )}
+          {step < tourSteps.length - 1 ? (
+            <button
+              className="primary-action"
+              data-tour-primary
+              type="button"
+              onClick={() => setStep((currentStep) => currentStep + 1)}
+            >
+              Next
+            </button>
+          ) : (
+            <button className="primary-action" data-tour-primary type="button" onClick={onDismiss}>
+              Start exploring
+            </button>
+          )}
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
 function FillTable({ fills }: { readonly fills: readonly LedgerFill[] }) {
   if (fills.length === 0) return <p className="empty-note">No modeled fills were created.</p>;
   return (
-    <div className="table-wrap">
+    <section
+      aria-label="Modeled fill ledger. Scroll horizontally to inspect every column."
+      className="table-wrap"
+      tabIndex={0}
+    >
       <table>
         <caption>Modeled fill ledger</caption>
         <thead>
@@ -126,7 +271,7 @@ function FillTable({ fills }: { readonly fills: readonly LedgerFill[] }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </section>
   );
 }
 
@@ -462,6 +607,7 @@ export function App() {
   const [historyError, setHistoryError] = useState<string>();
   const [selectedHistory, setSelectedHistory] = useState<RunRecordV1>();
   const [optionCoverage, setOptionCoverage] = useState<OptionCoverageState>("checking");
+  const [tourOpen, setTourOpen] = useState(false);
   const workerRef = useRef<Worker | undefined>(undefined);
   const recordWorkerRef = useRef<Worker | undefined>(undefined);
   const coverageWorkerRef = useRef<Worker | undefined>(undefined);
@@ -469,6 +615,7 @@ export function App() {
   const activeRequestKindRef = useRef<"import" | "replay" | undefined>(undefined);
   const importReadRef = useRef<string | undefined>(undefined);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const tourButtonRef = useRef<HTMLButtonElement>(null);
   const condor = condorDrafts[playbook === "monthly" ? "monthly" : "weekly"];
   const baseIssues = playbook === "equity" ? equitySetupIssues(equity) : condorSetupIssues(condor);
   const equityCoverage = useMemo(
@@ -507,6 +654,16 @@ export function App() {
   // biome-ignore lint/correctness/useExhaustiveDependencies: mount-only persistence discovery
   useEffect(() => {
     void refreshHistory();
+  }, []);
+
+  useEffect(() => {
+    try {
+      if (globalThis.localStorage?.getItem(TOUR_STORAGE_KEY) !== "complete") {
+        setTourOpen(true);
+      }
+    } catch {
+      setTourOpen(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -620,6 +777,48 @@ export function App() {
     if (fileInputRef.current) fileInputRef.current.value = "";
     resetResult();
     setNotice("Project-owned synthetic demonstration loaded.");
+  }
+
+  function dismissTour(): void {
+    try {
+      globalThis.localStorage?.setItem(TOUR_STORAGE_KEY, "complete");
+    } catch {
+      // The tour remains dismissible when browser storage is unavailable.
+    }
+    setTourOpen(false);
+    globalThis.setTimeout(() => tourButtonRef.current?.focus(), 0);
+  }
+
+  function prepareGuidedExample(): void {
+    cancelActiveRequest(false);
+    importReadRef.current = undefined;
+    const nextDataset = demoFor("weekly");
+    const nextReport = reportFor(nextDataset);
+    setPlaybook("weekly");
+    setDataset(nextDataset);
+    setReport(nextReport);
+    reportRef.current = nextReport;
+    setDatasetOrigin("synthetic");
+    setImportState({ status: "idle" });
+    setDatasetLabel("Synthetic NIFTY lifecycle");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+    resetResult();
+    setCondorDrafts((current) => ({
+      ...current,
+      weekly: {
+        ...current.weekly,
+        expiryDate: "2026-01-20",
+        profitTargetPercent: "",
+        stopLossPercent: "",
+      },
+    }));
+    setNotice(
+      "Guided weekly example prepared. Enter your profit target and stop loss, then run the replay.",
+    );
+    globalThis.requestAnimationFrame?.(() => {
+      document.querySelector("#investigation")?.scrollIntoView();
+      document.querySelector<HTMLInputElement>("#condor-expiry")?.focus();
+    });
   }
 
   function acceptResponse(message: WorkerResponse): void {
@@ -916,29 +1115,99 @@ export function App() {
           </span>
           <span>{appIdentity.name}</span>
         </a>
-        <div className="header-meta">
-          <span>Research workbench</span>
-          <strong>
-            Local · deterministic ·{" "}
-            {datasetOrigin === "synthetic" ? "synthetic demo" : "local import"}
-          </strong>
-        </div>
+        <nav className="desk-nav" aria-label="Investigation sections">
+          <a href="#investigation">Setup</a>
+          <a href="#quality">Validate</a>
+          <a href="#results">Receipt</a>
+          <a href="#history">Saved</a>
+        </nav>
+        <button
+          ref={tourButtonRef}
+          className="tour-trigger"
+          type="button"
+          onClick={() => setTourOpen(true)}
+        >
+          Take a guided tour
+        </button>
       </header>
       <main id="top">
         <section className="desk-intro" aria-labelledby="desk-title">
-          <p className="eyebrow">Investigation desk / v0.2</p>
-          <h1 id="desk-title">Trace the decision, not just the curve.</h1>
-          <p>
-            Configure one rule set, inspect whether the data can answer it, then reconcile every
-            modeled fill and fee. Nothing here places a trade.
-          </p>
-          <Status kind="neutral">Not investment advice</Status>
+          <div className="intro-copy">
+            <p className="eyebrow">Explainable strategy research</p>
+            <h1 id="desk-title">Understand every decision in your backtest.</h1>
+            <p className="intro-lede">
+              Replay one mechanical strategy against known data, see why it entered or skipped, and
+              reconcile every modeled fill, fee, and exit—without connecting a broker.
+            </p>
+            <div className="intro-actions">
+              <button className="primary-action" type="button" onClick={prepareGuidedExample}>
+                Prepare the sample case
+              </button>
+              <a href="#how-it-works">See how it works</a>
+            </div>
+          </div>
+          <aside className="research-brief" aria-label="Current research boundary">
+            <p className="kicker">Current workspace</p>
+            <strong>
+              {playbook === "equity" ? "Equity EMA 20/50" : `${playbook} Iron Condor`}
+            </strong>
+            <dl>
+              <div>
+                <dt>Data</dt>
+                <dd>{datasetOrigin === "synthetic" ? "Synthetic demo" : "Local import"}</dd>
+              </div>
+              <div>
+                <dt>Execution</dt>
+                <dd>Modeled only</dd>
+              </div>
+              <div>
+                <dt>Privacy</dt>
+                <dd>Browser-local</dd>
+              </div>
+            </dl>
+            <Status kind="neutral">Not investment advice</Status>
+          </aside>
+        </section>
+        <section className="journey-overview" id="how-it-works" aria-labelledby="journey-title">
+          <div className="journey-heading">
+            <p className="kicker">How Backtest Trace works</p>
+            <h2 id="journey-title">Four checkpoints from rule to receipt</h2>
+            <p>
+              A trustworthy result is more than a P&amp;L number. Follow the evidence in this order.
+            </p>
+          </div>
+          <ol className="journey-steps">
+            <li>
+              <span>01</span>
+              <strong>Choose the experiment</strong>
+              <p>Select one playbook and define the rule inputs you want to replay.</p>
+            </li>
+            <li>
+              <span>02</span>
+              <strong>Validate the evidence</strong>
+              <p>Confirm the dataset covers the sessions, quotes, or bars the rule needs.</p>
+            </li>
+            <li>
+              <span>03</span>
+              <strong>Run and investigate</strong>
+              <p>Inspect the ordered decisions before looking at the final performance total.</p>
+            </li>
+            <li>
+              <span>04</span>
+              <strong>Keep the receipt</strong>
+              <p>Save locally or export a portable audit package after reconciliation.</p>
+            </li>
+          </ol>
         </section>
         <section className="workbench" id="investigation" aria-labelledby="workbench-title">
           <div className="workbench-title">
             <div>
               <p className="kicker">01 · Setup</p>
               <h2 id="workbench-title">Build a replay case</h2>
+              <p className="section-intro">
+                Pick one rule set, confirm its data, then complete only the inputs that change the
+                replay.
+              </p>
             </div>
             <p aria-live="polite" className="live-notice">
               {notice}
@@ -965,6 +1234,29 @@ export function App() {
               </button>
             ))}
           </fieldset>
+          <div className="strategy-explainer" role="note">
+            <div>
+              <span className="strategy-number" aria-hidden="true">
+                {playbook === "equity" ? "EMA" : "4L"}
+              </span>
+              <div>
+                <strong>What this playbook does</strong>
+                <p>
+                  {playbook === "equity"
+                    ? "Buys after EMA 20 crosses above EMA 50, then returns to cash after the bearish crossover. Orders fill only at the exact next expected bar open."
+                    : "Builds one defined-risk NIFTY Iron Condor at the resolved 14-DTE session and closes on target, stop, or the resolved 4-DTE schedule."}
+                </p>
+              </div>
+            </div>
+            <details>
+              <summary>Show the fixed assumptions</summary>
+              <p>
+                {playbook === "equity"
+                  ? "Long-only, whole-share sizing, ₹20 per filled order, raw unadjusted OHLC, and no substitute fill when the expected next bar is missing."
+                  : "One historical lot, strikes 400 points from ATM with 100-point wings, 0.5% adverse slippage, ₹20 per filled leg order, and no overlapping position."}
+              </p>
+            </details>
+          </div>
           <div className="setup-grid">
             <section className="panel data-panel" aria-labelledby="data-title">
               <div className="panel-heading">
@@ -981,6 +1273,11 @@ export function App() {
               <p className="microcopy">
                 Private imports stay in this browser and are never uploaded.
               </p>
+              <InfoNote title="Why this matters">
+                {playbook === "equity"
+                  ? "The replay can only use bars in this dataset. A missing expected next open becomes an unfilled signal; it is never replaced with a later or guessed price."
+                  : "The replay can only use observations in this dataset. It may keep searching for a complete entry until the cutoff; a required gap can still produce a skipped entry or unresolved exit, never a guessed quote."}
+              </InfoNote>
               <label className="file-control">
                 <span>Import canonical JSON</span>
                 <input
@@ -1047,44 +1344,59 @@ export function App() {
               <h3 id="settings-title">
                 {playbook === "equity" ? "EMA 20/50" : `${condor.series} Iron Condor`}
               </h3>
+              <InfoNote title="What changes here">
+                {playbook === "equity"
+                  ? "Choose the stream to evaluate and the cash available for whole-share sizing. The EMA periods and long-only rule stay fixed."
+                  : "Choose the contract expiry and the two gross-P&L thresholds. Strike distance, wings, entry timing, exit schedule, slippage, and brokerage stay fixed."}
+              </InfoNote>
               {playbook === "equity" ? (
                 <div className="field-grid">
-                  <label>
-                    Symbol
+                  <div className="field">
+                    <label htmlFor="equity-symbol">Symbol</label>
                     <input
+                      id="equity-symbol"
                       value={equity.symbol}
                       disabled={state.run.status === "running"}
                       onChange={(event) => {
                         invalidateReceipt();
                         setEquity({ ...equity, symbol: event.target.value });
                       }}
-                      aria-describedby={issues.symbol ? "symbol-error" : undefined}
+                      aria-describedby={`symbol-hint${issues.symbol ? " symbol-error" : ""}`}
                     />
-                  </label>
-                  {issues.symbol && (
-                    <small className="field-error" id="symbol-error">
-                      {issues.symbol}
+                    <small className="field-hint" id="symbol-hint">
+                      Must exactly match the imported bar symbol.
                     </small>
-                  )}
-                  <label>
-                    Execution interval
+                    {issues.symbol && (
+                      <small className="field-error" id="symbol-error">
+                        {issues.symbol}
+                      </small>
+                    )}
+                  </div>
+                  <div className="field">
+                    <label htmlFor="equity-interval">Execution interval</label>
                     <select
+                      id="equity-interval"
                       value={equity.interval}
                       disabled={state.run.status === "running"}
                       onChange={(event) => {
                         invalidateReceipt();
                         setEquity({ ...equity, interval: event.target.value });
                       }}
+                      aria-describedby="interval-hint"
                     >
                       <option value="5m">5 minutes</option>
                       <option value="15m">15 minutes</option>
                       <option value="1h">1 hour</option>
                       <option value="1d">Daily</option>
                     </select>
-                  </label>
-                  <label>
-                    Allocation (₹)
+                    <small className="field-hint" id="interval-hint">
+                      Signals use completed bars at this interval.
+                    </small>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="equity-allocation">Allocation (₹)</label>
                     <input
+                      id="equity-allocation"
                       inputMode="decimal"
                       value={equity.allocationRupees}
                       disabled={state.run.status === "running"}
@@ -1092,14 +1404,17 @@ export function App() {
                         invalidateReceipt();
                         setEquity({ ...equity, allocationRupees: event.target.value });
                       }}
-                      aria-describedby={issues.allocationRupees ? "allocation-error" : undefined}
+                      aria-describedby={`allocation-hint${issues.allocationRupees ? " allocation-error" : ""}`}
                     />
-                  </label>
-                  {issues.allocationRupees && (
-                    <small className="field-error" id="allocation-error">
-                      {issues.allocationRupees}
+                    <small className="field-hint" id="allocation-hint">
+                      Caps entry cost plus ₹20 brokerage; only whole shares are bought.
                     </small>
-                  )}
+                    {issues.allocationRupees && (
+                      <small className="field-error" id="allocation-error">
+                        {issues.allocationRupees}
+                      </small>
+                    )}
+                  </div>
                   {issues.coverage && (
                     <small className="field-error field-error-wide" id="coverage-error">
                       {issues.coverage} Choose a covered stream or import matching data.
@@ -1108,9 +1423,10 @@ export function App() {
                 </div>
               ) : (
                 <div className="field-grid">
-                  <label>
-                    Expiry date
+                  <div className="field">
+                    <label htmlFor="condor-expiry">Expiry date</label>
                     <input
+                      id="condor-expiry"
                       type="date"
                       value={condor.expiryDate}
                       disabled={state.run.status === "running"}
@@ -1118,17 +1434,21 @@ export function App() {
                         invalidateReceipt();
                         setCondor({ ...condor, expiryDate: event.target.value });
                       }}
-                      aria-describedby={issues.expiryDate ? "expiry-error" : undefined}
+                      aria-describedby={`expiry-hint${issues.expiryDate ? " expiry-error" : ""}`}
                     />
-                  </label>
-                  {issues.expiryDate && (
-                    <small className="field-error" id="expiry-error">
-                      {issues.expiryDate}
+                    <small className="field-hint" id="expiry-hint">
+                      The contract expiry used to resolve 14-DTE entry and 4-DTE exit sessions.
                     </small>
-                  )}
-                  <label>
-                    Profit target (%)
+                    {issues.expiryDate && (
+                      <small className="field-error" id="expiry-error">
+                        {issues.expiryDate}
+                      </small>
+                    )}
+                  </div>
+                  <div className="field">
+                    <label htmlFor="condor-target">Profit target (%)</label>
                     <input
+                      id="condor-target"
                       inputMode="decimal"
                       value={condor.profitTargetPercent}
                       disabled={state.run.status === "running"}
@@ -1136,17 +1456,21 @@ export function App() {
                         invalidateReceipt();
                         setCondor({ ...condor, profitTargetPercent: event.target.value });
                       }}
-                      aria-describedby={issues.profitTargetPercent ? "target-error" : undefined}
+                      aria-describedby={`target-hint${issues.profitTargetPercent ? " target-error" : ""}`}
                     />
-                  </label>
-                  {issues.profitTargetPercent && (
-                    <small className="field-error" id="target-error">
-                      {issues.profitTargetPercent}
+                    <small className="field-hint" id="target-hint">
+                      Exit when gross profit reaches this percentage of opening credit.
                     </small>
-                  )}
-                  <label>
-                    Stop loss (%)
+                    {issues.profitTargetPercent && (
+                      <small className="field-error" id="target-error">
+                        {issues.profitTargetPercent}
+                      </small>
+                    )}
+                  </div>
+                  <div className="field">
+                    <label htmlFor="condor-stop">Stop loss (%)</label>
                     <input
+                      id="condor-stop"
                       inputMode="decimal"
                       value={condor.stopLossPercent}
                       disabled={state.run.status === "running"}
@@ -1154,14 +1478,17 @@ export function App() {
                         invalidateReceipt();
                         setCondor({ ...condor, stopLossPercent: event.target.value });
                       }}
-                      aria-describedby={issues.stopLossPercent ? "stop-error" : undefined}
+                      aria-describedby={`stop-hint${issues.stopLossPercent ? " stop-error" : ""}`}
                     />
-                  </label>
-                  {issues.stopLossPercent && (
-                    <small className="field-error" id="stop-error">
-                      {issues.stopLossPercent}
+                    <small className="field-hint" id="stop-hint">
+                      Exit when gross loss reaches this percentage of opening credit.
                     </small>
-                  )}
+                    {issues.stopLossPercent && (
+                      <small className="field-error" id="stop-error">
+                        {issues.stopLossPercent}
+                      </small>
+                    )}
+                  </div>
                 </div>
               )}
               <div className="action-row">
@@ -1182,10 +1509,14 @@ export function App() {
             </section>
           </div>
         </section>
-        <section className="quality-section" aria-labelledby="quality-title">
+        <section className="quality-section" id="quality" aria-labelledby="quality-title">
           <div className="section-label">
             <p className="kicker">02 · Checkpoint</p>
             <h2 id="quality-title">Data quality</h2>
+            <p className="section-guide">
+              <strong>How to read this section</strong>A pass means the evidence is structurally
+              usable. A warning explains a limitation; it does not silently relax the strategy.
+            </p>
           </div>
           <div className="quality-grid">
             <article>
@@ -1247,10 +1578,15 @@ export function App() {
             </article>
           </div>
         </section>
-        <section className="results-section" aria-labelledby="results-title">
+        <section className="results-section" id="results" aria-labelledby="results-title">
           <div className="section-label">
             <p className="kicker">03 · Investigate</p>
             <h2 id="results-title">Result and receipt</h2>
+            <p className="section-guide">
+              <strong>How to read this section</strong>
+              Follow the timeline first, then inspect fills and fees, and only then use the net
+              P&amp;L as a summary.
+            </p>
           </div>
           {state.run.status === "running" && (
             <div className="state-panel" role="status">
@@ -1325,10 +1661,15 @@ export function App() {
             </div>
           )}
         </section>
-        <section className="history-section" aria-labelledby="history-title">
+        <section className="history-section" id="history" aria-labelledby="history-title">
           <div className="section-label">
             <p className="kicker">04 · Local records</p>
             <h2 id="history-title">Saved receipts</h2>
+            <p className="section-guide">
+              <strong>Why save a receipt?</strong>
+              It preserves the strategy settings, dataset identity, decisions, fills, and totals
+              needed to explain the run later.
+            </p>
           </div>
           <div className="history-content">
             {historyError && (
@@ -1422,20 +1763,27 @@ export function App() {
         <aside className="assumptions" aria-labelledby="assumptions-title">
           <p className="kicker">Method card</p>
           <h2 id="assumptions-title">Assumptions stay attached</h2>
-          <ul>
-            <li>₹20 brokerage per filled order</li>
-            <li>0.5% adverse option slippage with outward tick rounding</li>
-            <li>Options compare gross P&amp;L to initial gross credit</li>
-            <li>Equity signals fill only at the exact next expected open</li>
-            <li>Equity OHLC is raw and unadjusted for splits or other corporate actions</li>
-            <li>No taxes, exchange charges, live execution, or performance promise</li>
-          </ul>
+          <div>
+            <p className="section-guide">
+              These boundaries apply to every result. They explain where the model is intentionally
+              simpler than a broker statement or live market.
+            </p>
+            <ul>
+              <li>₹20 brokerage per filled order</li>
+              <li>0.5% adverse option slippage with outward tick rounding</li>
+              <li>Options compare gross P&amp;L to initial gross credit</li>
+              <li>Equity signals fill only at the exact next expected open</li>
+              <li>Equity OHLC is raw and unadjusted for splits or other corporate actions</li>
+              <li>No taxes, exchange charges, live execution, or performance promise</li>
+            </ul>
+          </div>
         </aside>
       </main>
       <footer>
         <span>Backtest Trace · explainable research</span>
         <span>Not investment advice · no live trading</span>
       </footer>
+      <GuidedTour open={tourOpen} onDismiss={dismissTour} />
     </div>
   );
 }

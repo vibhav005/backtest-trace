@@ -64,6 +64,9 @@ and release URLs will be added only after they exist.
 - [2026-12-05 release-quality session](sessions/2026-12-05-release-quality.md)
   records the expanded release gate, review corrections, privacy hardening,
   documentation, local results, owner decisions, and unclaimed proof.
+- [2026-12-05 guided-workbench session](sessions/2026-12-05-guided-workbench.md)
+  records the first-use redesign, skill influence, test-first sequence,
+  responsive and accessibility corrections, and current verification boundary.
 - [Documentation index](../index.md) maps the current product, architecture,
   engine, delivery, and evidence sources of truth. Its existence is planning
   evidence; it does not by itself complete the Document stage.

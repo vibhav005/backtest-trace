@@ -116,6 +116,13 @@ describe("investigation desk contract", () => {
     const html = renderToStaticMarkup(<App />);
 
     expect(html).toContain("Skip to investigation desk");
+    expect(html).toContain("How Backtest Trace works");
+    expect(html).toContain("A backtest is a replay, not a prediction");
+    expect(html).toContain("Take a guided tour");
+    expect(html).toContain('aria-labelledby="tour-title"');
+    expect(html).toContain("Step 1 of 5");
+    expect(html).toContain("Why this matters");
+    expect(html).toContain("How to read this section");
     expect(html).toContain("Data quality");
     expect(html).toContain("Weekly options");
     expect(html).toContain("Monthly options");

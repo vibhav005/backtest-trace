@@ -1,7 +1,7 @@
 # Backtest Trace Documentation
 
 **Status:** Draft
-**Last reviewed:** 2026-12-03
+**Last reviewed:** 2026-12-05
 
 This is the navigation hub and source-of-truth map for Backtest Trace. The
 product is an options-first, browser-based strategy-backtesting workbench that
@@ -16,6 +16,7 @@ process as code.
 - [Domain glossary](product/glossary.md)
 - [Experience principles](design/experience-principles.md)
 - [Low-fidelity user flow](design/low-fidelity-flow.md)
+- [Guided research workbench](design/guided-research-workbench.md)
 
 ## Architecture
 
