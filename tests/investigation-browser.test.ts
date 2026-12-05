@@ -123,6 +123,42 @@ async function waitFor(
   throw new Error(`Browser condition timed out: ${expression}\n${String(pageText)}`);
 }
 
+async function horizontalOverflow(client: CdpClient): Promise<unknown> {
+  return evaluate(
+    client,
+    `(() => {
+      const viewport = document.documentElement.clientWidth;
+      return [...document.querySelectorAll('body *')]
+        .filter((node) => {
+          const style = getComputedStyle(node);
+          if (style.position === 'fixed' || style.display === 'none') return false;
+          const box = node.getBoundingClientRect();
+          if (!(box.width > 0 && (box.left < -1 || box.right > viewport + 1))) return false;
+
+          let ancestor = node.parentElement;
+          while (ancestor && ancestor !== document.body) {
+            const ancestorStyle = getComputedStyle(ancestor);
+            if (['auto', 'scroll', 'hidden', 'clip'].includes(ancestorStyle.overflowX)) {
+              const ancestorBox = ancestor.getBoundingClientRect();
+              if (ancestorBox.left >= -1 && ancestorBox.right <= viewport + 1) return false;
+            }
+            ancestor = ancestor.parentElement;
+          }
+          return true;
+        })
+        .map((node) => {
+          const box = node.getBoundingClientRect();
+          return {
+            element: node.tagName.toLowerCase() + (node.id ? '#' + node.id : '') + (node.className ? '.' + String(node.className).trim().replace(/\\s+/g, '.') : ''),
+            left: Math.round(box.left),
+            right: Math.round(box.right),
+            viewport,
+          };
+        });
+    })()`,
+  );
+}
+
 async function assertAccessibleControls(client: CdpClient): Promise<void> {
   await client.send("Accessibility.enable");
   const response = (await client.send("Accessibility.getFullAXTree")) as {
@@ -141,7 +177,8 @@ async function assertAccessibleControls(client: CdpClient): Promise<void> {
 }
 
 async function pressKey(client: CdpClient, key: string, code = key): Promise<void> {
-  const windowsVirtualKeyCode = key === "Enter" ? 13 : key === "Tab" ? 9 : undefined;
+  const windowsVirtualKeyCode =
+    key === "Enter" ? 13 : key === "Tab" ? 9 : key === "Escape" ? 27 : undefined;
   const params = {
     key,
     code,
@@ -199,9 +236,16 @@ describe("investigation desk browser journey", () => {
   it("imports, replays, inspects, saves, reopens, and exports a synthetic receipt", async () => {
     temporaryDirectory = await mkdtemp(join(tmpdir(), "backtest-trace-browser-"));
     const fixturePath = join(temporaryDirectory, "synthetic-condor.json");
+    const fixture = createSyntheticDemo("iron-condor-lifecycle-v1");
     await writeFile(
       fixturePath,
-      JSON.stringify(createSyntheticDemo("iron-condor-lifecycle-v1")),
+      JSON.stringify({
+        ...fixture,
+        provenance: {
+          ...fixture.provenance,
+          source: `synthetic-${"long-source-token-".repeat(20)}`,
+        },
+      }),
       "utf8",
     );
 
@@ -246,6 +290,65 @@ describe("investigation desk browser journey", () => {
       client,
       "document.readyState === 'complete' && Boolean(document.querySelector('h1'))",
     );
+    await waitFor(
+      client,
+      "Boolean(document.querySelector('dialog[aria-labelledby=\"tour-title\"]')?.open)",
+    );
+    expect(await evaluate(client, "document.body.textContent.includes('Step 1 of 5')")).toBe(true);
+    expect(await evaluate(client, "document.activeElement?.id")).toBe("tour-title");
+    await focusButton(client, "Next");
+    await pressKey(client, "Enter");
+    await waitFor(client, "document.body.textContent.includes('Step 2 of 5')");
+    await waitFor(client, "document.activeElement?.id === 'tour-title'");
+    await focusButton(client, "Skip tour");
+    await pressKey(client, "Enter");
+    await waitFor(
+      client,
+      "!document.querySelector('dialog[aria-labelledby=\"tour-title\"]')?.open",
+    );
+    await focusButton(client, "Take a guided tour");
+    await pressKey(client, "Enter");
+    await waitFor(
+      client,
+      "Boolean(document.querySelector('dialog[aria-labelledby=\"tour-title\"]')?.open) && document.body.textContent.includes('Step 1 of 5')",
+    );
+    await focusButton(client, "Skip tour");
+    await pressKey(client, "Enter");
+    expect(await evaluate(client, "document.activeElement?.textContent?.trim()")).toBe(
+      "Take a guided tour",
+    );
+    expect(
+      await evaluate(
+        client,
+        `(() => {
+          const setValue = (text, value) => {
+            const label = [...document.querySelectorAll('label')].find((node) => node.textContent?.includes(text));
+            const input = label?.control;
+            if (!input) return false;
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value);
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            return true;
+          };
+          return setValue('Expiry date', '2026-02-03') && setValue('Profit target', '75') && setValue('Stop loss', '150');
+        })()`,
+      ),
+    ).toBe(true);
+    await focusButton(client, "Prepare the sample case");
+    await pressKey(client, "Enter");
+    await waitFor(client, "document.body.textContent.includes('Guided weekly example prepared')");
+    await waitFor(client, "document.activeElement?.id === 'condor-expiry'");
+    expect(
+      await evaluate(
+        client,
+        `(() => Object.fromEntries([...document.querySelectorAll('label')]
+          .filter((label) => ['Expiry date', 'Profit target (%)', 'Stop loss (%)'].some((text) => label.textContent?.includes(text)))
+          .map((label) => [label.textContent?.trim(), label.control?.value])))()`,
+      ),
+    ).toEqual({
+      "Expiry date": "2026-01-20",
+      "Profit target (%)": "",
+      "Stop loss (%)": "",
+    });
     await assertAccessibleControls(client);
 
     expect(
@@ -294,9 +397,26 @@ describe("investigation desk browser journey", () => {
     expect(
       await evaluate(
         client,
-        "document.documentElement.scrollWidth <= document.documentElement.clientWidth",
+        "Math.max(...getComputedStyle(document.querySelector('.tour-trigger')).transitionDuration.split(',').map((value) => Number.parseFloat(value)))",
       ),
-    ).toBe(true);
+    ).toBeLessThanOrEqual(0.01);
+    expect(await horizontalOverflow(client)).toEqual([]);
+    await focusButton(client, "Take a guided tour");
+    await pressKey(client, "Enter");
+    await waitFor(client, "document.querySelector('dialog')?.open === true");
+    expect(await horizontalOverflow(client)).toEqual([]);
+    await pressKey(client, "Escape");
+    await waitFor(client, "document.querySelector('dialog')?.open === false");
+    expect(await evaluate(client, "document.activeElement?.textContent?.trim()")).toBe(
+      "Take a guided tour",
+    );
+    await client.send("Emulation.setDeviceMetricsOverride", {
+      width: 375,
+      height: 667,
+      deviceScaleFactor: 1,
+      mobile: true,
+    });
+    expect(await horizontalOverflow(client)).toEqual([]);
     const documentNode = (await client.send("DOM.getDocument")) as {
       readonly root: { readonly nodeId: number };
     };
@@ -306,10 +426,17 @@ describe("investigation desk browser journey", () => {
     })) as { readonly nodeId: number };
     await client.send("DOM.setFileInputFiles", { files: [fixturePath], nodeId: fileInput.nodeId });
     await waitFor(client, "document.body.textContent.includes('Local canonical JSON')");
+    expect(
+      await evaluate(
+        client,
+        `(() => [...document.querySelectorAll('.quality-grid article')]
+          .every((card) => card.scrollWidth <= card.clientWidth + 1))()`,
+      ),
+    ).toBe(true);
 
     const setLabelledInput = (label: string, value: string) => `(() => {
       const labelNode = [...document.querySelectorAll('label')].find((node) => node.textContent?.includes(${JSON.stringify(label)}));
-      const input = labelNode?.querySelector('input');
+      const input = labelNode?.control;
       if (!input) return false;
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, ${JSON.stringify(value)});
       input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -322,7 +449,7 @@ describe("investigation desk browser journey", () => {
         client,
         `(() => {
           const label = [...document.querySelectorAll('label')].find((node) => node.textContent?.includes('Profit target'));
-          const input = label?.querySelector('input');
+          const input = label?.control;
           input?.focus();
           return document.activeElement === input;
         })()`,
@@ -330,7 +457,7 @@ describe("investigation desk browser journey", () => {
     ).toBe(true);
     await pressKey(client, "Tab");
     expect(
-      await evaluate(client, "document.activeElement?.closest('label')?.textContent?.trim()"),
+      await evaluate(client, "document.activeElement?.labels?.[0]?.textContent?.trim()"),
     ).toContain("Stop loss");
     expect(
       await evaluate(
@@ -359,12 +486,7 @@ describe("investigation desk browser journey", () => {
       await evaluate(client, "document.body.textContent.includes('Assumptions stay attached')"),
     ).toBe(true);
     await assertAccessibleControls(client);
-    expect(
-      await evaluate(
-        client,
-        "document.documentElement.scrollWidth <= document.documentElement.clientWidth",
-      ),
-    ).toBe(true);
+    expect(await horizontalOverflow(client)).toEqual([]);
 
     await focusButton(client, "Save locally");
     await pressKey(client, "Enter");
@@ -373,12 +495,7 @@ describe("investigation desk browser journey", () => {
     await pressKey(client, "Enter");
     await waitFor(client, "document.body.textContent.includes('reopened local receipt')");
     await assertAccessibleControls(client);
-    expect(
-      await evaluate(
-        client,
-        "document.documentElement.scrollWidth <= document.documentElement.clientWidth",
-      ),
-    ).toBe(true);
+    expect(await horizontalOverflow(client)).toEqual([]);
     const reopenedRunId = await evaluate(
       client,
       "document.querySelector('#history-receipt-title')?.textContent",
