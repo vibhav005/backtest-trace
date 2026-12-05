@@ -103,6 +103,12 @@ bundle/source-map gates. Those commands pass locally, but workflow proof cannot
 exist until the branch is pushed and the pinned Node 26.13.1 job runs. See the
 [release-quality session](sessions/2026-12-05-release-quality.md).
 
+The prepared workflow passed on both
+[PR #34](https://github.com/vibhav005/backtest-trace/pull/34) and its
+[main-branch merge commit](https://github.com/vibhav005/backtest-trace/actions/runs/47503270892)
+using pinned Node 26.13.1. The main job completed all explicit release-quality
+steps in 37 seconds.
+
 ## Proof required
 
 - GitHub Actions for tests, type checks, build, documentation links, dependency
