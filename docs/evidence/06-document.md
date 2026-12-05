@@ -69,6 +69,11 @@ The [investigation-desk session](sessions/2026-12-04-investigation-desk.md),
 ADRs, and repository README now map Issue #10's UI, real-browser journey,
 responsive captures, review corrections, implementation commit, merged PR,
 issue closure, and pinned PR/main CI.
+Issue #11 adds the implementation module map, release runbook, known limitations,
+dependency notices, release test matrix, and automated local-link checking. The
+[release-quality session](sessions/2026-12-05-release-quality.md) records the
+licence, multi-expiry, and human-check approvals while keeping review and CI gaps
+explicit.
 
 ## Proof still required
 

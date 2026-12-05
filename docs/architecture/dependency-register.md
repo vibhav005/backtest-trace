@@ -1,6 +1,6 @@
 # Dependency Register
 
-**Status** Active for the project scaffold. Review every new direct dependency.
+**Status** Release-candidate dependency baseline. Review every new direct dependency.
 
 Backtest Trace keeps its domain engine framework-free. The first scaffold adds
 only the application shell and the tools needed to compile, verify, and package
@@ -18,9 +18,10 @@ it. Versions are exact in `package.json` and resolved transitives are locked in
 | React type definitions | 19.3.3 / 19.3.0 | MIT               | Supply compile-time React and DOM types.                            |
 | Node type definitions  |         26.6.11 | MIT               | Type the Vite and test configuration running on Node 26.            |
 
-The scaffold intentionally defers ECharts, fast-check, Playwright, axe-core,
-IndexedDB wrappers, CSV libraries, and worker helpers. Each must be justified by
-the implementation slice that first uses it.
+The release deliberately does not add ECharts, fast-check, Playwright, axe-core,
+IndexedDB wrappers, CSV libraries, or worker helpers. Semantic tables, seeded
+Vitest properties, native Chrome DevTools Protocol checks, IndexedDB, canonical
+JSON, and native workers cover the accepted v1 boundary with fewer dependencies.
 
 ## Runtime and automation
 
@@ -31,4 +32,5 @@ the implementation slice that first uses it.
   inline in the workflow.
 
 Recheck version, licence, maintenance, and necessity before every dependency
-change. Record removals as well as additions.
+change. Record removals as well as additions. Package-manifest automation is
+supplemented by the [bundled dependency notice review](dependency-notices.md).

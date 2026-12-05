@@ -9,7 +9,11 @@ The public project needs a repeatable demo. A trader should also be able to eval
 
 ## Decision
 
-Build a static browser application. Bundle synthetic fixtures and make CSV or JSON imports explicit user actions. Parse and validate market data locally, then send normalized inputs to the replay worker. Keep private datasets and optional run history on the device. The user can export a versioned audit bundle. [Web Workers API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) · [IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
+Build a static browser application. Bundle synthetic fixtures and make canonical
+JSON import an explicit user action. Parse and validate market data locally,
+then send normalized inputs to the replay worker. Keep private datasets and
+optional run history on the device. The user can export a versioned audit
+bundle. CSV remains outside v1. [Web Workers API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) · [IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
 
 ## Consequences
 

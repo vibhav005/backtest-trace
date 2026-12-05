@@ -1,13 +1,12 @@
 ---
-status: Draft
-last_reviewed: 2026-11-28
+status: Release candidate
+last_reviewed: 2026-12-04
 ---
 
 # Test Strategy
 
-This document defines the intended quality gates for the NIFTY Iron Condor
-14-to-4 DTE workflow and EMA20/50 signal logic. The application scaffold exists,
-but strategy implementation has not started. All committed fixtures must be
+This document defines the quality gates for the implemented NIFTY Iron Condor
+14-to-4 DTE workflow and EMA20/50 signal logic. All committed fixtures must be
 deterministic and synthetic. Tests and examples must never contain broker
 credentials or redistributed exchange data.
 
@@ -117,11 +116,11 @@ non-color status cues, and a table alternative for every material chart.
 
 ## Release gate
 
-The future CI command set must run unit, golden, property, browser, accessibility,
-type, build, and documentation-link checks. The current scaffold commands are in
-the repository guide; add exact commands there as later test layers arrive. A
-release needs fresh passing output, the golden ledger reviewed by a human, and
-no real market data in tracked files.
+CI runs unit, golden, property, integration, browser, accessibility-signal,
+privacy, dependency-licence, type, build, bundle-budget, and documentation-link
+checks. Exact commands and mappings are in the [release test matrix](release-test-matrix.md).
+A release needs fresh passing output, the golden ledger reviewed by a human,
+and no real market data in tracked files.
 
 ## Specification status
 

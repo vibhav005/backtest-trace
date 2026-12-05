@@ -20,8 +20,10 @@ process as code.
 ## Architecture
 
 - [System overview](architecture/overview.md)
-- [Technology stack and planned modules](architecture/technology-stack.md)
+- [Technology stack](architecture/technology-stack.md)
+- [Implementation module map](architecture/module-map.md)
 - [Dependency register](architecture/dependency-register.md)
+- [Dependency licence and notice review](architecture/dependency-notices.md)
 - [Browser-first and local-data decision](architecture/adr/0001-browser-first-local-data.md)
 - [Synchronized option-quotes decision](architecture/adr/0002-synchronized-option-quotes.md)
 - [Deterministic execution and money decision](architecture/adr/0003-deterministic-execution-and-money.md)
@@ -37,8 +39,11 @@ process as code.
 ## Delivery
 
 - [Test strategy](qa/test-strategy.md)
+- [Release test matrix](qa/release-test-matrix.md)
 - [One-month roadmap](release/roadmap.md)
 - [Delivery backlog](release/backlog.md)
+- [Setup and release runbook](release/runbook.md)
+- [Known limitations](release/known-limitations.md)
 - [Codex Evidence Pack](evidence/index.md)
 - [Visual build timeline](evidence/visual-timeline.md)
 

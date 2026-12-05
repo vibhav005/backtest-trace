@@ -34,10 +34,15 @@ Before handing off a change, run the applicable commands:
 - `pnpm lint` checks formatting, imports, and lint rules with Biome.
 - `pnpm typecheck` checks strict TypeScript without emitting files.
 - `pnpm test` runs the Vitest suite once.
+- `pnpm test:property`, `pnpm test:golden`, and `pnpm test:integration` expose
+  generated invariants, arithmetic oracles, and cross-module release checks.
 - `pnpm test:browser` runs the real Chrome investigation journey; set `CHROME_PATH`
   when Chrome is not installed at a detected standard path.
+- `pnpm check:docs`, `pnpm check:privacy`, and `pnpm check:licenses` verify
+  documentation targets, tracked-data boundaries, and installed package licences.
 - `pnpm build` typechecks and produces the static bundle.
-- `pnpm check` runs all four release gates in order.
+- `pnpm check:bundle` enforces production asset and source-map budgets.
+- `pnpm check` runs the complete release gate in CI order.
 
 The local machine may have a different Node version; an engine warning is not a
-release pass. CI on the pinned Node version is the authoritative scaffold check.
+release pass. CI on the pinned Node version is the authoritative release check.

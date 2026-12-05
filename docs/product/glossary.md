@@ -2,13 +2,13 @@
 
 **Status** · V1 terminology
 
-**Last reviewed** · 2026-11-28
+**Last reviewed** · 2026-12-04
 
 | Term | Meaning in Backtest Trace |
 |---|---|
 | NSE session date | The date of a historical NSE trading session in IST. The recorded calendar explicitly distinguishes an open session, a confirmed closure, and unknown coverage. Only a confirmed closure can roll. |
 | Days to expiry (DTE) | Calendar days between the session date and the contract's expiry date. A run records the requested DTE and the DTE on the session it actually uses. |
-| Weekly and monthly | Independent cohorts of historically classified expiry series. The report exposes counts and modeled P&L per cohort. |
+| Weekly and monthly | Independent historically classified expiry series. V1 keeps separate run drafts and receipts; it does not aggregate a multi-expiry portfolio report. |
 | ATM | The listed strike nearest to the observed underlying price. Choose the lower strike on a tie. |
 | PE and CE | Put and call contracts, respectively. Strike, right, and expiry identify each leg in the receipt. |
 | Iron Condor | One expiry with short PE and CE strikes 400 points below and above ATM, and long wings a further 100 points outward. |

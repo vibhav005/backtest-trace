@@ -2,7 +2,7 @@
 
 **Trace every rule, fill, fee, and result.**
 
-**Status** · Investigation desk implemented; release hardening in progress
+**Status** · Release-candidate hardening in progress
 
 **Last reviewed** · 2026-12-04
 
@@ -16,9 +16,8 @@ investment advice. Modeled results are not broker contract notes.
 
 The main screen is an investigation desk. A user can choose a playbook
 and dataset, confirm the assumptions, run the backtest, and open a trade to
-reconcile its fills and costs. The planned Iron Condor report will keep weekly
-and monthly expiry results in separate cohorts and show skipped and unresolved
-cases alongside completed trades.
+reconcile its fills and costs. Weekly, monthly, and equity drafts remain separate,
+and the receipt shows skipped, unresolved, and completed outcomes honestly.
 
 The current application imports canonical JSON locally, runs both deterministic
 engines in native workers, explains result and gap states, reconciles exact-money
@@ -34,10 +33,10 @@ The [visual timeline](docs/evidence/visual-timeline.md) preserves both milestone
 
 ## V1 at a glance
 
-- **NIFTY Iron Condor** will open one historical lot from 09:45 IST on the 14-DTE entry session. The run will exit at its first qualifying profit target, stop loss, or scheduled 4-DTE close from 15:15 IST. Both threshold percentages are required for each run.
-- **Equity EMA 20/50** will evaluate closed-bar crossovers in an independent long-only run. An upward cross enters long and a downward cross closes to flat, with fills at the next expected bar's open and an explicit rupee allocation.
-- **Data** will come from an original synthetic demo or a compatible file imported on the user’s device. The public repository and demo will use synthetic records.
-- **Evidence** will come from an inspectable trade ledger, hand-reconciled fixtures, and repeatable runs with their inputs and assumptions attached.
+- **NIFTY Iron Condor** opens one historical lot from 09:45 IST on the resolved 14-DTE entry session. It exits at the first qualifying target, stop, or scheduled 4-DTE close from 15:15 IST. Both threshold percentages are explicit run inputs.
+- **Equity EMA 20/50** evaluates completed-close crossovers in an independent long-only run. An upward cross enters long and a downward cross closes to flat, with fills at the next expected bar's open and an explicit rupee allocation.
+- **Data** comes from a project-owned synthetic demo or canonical JSON selected on the user’s device. The public repository and demo contain synthetic records only.
+- **Evidence** comes from an inspectable ledger, hand-reconcilable fixtures, deterministic receipts, and repeatable runs with their assumptions attached.
 
 ## Start here
 
@@ -69,12 +68,24 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm test:browser
+pnpm check:docs
+pnpm check:privacy
+pnpm check:licenses
 pnpm build
+pnpm check:bundle
 pnpm check
 ```
 
-`pnpm check` runs the same lint, type, test, and build gates required by CI. The
-separate required browser gate uses installed Google Chrome; set `CHROME_PATH`
-if it is not in a standard platform location. CI verifies Chrome before running it.
-foundation has one identity test and two Vite privacy-boundary tests; strategy
-tests begin with their behavior issues.
+`pnpm check` runs the complete local release gate, including the Chrome journey,
+documentation links, privacy, dependency licences, and bundle budgets. Set
+`CHROME_PATH` if Chrome is not in a detected standard location. CI on pinned
+Node 26.13.1 is authoritative.
+
+Load either built-in synthetic playbook, enter the required thresholds or
+allocation, run the replay, inspect the receipt, and optionally save or export
+it. See the [module map](docs/architecture/module-map.md), [test matrix](docs/qa/release-test-matrix.md),
+and [known limitations](docs/release/known-limitations.md).
+
+## License
+
+Backtest Trace is available under the [MIT License](LICENSE).

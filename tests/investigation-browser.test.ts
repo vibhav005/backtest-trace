@@ -19,6 +19,12 @@ interface CdpClient {
   readonly close: () => void;
 }
 
+interface AccessibilityNode {
+  readonly ignored?: boolean;
+  readonly role?: { readonly value?: unknown };
+  readonly name?: { readonly value?: unknown };
+}
+
 const chromeCandidates = [
   process.env.CHROME_PATH,
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -117,6 +123,53 @@ async function waitFor(
   throw new Error(`Browser condition timed out: ${expression}\n${String(pageText)}`);
 }
 
+async function assertAccessibleControls(client: CdpClient): Promise<void> {
+  await client.send("Accessibility.enable");
+  const response = (await client.send("Accessibility.getFullAXTree")) as {
+    readonly nodes: readonly AccessibilityNode[];
+  };
+  const controlRoles = new Set(["button", "checkbox", "combobox", "link", "radio", "textbox"]);
+  const exposedControls = response.nodes.filter(
+    (node) => !node.ignored && controlRoles.has(String(node.role?.value ?? "")),
+  );
+  expect(exposedControls.length).toBeGreaterThan(0);
+  expect(
+    exposedControls
+      .filter((node) => !String(node.name?.value ?? "").trim())
+      .map((node) => String(node.role?.value ?? "unknown")),
+  ).toEqual([]);
+}
+
+async function pressKey(client: CdpClient, key: string, code = key): Promise<void> {
+  const windowsVirtualKeyCode = key === "Enter" ? 13 : key === "Tab" ? 9 : undefined;
+  const params = {
+    key,
+    code,
+    ...(windowsVirtualKeyCode === undefined
+      ? {}
+      : { nativeVirtualKeyCode: windowsVirtualKeyCode, windowsVirtualKeyCode }),
+  };
+  await client.send("Input.dispatchKeyEvent", {
+    type: "keyDown",
+    ...params,
+    ...(key === "Enter" ? { text: "\r" } : {}),
+  });
+  await client.send("Input.dispatchKeyEvent", { type: "keyUp", ...params });
+}
+
+async function focusButton(client: CdpClient, label: string): Promise<void> {
+  expect(
+    await evaluate(
+      client,
+      `(() => {
+        const button = [...document.querySelectorAll('button')].find((item) => item.textContent?.trim() === ${JSON.stringify(label)} && !item.disabled);
+        button?.focus();
+        return document.activeElement === button;
+      })()`,
+    ),
+  ).toBe(true);
+}
+
 describe("investigation desk browser journey", () => {
   let server: ViteDevServer | undefined;
   let chrome: ChildProcessWithoutNullStreams | undefined;
@@ -193,7 +246,57 @@ describe("investigation desk browser journey", () => {
       client,
       "document.readyState === 'complete' && Boolean(document.querySelector('h1'))",
     );
+    await assertAccessibleControls(client);
 
+    expect(
+      await evaluate(
+        client,
+        `(() => {
+          const controls = [...document.querySelectorAll('button, input, select, a[href]')]
+            .filter((node) => !node.disabled && node.getAttribute('aria-hidden') !== 'true');
+          return controls.filter((node) => {
+            const labelledBy = node.getAttribute('aria-labelledby');
+            const externalLabel = labelledBy
+              ? labelledBy.split(/\\s+/).map((id) => document.getElementById(id)?.textContent ?? '').join(' ')
+              : '';
+            const wrappedLabel = node.closest('label')?.textContent ?? '';
+            const explicitLabel = node.id
+              ? document.querySelector('label[for="' + CSS.escape(node.id) + '"]')?.textContent ?? ''
+              : '';
+            const name = node.getAttribute('aria-label') || externalLabel || wrappedLabel || explicitLabel || node.textContent || node.getAttribute('title');
+            return !name?.trim();
+          }).map((node) => node.outerHTML.slice(0, 160));
+        })()`,
+      ),
+    ).toEqual([]);
+    expect(
+      await evaluate(
+        client,
+        `(() => {
+          const levels = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')]
+            .map((heading) => Number(heading.tagName.slice(1)));
+          return Boolean(document.querySelector('main')) && levels[0] === 1 && levels.every((level, index) => index === 0 || level <= levels[index - 1] + 1);
+        })()`,
+      ),
+    ).toBe(true);
+    await client.send("Emulation.setDeviceMetricsOverride", {
+      width: 390,
+      height: 844,
+      deviceScaleFactor: 1,
+      mobile: true,
+    });
+    await client.send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+    });
+    expect(
+      await evaluate(client, "getComputedStyle(document.documentElement).scrollBehavior"),
+    ).toBe("auto");
+    expect(
+      await evaluate(
+        client,
+        "document.documentElement.scrollWidth <= document.documentElement.clientWidth",
+      ),
+    ).toBe(true);
     const documentNode = (await client.send("DOM.getDocument")) as {
       readonly root: { readonly nodeId: number };
     };
@@ -214,14 +317,36 @@ describe("investigation desk browser journey", () => {
     })()`;
     expect(await evaluate(client, setLabelledInput("Profit target", "50"))).toBe(true);
     expect(await evaluate(client, setLabelledInput("Stop loss", "100"))).toBe(true);
+    expect(
+      await evaluate(
+        client,
+        `(() => {
+          const label = [...document.querySelectorAll('label')].find((node) => node.textContent?.includes('Profit target'));
+          const input = label?.querySelector('input');
+          input?.focus();
+          return document.activeElement === input;
+        })()`,
+      ),
+    ).toBe(true);
+    await pressKey(client, "Tab");
+    expect(
+      await evaluate(client, "document.activeElement?.closest('label')?.textContent?.trim()"),
+    ).toContain("Stop loss");
+    expect(
+      await evaluate(
+        client,
+        `(() => {
+          const style = getComputedStyle(document.activeElement);
+          return style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) > 0;
+        })()`,
+      ),
+    ).toBe(true);
     await waitFor(
       client,
       "[...document.querySelectorAll('button')].some((button) => button.textContent.includes('Run replay') && !button.disabled)",
     );
-    await evaluate(
-      client,
-      "[...document.querySelectorAll('button')].find((button) => button.textContent.includes('Run replay')).click()",
-    );
+    await focusButton(client, "Run replay");
+    await pressKey(client, "Enter");
     await waitFor(client, "document.body.textContent.includes('Single-expiry options receipt')");
     await waitFor(
       client,
@@ -233,25 +358,33 @@ describe("investigation desk browser journey", () => {
     expect(
       await evaluate(client, "document.body.textContent.includes('Assumptions stay attached')"),
     ).toBe(true);
+    await assertAccessibleControls(client);
+    expect(
+      await evaluate(
+        client,
+        "document.documentElement.scrollWidth <= document.documentElement.clientWidth",
+      ),
+    ).toBe(true);
 
-    await evaluate(
-      client,
-      "[...document.querySelectorAll('button')].find((button) => button.textContent.includes('Save locally')).click()",
-    );
+    await focusButton(client, "Save locally");
+    await pressKey(client, "Enter");
     await waitFor(client, "document.body.textContent.includes('Run saved locally')");
-    await evaluate(
-      client,
-      "[...document.querySelectorAll('button')].find((button) => button.textContent.trim() === 'Reopen').click()",
-    );
+    await focusButton(client, "Reopen");
+    await pressKey(client, "Enter");
     await waitFor(client, "document.body.textContent.includes('reopened local receipt')");
+    await assertAccessibleControls(client);
+    expect(
+      await evaluate(
+        client,
+        "document.documentElement.scrollWidth <= document.documentElement.clientWidth",
+      ),
+    ).toBe(true);
     const reopenedRunId = await evaluate(
       client,
       "document.querySelector('#history-receipt-title')?.textContent",
     );
-    await evaluate(
-      client,
-      "[...document.querySelectorAll('.history-actions button')].find((button) => button.textContent.trim() === 'Export').click()",
-    );
+    await focusButton(client, "Export");
+    await pressKey(client, "Enter");
 
     const downloadDeadline = Date.now() + 10_000;
     let downloads: string[] = [];
