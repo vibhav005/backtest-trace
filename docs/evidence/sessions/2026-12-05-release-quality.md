@@ -2,7 +2,7 @@
 
 **Issue:** [#11 — Complete release-quality testing, review, and documentation](https://github.com/vibhav005/backtest-trace/issues/11)
 
-**Status:** In progress; local gate and owner decisions complete, pinned CI pending
+**Status:** Complete for Issue #11; public release remains a later stage
 
 **Date:** 2026-12-04 to 2026-12-05
 
@@ -35,7 +35,15 @@ On local Node 25.2.1 (outside the pinned Node 26.13.1 engine), the following pas
 - documentation, tracked-data privacy, and 49-package manifest-licence checks; and
 - production build plus bundle gate (6 files, 427,185 bytes, no source maps).
 
-Pinned-runtime PR and main-branch CI remain required before completion.
+The implementation commit
+[`de78cfc`](https://github.com/vibhav005/backtest-trace/commit/de78cfc959ea968e0cf33bb0942f9b5e0f0474d0)
+passed its [pull-request CI run](https://github.com/vibhav005/backtest-trace/actions/runs/47503150373)
+on pinned Node 26.13.1. [PR #34](https://github.com/vibhav005/backtest-trace/pull/34)
+merged as
+[`c2e9107`](https://github.com/vibhav005/backtest-trace/commit/c2e9107abcc83c3f959edf5d85ccd8acd1636047),
+automatically closing [Issue #11](https://github.com/vibhav005/backtest-trace/issues/11).
+The merge commit's [main-branch CI run](https://github.com/vibhav005/backtest-trace/actions/runs/47503270892)
+then passed every explicit release-quality step in 37 seconds.
 
 ## Review record
 
@@ -58,9 +66,8 @@ approved deferring automated multi-expiry cohort reporting from v1, and confirme
 the hand calculations: the Condor result is ₹22 gross minus ₹160 fees, or -₹138
 net; the equity result is -₹200 gross minus ₹40 fees, or -₹240 net.
 
-## Proof still pending
+## Remaining challenge proof
 
-- commit, pull request, pinned Node 26.13.1 CI, merge, and main-branch CI;
 - a public runnable release and deployed smoke check.
 
-No release, deployment, clean review verdict, or stage completion is claimed yet.
+No public release, deployment, or clean independent review verdict is claimed.

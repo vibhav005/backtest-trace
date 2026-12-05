@@ -303,4 +303,9 @@ files with 210 default tests, 5 release-script tests, one Chrome journey, type,
 documentation, privacy, dependency-manifest licence, production-build, and
 bundle/source-map checks. The exact provisional results and red-green privacy
 record are in the [release-quality session](sessions/2026-12-05-release-quality.md).
-Pinned Node 26.13.1 CI and the human ledger check remain pending.
+The owner confirmed both hand ledgers. The implementation's
+[PR CI](https://github.com/vibhav005/backtest-trace/actions/runs/47503150373)
+and the merge commit's
+[main CI](https://github.com/vibhav005/backtest-trace/actions/runs/47503270892)
+passed the complete pinned-runtime gate, including all 210 default tests, 5
+release-script tests, the Chrome journey, and every release check.

@@ -14,11 +14,11 @@ and release URLs will be added only after they exist.
 | Understand | In progress — requirements approved | [01 — Understand](01-understand.md) |
 | Plan | In progress — PRD approved, backlog published | [02 — Plan](02-plan.md) |
 | Build | In progress — Issue #10 investigation desk merged | [03 — Build](03-build.md) |
-| Test | In progress — Issue #11 local release gate passed; pinned CI pending | [04 — Test](04-test.md) |
+| Test | Passed for v1 release candidate — local, PR, and main gates green | [04 — Test](04-test.md) |
 | Review | In progress — Issue #11 findings corrected; security review incomplete | [05 — Review](05-review.md) |
-| Document | In progress — release-facing guides and evidence added | [06 — Document](06-document.md) |
+| Document | Passed for v1 release candidate — guides and evidence linked | [06 — Document](06-document.md) |
 | Ship | Not started | [07 — Ship](07-ship.md) |
-| Automate | In progress — Issue #10 passed PR and main CI with a Chrome gate | [08 — Automate](08-automate.md) |
+| Automate | In progress — Issue #11 release gate passed PR and main CI | [08 — Automate](08-automate.md) |
 
 ## Supporting ledgers
 
