@@ -1,9 +1,9 @@
 # Equity EMA crossover
 
-**Status** Frozen strategy rules. The pure engine and synthetic golden oracle
-are merged and verified on pinned CI; file adapters and UI integration remain planned.
+**Status** Frozen strategy rules. The engine, synthetic golden oracle, canonical
+JSON import, worker execution, investigation UI, history, and audit export are implemented.
 
-**Last reviewed** 2026-12-02
+**Last reviewed** 2026-12-04
 
 Run this long-only strategy independently of the NIFTY 50 options strategy. Accept 5-minute, 15-minute, hourly or daily bars when the supplied dataset validates for that timeframe. Each run requires a positive fixed rupee allocation.
 

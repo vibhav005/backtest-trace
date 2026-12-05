@@ -1,6 +1,6 @@
 ---
 status: Draft
-last_reviewed: 2026-12-04
+last_reviewed: 2026-12-05
 ---
 
 # Codex Evidence Pack
@@ -14,9 +14,9 @@ and release URLs will be added only after they exist.
 | Understand | In progress — requirements approved | [01 — Understand](01-understand.md) |
 | Plan | In progress — PRD approved, backlog published | [02 — Plan](02-plan.md) |
 | Build | In progress — Issue #10 investigation desk merged | [03 — Build](03-build.md) |
-| Test | In progress — Issue #10 local, browser, PR, and main gates passed | [04 — Test](04-test.md) |
-| Review | In progress — Issue #10 findings corrected; no clean final verdict | [05 — Review](05-review.md) |
-| Document | In progress — implementation and evidence documented | [06 — Document](06-document.md) |
+| Test | In progress — Issue #11 local release gate passed; pinned CI pending | [04 — Test](04-test.md) |
+| Review | In progress — Issue #11 findings corrected; security review incomplete | [05 — Review](05-review.md) |
+| Document | In progress — release-facing guides and evidence added | [06 — Document](06-document.md) |
 | Ship | Not started | [07 — Ship](07-ship.md) |
 | Automate | In progress — Issue #10 passed PR and main CI with a Chrome gate | [08 — Automate](08-automate.md) |
 
@@ -61,6 +61,9 @@ and release URLs will be added only after they exist.
 - [2026-12-04 investigation-desk session](sessions/2026-12-04-investigation-desk.md)
   records intended-trader flow approval, the test-first browser UI, responsive
   captures, review corrections, merge, issue closure, and pinned-runtime proof.
+- [2026-12-05 release-quality session](sessions/2026-12-05-release-quality.md)
+  records the expanded release gate, review corrections, privacy hardening,
+  documentation, local results, owner decisions, and unclaimed proof.
 - [Documentation index](../index.md) maps the current product, architecture,
   engine, delivery, and evidence sources of truth. Its existence is planning
   evidence; it does not by itself complete the Document stage.

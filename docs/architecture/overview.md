@@ -20,12 +20,12 @@ flowchart LR
     F --> H["Local run history and export"]
 ```
 
-| Boundary | Planned responsibility |
+| Boundary | Implemented responsibility |
 | --- | --- |
 | Import | Validate source provenance, contract metadata, calendar sessions, quote snapshots, and equity bars. Surface structural errors and coverage gaps before replay. |
 | Engine | Process canonical inputs chronologically. Enforce the strategy contract, simulate fills, and record state transitions and money. The engine receives data and settings as arguments without fetching market data. |
 | Worker | Keep import and replay responsive by moving expensive work off the UI thread. [Web Workers API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) |
-| Presentation | Show weekly and monthly options results separately. Show the equity strategy in its own run. Each modeled trade links to the input quotes or bars, fill assumptions, costs, and exit reason. |
+| Presentation | Keep weekly and monthly run drafts separate and show the equity strategy independently. Each modeled receipt links to input evidence, fill assumptions, costs, and exit reason. Automated multi-expiry cohort reporting is an approved post-v1 deferral. |
 | Storage and export | Explicitly save user-selected, versioned receipts in IndexedDB. Deterministically export configuration, provenance, coverage, events, fills, fees, summary, and completion state without copying the raw dataset. [IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) |
 
 An audit trail records the dataset identifier, contract and calendar inputs, versioned strategy settings, engine version, fill and fee assumptions, and every skipped or unresolved event. Reports display source coverage and completion status alongside modeled results.
@@ -50,7 +50,8 @@ invalid or unsupported packages.
 
 ## Decisions and contracts
 
-- [Technology stack and planned modules](technology-stack.md)
+- [Technology stack](technology-stack.md)
+- [Implementation module map](module-map.md)
 - [ADR 0001 · Browser-first local data](adr/0001-browser-first-local-data.md)
 - [ADR 0002 · Synchronized option quotes](adr/0002-synchronized-option-quotes.md)
 - [ADR 0003 · Deterministic execution and money](adr/0003-deterministic-execution-and-money.md)

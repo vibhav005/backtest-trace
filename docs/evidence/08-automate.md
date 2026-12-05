@@ -97,6 +97,12 @@ also passed on Node 26.13.1. Both runs verified the installed Chrome runtime and
 executed the synthetic import-to-export browser journey in addition to lint,
 type checking, 206 default tests, and the production build.
 
+Issue #11 prepares CI to run explicit golden, property, integration,
+release-script, documentation, privacy, dependency-licence, Chrome, build, and
+bundle/source-map gates. Those commands pass locally, but workflow proof cannot
+exist until the branch is pushed and the pinned Node 26.13.1 job runs. See the
+[release-quality session](sessions/2026-12-05-release-quality.md).
+
 ## Proof required
 
 - GitHub Actions for tests, type checks, build, documentation links, dependency

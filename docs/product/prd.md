@@ -2,7 +2,7 @@
 
 **Status** · Approved v1 baseline
 
-**Last reviewed** · 2026-11-28
+**Last reviewed** · 2026-12-05
 
 **Approval** · Intended-trader and sponsor approval reported on 2026-11-28
 
@@ -51,5 +51,13 @@ Use the historical session calendar to decide when to roll a target date. For a 
 ## Non-goals
 
 Live order placement, broker account integration, hosted market-data collection, automated corporate action handling, portfolio margin, assignment simulation, parameter optimization, and other option strategies.
+
+## Approved v1 scope deferral
+
+The implemented investigation desk runs one selected expiry and series per
+receipt. It keeps weekly and monthly settings separate but does not batch all
+expiries or reconcile cohort-level counts and P&L. On 2026-12-05, the sponsor
+explicitly approved deferring that acceptance criterion from v1. The engine's
+single-expiry receipts remain in scope; cohort orchestration remains future work.
 
 See the [glossary](glossary.md) and [experience principles](../design/experience-principles.md).

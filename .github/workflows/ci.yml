@@ -44,16 +44,31 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Test
+      - name: Unit, golden, property, and integration tests
         run: pnpm test
+
+      - name: Test release scripts
+        run: pnpm test:scripts
+
+      - name: Check documentation links
+        run: pnpm check:docs
+
+      - name: Check tracked-data privacy boundary
+        run: pnpm check:privacy
+
+      - name: Check dependency licences
+        run: pnpm check:licenses
 
       - name: Verify browser runtime
         run: google-chrome --version
 
-      - name: Test browser journey
+      - name: Test browser journey and accessibility signals
         run: pnpm test:browser
         env:
           CHROME_PATH: /usr/bin/google-chrome
 
       - name: Build
         run: pnpm build
+
+      - name: Check production bundle budget
+        run: pnpm check:bundle

@@ -329,3 +329,17 @@ retry; and CI runs an explicit Chrome gate after verifying its runtime, then
 validates the downloaded package's run identity and eight-fill ledger. No clean
 later verdict is claimed. [PR #31](https://github.com/vibhav005/backtest-trace/pull/31) and
 its merge commit both passed pinned CI; the issue is closed as completed.
+
+## Release-quality review checkpoint
+
+Issue #11 received a high-reasoning Codex CLI review. Its actionable findings
+strengthened tracked-only Markdown resolution, credential checks, bundled licence
+notices, source-map rejection, accessibility signals, keyboard activation,
+responsive states, unresolved held-position evidence, quantity scaling, and
+release documentation. On 2026-12-05, the owner approved MIT licensing, the
+sponsor approved the v1 multi-expiry deferral, and the owner confirmed both hand
+ledgers. A separate security review inspected the tree but exhausted
+the external Codex allowance before returning a verdict; it is recorded as an
+incomplete attempt. Direct follow-up disabled unused Vite public copying and added
+tracked-content secret detection. No clean independent verdict is claimed. See the
+[release-quality session](sessions/2026-12-05-release-quality.md).

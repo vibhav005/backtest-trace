@@ -41,6 +41,7 @@ describe("Vite development-server boundaries", () => {
           pattern.test("C:/project/data/IMPORTED/broker-export.csv"),
       ),
     ).toBe(true);
+    expect(config.publicDir).toBe(false);
   });
 
   it("serves the app but refuses synthetic files in both private data directories", async () => {

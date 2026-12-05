@@ -295,3 +295,12 @@ the narrow pass found and drove correction of horizontal overflow.
 and the merge commit's
 [main-branch CI](https://github.com/vibhav005/backtest-trace/actions/runs/47279512955)
 both passed on pinned Node 26.13.1, including the explicit Chrome journey.
+
+Issue #11 expands the local release gate with fixed-seed properties, an
+adversarial unresolved-position integration, release-script regressions, and a
+stronger real-Chrome journey. On local Node 25.2.1, the current tree passed 21
+files with 210 default tests, 5 release-script tests, one Chrome journey, type,
+documentation, privacy, dependency-manifest licence, production-build, and
+bundle/source-map checks. The exact provisional results and red-green privacy
+record are in the [release-quality session](sessions/2026-12-05-release-quality.md).
+Pinned Node 26.13.1 CI and the human ledger check remain pending.
